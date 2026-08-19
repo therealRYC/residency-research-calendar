@@ -205,6 +205,10 @@ the one case where touching `index.html` is correct, and it is a two-line change
 
 ### Adding an entry: the checklist
 
+0. **Confirm the thing exists**, by finding it named on the organization's own index of
+   awards or meetings. A resolving link to a parent page is not evidence that a specific
+   award on that page exists. This calendar has already carried one award that did not
+   exist at all.
 1. Search for the official society or funder page. Aggregator sites are not sources.
 2. Read the actual page. Note the exact dates and the eligibility limits.
 3. Check whether the opportunity is already in the file. Search by `org` and by name.

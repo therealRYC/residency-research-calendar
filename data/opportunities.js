@@ -14,7 +14,7 @@
 
 window.RRC_DATA = {
   "meta": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "last_updated": "2026-08-18",
     "maintainer": "Robert Chen, UW Psychiatry Research Chief",
     "contribute_url": "https://github.com/therealRYC/residency-research-calendar/issues/new",
@@ -692,7 +692,7 @@ window.RRC_DATA = {
       "org": "ADAA",
       "org_full": "Anxiety and Depression Association of America",
       "category": "conference",
-      "url": "https://adaa.org/resources-professionals/conference/overview",
+      "url": "https://adaa.societyconference.com/v2/",
       "verified_on": "2026-08-18",
       "subspecialties": [
         "general",
@@ -709,18 +709,10 @@ window.RRC_DATA = {
         "suicide"
       ],
       "pgy": [],
-      "eligibility": "Open to all. ADAA runs career development travel awards for trainees alongside the conference.",
+      "eligibility": "No PGY bar. The Career Development Leadership Program takes graduate degree students, interns, residents, and postdoctoral fellows. The Donald F. Klein Early Career Investigator Award requires a completed terminal degree at assistant professor rank or below, so an MD-holding resident qualifies but an MD/PhD student still in training does not.",
       "cost_band": "$$",
-      "notes": "Unusually strong mix of clinicians and researchers for a mid-sized meeting, and a good venue for psychotherapy research.",
+      "notes": "Submissions for 2027 opened in mid-August 2026 and every deadline is already published, with session types closing two months before posters. Resident registration is $295 for members and $395 for non-members, and non-members need an institutional letter to get the reduced rate. Note ADAA's own 2027 page contains a copy-paste error calling Atlanta 'the heart of Chicago'.",
       "events": [
-        {
-          "type": "deadline",
-          "label": "Abstract, poster, and award submission deadline (projected)",
-          "date": "2026-10-15",
-          "confidence": "unconfirmed",
-          "recurs": "annual",
-          "note": "ADAA states submissions open each year after Labor Day but had not posted the 2027 closing date as of 2026-08-18. Check the conference overview page in September."
-        },
         {
           "type": "meeting",
           "label": "ADAA 2027, Atlanta GA",
@@ -729,6 +721,38 @@ window.RRC_DATA = {
           "confidence": "confirmed",
           "recurs": "annual",
           "note": "Atlanta Marriott Marquis."
+        },
+        {
+          "type": "deadline",
+          "label": "Symposia, workshops, roundtables, state-of-the-art clinician sessions",
+          "date": "2026-10-15",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "CDLP research and clinical tracks, Klein Early Career Award, Early Career Membership Award",
+          "date": "2026-11-12",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "One date covers all four. The Early Career Membership Award requires that you are NOT already a member."
+        },
+        {
+          "type": "deadline",
+          "label": "Poster submission deadline",
+          "date": "2026-12-10",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "The Poster Spotlight Award is selected from these; there is no separate application."
+        },
+        {
+          "type": "deadline",
+          "label": "Registration fee increase",
+          "date": "2027-02-01",
+          "confidence": "confirmed"
         }
       ]
     },
@@ -755,26 +779,36 @@ window.RRC_DATA = {
         "health-services"
       ],
       "pgy": [],
-      "eligibility": "Open to all. Separate student travel award and student paper award, both listed individually.",
+      "eligibility": "No PGY or membership bar on submitting. Watch the membership class though: ISTSS Student membership means enrolled in a degree-granting program, which a residency is not, so a resident is Early Career (if within three years of the MD) or Regular. That matters because several ISTSS awards are student-only.",
       "cost_band": "$$",
-      "notes": "Submission opens in mid-January for a September meeting, which is one of the earlier cycles in this calendar.",
+      "notes": "ISTSS publishes one deadline per submission type, all falling together in mid-to-late February, plus a genuine second chance: a late-breaking poster deadline in late July. Early Career member registration was $410 early bird in 2026. The 2027 meeting has not been announced.",
       "events": [
-        {
-          "type": "window",
-          "label": "Abstract submission window",
-          "start": "2027-01-15",
-          "end": "2027-03-01",
-          "confidence": "projected",
-          "recurs": "annual",
-          "note": "Opening date of January 15 is confirmed for the 2026 cycle. The closing date was not posted; check in January."
-        },
         {
           "type": "meeting",
           "label": "ISTSS 2026, San Antonio TX",
           "start": "2026-09-23",
           "end": "2026-09-26",
           "confidence": "confirmed",
-          "recurs": "annual"
+          "recurs": "annual",
+          "note": "San Antonio Marriott Rivercenter on the River Walk."
+        },
+        {
+          "type": "deadline",
+          "label": "Main deadline: panels, workshops, symposia, posters, papers, flash talks",
+          "date": "2027-02-18",
+          "time": "23:59 ET",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "Feb 19 2026, Feb 27 2025, and Feb 13 2024 confirmed. ISTSS has not announced a 2027 meeting, so this is inferred from three cycles."
+        },
+        {
+          "type": "deadline",
+          "label": "Late-breaking poster deadline",
+          "date": "2027-07-26",
+          "time": "23:59 ET",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "Jul 27 2026, Jul 28 2025, and Jul 26 2024 confirmed."
         }
       ]
     },
@@ -1179,7 +1213,7 @@ window.RRC_DATA = {
       "org": "SIRS",
       "org_full": "Schizophrenia International Research Society",
       "category": "conference",
-      "url": "https://schizophreniaresearchsociety.org/meetings/general-information/",
+      "url": "https://sirs.societyconference.com/v2/",
       "verified_on": "2026-08-18",
       "subspecialties": [
         "general",
@@ -1196,18 +1230,10 @@ window.RRC_DATA = {
         "global-mh"
       ],
       "pgy": [],
-      "eligibility": "Open submission. Early Career Awards and Poster Awards run alongside the abstract submission.",
+      "eligibility": "No membership requirement to submit an abstract. The Early Career Award explicitly names 'a resident or fellow in specialty (residency) training' as eligible, at any PGY year, provided you are under 40 by April 2027 and within five years of completing your terminal degree or specialist training. SIRS honours the STUDENT registration rate for anyone in medical residency, with a supervisor letter, which roughly halves the cost.",
       "cost_band": "$$$$",
-      "notes": "Submissions for the 2027 Montreal congress were open as of 2026-08-18, covering symposia, poster and oral presentations, Early Career Awards, and Poster Awards. Check the deadline now rather than later.",
+      "notes": "Six separate deadlines. The Early Career Award and Poster Award applications live INSIDE the poster/oral submission, so one submission covers all three. Note that the society's own abstract-submissions page still shows 2023 Toronto dates and should be ignored; the conference portal is the live source.",
       "events": [
-        {
-          "type": "deadline",
-          "label": "Abstract, symposia, and Early Career Award deadline",
-          "date": "2026-10-15",
-          "confidence": "unconfirmed",
-          "recurs": "annual",
-          "note": "Submissions confirmed open as of 2026-08-18 but SIRS had not published the closing date in a place we could verify. Check the general information and deadlines page."
-        },
         {
           "type": "meeting",
           "label": "SIRS 2027, Montreal QC",
@@ -1216,6 +1242,40 @@ window.RRC_DATA = {
           "confidence": "confirmed",
           "recurs": "annual",
           "note": "Palais des Congres de Montreal."
+        },
+        {
+          "type": "deadline",
+          "label": "Symposia and workshops",
+          "date": "2026-09-29",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "Digital media screenings",
+          "date": "2026-10-08",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "Poster and oral presentations (includes Early Career Award and Poster Award)",
+          "date": "2026-12-01",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Notifications go out in late January. The ECA page says 11:59 pm CST while the portal says 5:00 pm ET; use the earlier."
+        },
+        {
+          "type": "deadline",
+          "label": "Late-breaking posters",
+          "date": "2027-01-19",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Opens Jan 5."
         }
       ]
     },
@@ -2351,7 +2411,7 @@ window.RRC_DATA = {
     },
     {
       "id": "istss-student-travel",
-      "name": "ISTSS Student Travel Award",
+      "name": "ISTSS Student Travel Award (student membership required)",
       "org": "ISTSS",
       "org_full": "International Society for Traumatic Stress Studies",
       "category": "award",
@@ -2369,9 +2429,9 @@ window.RRC_DATA = {
         "global-mh"
       ],
       "pgy": [],
-      "eligibility": "Student and trainee members. Nomination based.",
+      "eligibility": "Requires current ISTSS STUDENT membership and nomination by an ISTSS member. ISTSS defines a student as enrolled in a program of study leading to a degree, and a psychiatry residency does not lead to a degree, so a physician resident probably cannot hold student membership and probably cannot win this. ISTSS does not address the case directly. Email info@istss.org before investing effort. Priority goes to students from underrepresented and economically disadvantaged communities.",
       "cost_band": "n/a",
-      "notes": "Nominations close in March for a September meeting, which is one of the longer lead times on this calendar.",
+      "notes": "$2,000 travel grant plus complimentary registration and a plaque. Listed with the eligibility caveat rather than removed, because medical students you mentor clearly do qualify. Package needs a statement of need, a two-page CV, and a letter of recommendation.",
       "events": [
         {
           "type": "deadline",
@@ -2380,17 +2440,18 @@ window.RRC_DATA = {
           "time": "23:59 ET",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "March 17, 11:59 pm ET confirmed for the 2026 cycle."
+          "note": "March 17 confirmed for both 2025 and 2026, but it was March 1 in 2024, so treat mid-March as the signal and the day as unfixed. ISTSS has not announced a 2027 meeting."
         }
       ]
     },
     {
-      "id": "istss-student-paper",
-      "name": "ISTSS Student Paper Awards",
+      "id": "istss-putnam-award",
+      "name": "ISTSS Frank W. Putnam Trauma Research Scholars Award",
       "org": "ISTSS",
       "org_full": "International Society for Traumatic Stress Studies",
-      "category": "award",
-      "url": "https://istss.org/awards/student-and-mentor-awards/",
+      "category": "funding",
+      "url": "https://istss.org/awards/student-and-mentor-awards/frank-w-putnam-trauma-research-scholars-award/",
+      "submit_url": "",
       "verified_on": "2026-08-18",
       "subspecialties": [
         "general",
@@ -2403,17 +2464,18 @@ window.RRC_DATA = {
         "epidemiology"
       ],
       "pgy": [],
-      "eligibility": "Students and trainees submitting a paper for the student award categories.",
       "cost_band": "n/a",
-      "notes": "Distinct from the travel award and requires an actual written paper rather than an abstract.",
+      "eligibility": "Requires ISTSS student membership AND enrolment in a postgraduate program relevant to traumatic stress, with Medicine named among the eligible professions. That clause is the only opening for a physician resident, since ISTSS otherwise defines student membership as a degree-granting program. Contested; confirm with info@istss.org.",
+      "notes": "Two awards of $1,000 each. This is the real written-work award at ISTSS, and it replaces a 'Student Paper Award' this calendar previously listed that does not exist. Needs a three-page research proposal, a budget, a two-page CV, and an advisor letter.",
       "events": [
         {
           "type": "deadline",
-          "label": "Student paper submission deadline",
-          "date": "2027-06-01",
+          "label": "Application deadline",
+          "date": "2027-03-17",
+          "time": "23:59 ET",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "June 1 confirmed for the 2026 cycle."
+          "note": "March 17 confirmed for the 2026 cycle, shared with every other ISTSS student and mentor award."
         }
       ]
     },

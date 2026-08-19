@@ -78,6 +78,9 @@ improvable, on:
 
 - Do not pad the file with meetings that no psychiatry resident would plausibly attend.
 - Do not add an entry whose only source is another calendar or a listing site.
+- Do not add an award you inferred from a news post, a newsletter, or a CV line. Find it
+  named on the organization's current index of awards. A plausible-sounding award with a
+  working link to a parent page is the single hardest error to catch later.
 - Do not change or renumber an existing `id`. Users' saved "done" state is keyed to it.
 - Do not upgrade an existing entry's `confidence` without re-reading its source page.
 - Do not silently drop something you could not verify. Add it as `unconfirmed` with a

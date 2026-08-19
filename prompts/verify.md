@@ -10,6 +10,18 @@ You are re-checking a calendar of psychiatry residency deadlines against the off
 pages. Dates drift every year, societies move meetings, and an unchecked calendar
 becomes actively harmful once residents trust it.
 
+## Step zero: does this opportunity still exist?
+
+Before checking any date, confirm the award or meeting is real and current. This is not
+paranoia. An earlier version of this calendar carried an "ISTSS Student Paper Award"
+that does not exist: the organization has no such award, and the date attached to it
+traced back to a 2005 newsletter about a different, senior-level award. It survived
+because the link resolved and the entry read plausibly.
+
+A link that loads is not evidence. Find the award **named on the organization's own
+index of awards**. If it is not on that index under that name, say so and recommend
+deletion rather than quietly updating its date.
+
 ## The job
 
 For each opportunity in `data/opportunities.js`:
