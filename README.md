@@ -46,6 +46,10 @@ Anything you add by pasting an AI's answer is forced to **projected** no matter 
 confident the model sounded, and its detail panel says so. A model's "confirmed" is not
 this project's confirmed.
 
+Pasted entries also have their links scheme-checked, and anything that is not a plain
+web address is discarded rather than shown. The model writing that answer may have been
+reading a page somebody else controls, so its output is treated as untrusted input.
+
 Projected *meetings* never carry a location. Societies change host city every year, so a
 projected bar tells you the likely month and nothing more.
 
@@ -112,7 +116,7 @@ Everything inside that object is **strict JSON**. Keep it that way:
 | `org` | yes | Short acronym. Shown on every row and card. |
 | `org_full` | yes | Spelled out. Shown in the detail drawer. |
 | `category` | yes | Exactly one of `conference`, `award`, `funding`, `fellowship`, `milestone`. |
-| `url` | yes | The official page a resident should check. **Never add an entry without one.** |
+| `url` | yes | The official page a resident should check. **Must be `http://` or `https://`**; any other scheme is stripped and the entry is dropped, because a link is rendered as a clickable href. **Never add an entry without one.** |
 | `submit_url` | no | Direct link to the submission portal if it differs. |
 | `verified_on` | yes | `YYYY-MM-DD`, the day you actually looked at the page. Do not copy an old value forward. |
 | `subspecialties` | yes | Array from the controlled list below. `[]` is allowed. |

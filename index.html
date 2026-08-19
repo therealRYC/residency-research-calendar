@@ -525,6 +525,19 @@ function monthIndex(d, origin) { return (d.getFullYear() - origin.getFullYear())
 const MONTH_ABBR = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function fmtDate(d) { return MONTH_ABBR[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
 function fmtShort(d) { return MONTH_ABBR[d.getMonth()] + " " + d.getDate(); }
+/* esc() stops an attacker breaking out of an attribute, but it escapes none of the
+   characters in "javascript:alert(1)", so an escaped string is still a live script
+   URL in an href. Opportunity data can arrive by pasting an AI's answer, and that
+   answer may be shaped by whatever page the model read, so every URL is scheme
+   checked before it reaches a link. A non-http(s) URL is not an official page
+   anyway, which makes rejection both safe and correct. */
+function safeHttpUrl(u) {
+  if (!u) return "";
+  try {
+    const p = new URL(String(u), window.location.href);
+    return (p.protocol === "http:" || p.protocol === "https:") ? p.href : "";
+  } catch (e) { return ""; }
+}
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -636,7 +649,7 @@ function actionDate(ev) {
 function customAsOpp(c) {
   return {
     id: c.id, name: c.name, org: c.org || "Mine", org_full: c.org || "Personal deadline",
-    category: "custom", url: c.url || "", verified_on: c.added || "",
+    category: "custom", url: safeHttpUrl(c.url), verified_on: c.added || "",
     subspecialties: [], research_areas: [], pgy: [], eligibility: "Your own entry.",
     cost_band: "n/a", notes: "Added by you. Stored in this browser only.",
     events: [{ type: "deadline", label: c.name, date: c.date, confidence: "confirmed" }]
@@ -877,8 +890,9 @@ function openDrawer(id, model) {
   let html = "";
 
   html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">';
-  if (o.url) html += '<a class="btn small" href="' + esc(o.url) + '" target="_blank" rel="noopener" style="text-decoration:none">Open official page</a>';
-  if (o.submit_url) html += '<a class="btn ghost small" href="' + esc(o.submit_url) + '" target="_blank" rel="noopener" style="text-decoration:none">Submission portal</a>';
+  const oUrl = safeHttpUrl(o.url), oSubmit = safeHttpUrl(o.submit_url);
+  if (oUrl) html += '<a class="btn small" href="' + esc(oUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">Open official page</a>';
+  if (oSubmit) html += '<a class="btn ghost small" href="' + esc(oSubmit) + '" target="_blank" rel="noopener" style="text-decoration:none">Submission portal</a>';
   html += '<button class="btn ghost small" id="dDone">' + (done ? "Mark not done" : "Mark done") + "</button>";
   html += "</div>";
 
@@ -916,7 +930,7 @@ function openDrawer(id, model) {
   } else {
     html += o.verified_on ? "Checked against the official page on " + esc(o.verified_on) + "." : "No verification date recorded.";
   }
-  html += o.url ? '<br><a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.url) + "</a>" : "";
+  html += oUrl ? '<br><a href="' + esc(oUrl) + '" target="_blank" rel="noopener">' + esc(oUrl) + "</a>" : "";
   html += "</dd></dl>";
 
   $("#dBody").innerHTML = html;
@@ -1058,7 +1072,9 @@ function extractJson(raw) {
 const VALID_CATS = ["conference", "award", "funding", "fellowship", "milestone"];
 function coerceOpportunity(o, idx) {
   if (!o || typeof o !== "object") return null;
-  if (!o.name || !o.url) return null;
+  if (!o.name) return null;
+  const safeUrl = safeHttpUrl(o.url);
+  if (!safeUrl) return null;
   const events = (Array.isArray(o.events) ? o.events : []).filter(e =>
     e && (e.date || (e.start && e.end)));
   if (!events.length) return null;
@@ -1071,8 +1087,8 @@ function coerceOpportunity(o, idx) {
     org: String(o.org || "Added"),
     org_full: String(o.org_full || o.org || "Added by you"),
     category: VALID_CATS.indexOf(o.category) !== -1 ? o.category : "award",
-    url: String(o.url),
-    submit_url: o.submit_url ? String(o.submit_url) : "",
+    url: safeUrl,
+    submit_url: safeHttpUrl(o.submit_url),
     verified_on: String(o.verified_on || iso(today())),
     subspecialties: Array.isArray(o.subspecialties) ? o.subspecialties : [],
     research_areas: Array.isArray(o.research_areas) ? o.research_areas : [],
@@ -1124,7 +1140,7 @@ function renderImported() {
     importedOpps.map(o =>
       '<div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)">' +
       '<span style="flex:1;font-size:13px"><b>' + esc(o.org) + "</b> " + esc(o.name) + "</span>" +
-      '<a class="btn ghost small" href="' + esc(o.url) + '" target="_blank" rel="noopener" style="text-decoration:none">Check</a>' +
+      '<a class="btn ghost small" href="' + esc(safeHttpUrl(o.url)) + '" target="_blank" rel="noopener" style="text-decoration:none">Check</a>' +
       '<button class="btn ghost small" data-delimp="' + esc(o.id) + '">Remove</button></div>').join("");
   $$("#importedList [data-delimp]").forEach(b => b.addEventListener("click", () => {
     importedOpps = importedOpps.filter(o => o.id !== b.dataset.delimp);
@@ -1152,7 +1168,7 @@ function downloadIcs(model) {
     const end = new Date(ev._d.getFullYear(), ev._d.getMonth(), ev._d.getDate() + 1);
     const conf = ev.confidence || "confirmed";
     const desc = ev.label + "\n" + (r.opp.eligibility || "") + "\nConfidence: " + conf +
-      (ev.note ? "\nNote: " + ev.note : "") + (r.opp.url ? "\n" + r.opp.url : "") +
+      (ev.note ? "\nNote: " + ev.note : "") + (safeHttpUrl(r.opp.url) ? "\n" + safeHttpUrl(r.opp.url) : "") +
       "\n\nFrom the Residency Research Calendar. Verify against the official page before relying on this date.";
     lines.push("BEGIN:VEVENT",
       "UID:" + r.opp.id + "-" + i + "@residency-research-calendar",
@@ -1161,7 +1177,7 @@ function downloadIcs(model) {
       "DTEND;VALUE=DATE:" + icsDay(end),
       "SUMMARY:" + icsEscape(r.opp.org + ": " + ev.label + (conf !== "confirmed" ? " [" + conf + "]" : "")),
       "DESCRIPTION:" + icsEscape(desc),
-      r.opp.url ? "URL:" + r.opp.url : "",
+      safeHttpUrl(r.opp.url) ? "URL:" + safeHttpUrl(r.opp.url) : "",
       "END:VEVENT");
   }));
   lines.push("END:VCALENDAR");
@@ -1289,7 +1305,8 @@ function init() {
   $("#footMeta").innerHTML = "Data version " + esc(DATA.meta.version || "?") + ", last updated " +
     esc(DATA.meta.last_updated || "?") + ". " + OPPS.length + " opportunities tracked. Maintained by " +
     esc(DATA.meta.maintainer || "the project");
-  if (DATA.meta.contribute_url) $("#linkContribute").href = DATA.meta.contribute_url;
+  const contribute = safeHttpUrl(DATA.meta.contribute_url);
+  if (contribute) $("#linkContribute").href = contribute; else $("#linkContribute").hidden = true;
 
   if (profile && profile.cats && profile.cats.length) {
     activeCats = new Set(profile.cats.concat(["custom"]));
