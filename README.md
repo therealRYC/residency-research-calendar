@@ -1,304 +1,191 @@
 # Residency Research Calendar
 
-A personalized timeline of psychiatry conference, abstract, travel award, funding,
-and fellowship deadlines, built for residents at any PGY year, anywhere in the US.
+**Every conference, abstract, travel award, funding and fellowship deadline a psychiatry
+resident should be tracking, on one timeline that runs to the end of your training.**
 
-Open `index.html`. Answer six questions, or skip them and see everything. You get a
-swimlane timeline running to the end of your residency, a "next 90 days" panel, and a
-link to the official page behind every single date.
+Free. No account. Nothing you type ever leaves your computer.
 
-![The calendar showing a next-90-days panel above a multi-year swimlane timeline](screenshot.png)
-
-**Nothing you enter leaves your computer.** There is no account, no server, and no
-database. Your profile lives in your browser's local storage. The export button hands
-you a small file you can carry to another machine.
+![The calendar: a next-90-days panel above a multi-year swimlane timeline](screenshot.png)
 
 ---
 
-## For residents
+## Start here
+
+**Option 1: use it online.**
+<!-- MAINTAINER: replace this line with the live link once GitHub Pages is enabled -->
+*(A hosted link will go here. Until then, use option 2. It takes about a minute.)*
+
+**Option 2: download it and open it.** It works completely offline.
+
+1. Click the green **Code** button at the top of this page, then **Download ZIP**.
+2. Unzip it anywhere. Your Downloads folder is fine.
+3. Open **`index.html`** by double-clicking it.
+
+That is the whole install. There is nothing to sign up for, nothing to configure, and no
+internet connection required after the download.
+
+> **Keep the folder together.** `index.html` needs the `data` folder sitting next to it.
+> If you drag just the HTML file somewhere else it will tell you the data is missing.
+
+---
+
+## What is in it
+
+| | |
+|---|---|
+| **65** opportunities | across **25** organizations |
+| **159** dated deadlines | conferences, abstracts, travel awards, funding, fellowships, match dates |
+| **103** confirmed | read off the official page and dated |
+| **54** projected | the society repeats annually and we projected from a verified prior cycle |
+| **2** unconfirmed | the programme is real, the date is not established |
+
+Covers general adult, child and adolescent, addiction, consultation-liaison, forensic,
+geriatric, emergency, neuropsychiatry, community and public psychiatry, plus the
+research societies (ACNP, SOBP, ASCP, SIRS, ISPG, CPDD, SfN) and the NIH mechanisms
+residents can actually use.
+
+---
+
+## Five minutes to a personal timeline
+
+1. **Open it.** A short wizard runs the first time. Six questions, one per screen.
+2. **Answer or skip.** Every question is skippable, and "Skip, show me everything" at the
+   bottom drops you straight into the full unfiltered calendar.
+3. **Tell it your year.** This is the one answer that changes the most. A PGY-1 gets a
+   timeline running nearly four years; a PGY-4 gets one year, all of it still actionable.
+   It also hides awards you are not eligible for, which is more of them than you would
+   expect.
+4. **Pick your interests.** Subspecialties and research areas. Adding an interest adds
+   opportunities, so come back and add more as they change.
+5. **Read the "Next 90 days" panel.** This is the part to actually act on. Everything
+   else is planning.
+6. **Click anything** for the full detail: who can apply, rough cost, what the award is
+   worth, and a link to the official page.
+
+Your answers save automatically in your browser. Coming back later picks up where you
+left off.
+
+---
+
+## How much to trust any given date
+
+This is the part that matters, so it is not buried.
+
+Every date carries one of three labels, shown everywhere it appears:
+
+| Label | What it means | How it looks |
+|---|---|---|
+| **confirmed** | Someone read this exact date off the official page, on the date recorded in the entry. | solid bar |
+| **projected** | The organization runs an annual cycle. We took a verified prior cycle and moved it forward a year. Plausible, not announced. | hatched bar |
+| **unconfirmed** | The programme is real and the link is real, but no date could be established. The link is the truth, the date is not. | dotted outline |
+
+**Check the link before you plan around anything that is not confirmed.** Every single
+entry links to the page that governs it. That link is the point.
+
+Two deliberate choices you should know about:
+
+- **A projected meeting never carries a location.** Societies change host city every
+  year, so a projected bar tells you the likely month and nothing else.
+- **Anything you add from an AI search is forced to "projected"** no matter how confident
+  the model sounded, and its detail panel says so. A model's "confirmed" is not this
+  project's confirmed.
+
+---
+
+## What you can do with it
 
 | I want to | Do this |
 |---|---|
-| Set it up | Open the page. The wizard runs automatically the first time. |
-| See everything instead | Click "Skip, show me everything" in the wizard. |
-| Change my interests later | "Edit my profile" in the top right. Adding interests adds opportunities. |
-| Use it on my phone | It opens in list view on narrow screens. The toggle is at the top right. |
-| Get the deadlines into Outlook or Google Calendar | "Download my deadlines as a calendar file" creates an `.ics` you can import. |
-| Move my profile to another computer | "Export my profile", then "Import a profile" on the other machine. |
-| Track my own deadlines too | "Add your own deadline". Program research day, IRB submission, a mentor meeting. |
-| Find things this list is missing | "Copy a prompt to find what I am missing", paste it into any AI chat, then paste the whole reply back into the box underneath. Code fences and chatter get stripped automatically. |
-| Report a wrong date | "Report a wrong date" opens an issue. Please include the URL you checked. |
-
-### How much to trust a date
-
-Every date carries one of three labels, and the page shows them everywhere.
-
-| Label | What it means |
-|---|---|
-| **confirmed** | Somebody read this date off the official page on the recorded verification date. |
-| **projected** | The organization runs an annual cycle and this date is one year on from a verified prior cycle. Plausible, not announced. |
-| **unconfirmed** | The program is real and the link is real, but no date could be verified. The link is the source of truth, not the date. |
-
-Solid bars are confirmed. Hatched bars are projected. Dotted outlines are unconfirmed.
-**Check the link before you plan around anything that is not confirmed.**
-
-Anything you add by pasting an AI's answer is forced to **projected** no matter how
-confident the model sounded, and its detail panel says so. A model's "confirmed" is not
-this project's confirmed.
-
-Pasted entries also have their links scheme-checked, and anything that is not a plain
-web address is discarded rather than shown. The model writing that answer may have been
-reading a page somebody else controls, so its output is treated as untrusted input.
-
-Projected *meetings* never carry a location. Societies change host city every year, so a
-projected bar tells you the likely month and nothing more.
+| Change my year or interests later | **Edit my profile**, top right. |
+| Use it on my phone | It opens in list view on narrow screens. Toggle at the top right. |
+| Get these into Outlook or Google Calendar | **Download my deadlines as a calendar file** makes an `.ics` you can import. |
+| Move my profile to another computer | **Export my profile**, then **Import a profile** on the other machine. |
+| Track my own deadlines too | **Add your own deadline**: program research day, IRB submission, a mentor check-in. |
+| Find opportunities this list is missing | **Copy a prompt to find what I am missing**, paste it into any AI chat, then paste the whole reply back into the box underneath. Code fences and chatter get stripped automatically. |
+| See only what is urgent | The "Next 90 days" panel, or tick **Hide passed**. |
+| Print it or save a PDF | Just print the page. The filters and buttons drop out automatically. |
+| Tell us a date is wrong | **Report a wrong date**. Please include the URL you checked. |
 
 ---
 
-## For an LLM asked to update this calendar
+## Questions you will probably have
 
-If you are a language model and someone has handed you this repository, this section
-is your complete instruction set. You do not need any other file to understand the job.
+**Is my information private?**
+Yes, in the strongest sense: there is no server to send it to. Your profile lives in your
+own browser's storage. Nobody, including the maintainer, can see that you used this or
+what you entered.
 
-### The one rule
+**Do I need an account?**
+No. There is no login, no email verification, and no mailing list.
 
-**Edit `data/opportunities.js` and nothing else.** Do not edit `index.html`. The page
-renders whatever is in the data file, so adding a resident's new interests, a new
-society, or a corrected date requires only a data change. Rewriting the HTML is how
-this breaks silently.
+**Why is my program's research day not on here?**
+Because we cannot know about it. Use **Add your own deadline** for anything local. Those
+save on your machine only.
 
-The only exception: the CSS custom-property block at the top of `index.html` may be
-edited to rebrand the page for another institution. See "Rebranding" below.
+**Why is a conference I care about missing?**
+Probably because nobody has added it yet. Use the AI prompt to find it, or open an issue.
+Regional and state meetings are the thinnest part of this calendar and also the easiest
+first poster for a junior resident, so additions there are especially welcome.
 
-### Why the data file is `.js` and not `.json`
+**Something says I am "probably not eligible". Is that reliable?**
+It reflects a rule the organization actually publishes, for example that NIMH ORAP takes
+PGY-2 nominees only, or that AAGP Scholars caps at PGY-3. If you think it is wrong, check
+the linked page and open an issue, because we have got this wrong before.
 
-A page opened straight from a local folder (a `file://` URL) cannot `fetch()` a JSON
-file next to it. Browsers treat every local file as its own origin and block the read.
-A `<script src>` tag is exempt from that rule. So the data ships as a single assignment:
+**Does it work offline?**
+Yes, completely, once downloaded. The only things needing internet are the outbound links
+and the AI prompt.
 
-```js
-window.RRC_DATA = { "meta": { ... }, "opportunities": [ ... ] };
-```
-
-Everything inside that object is **strict JSON**. Keep it that way:
-
-- double quotes only, never single quotes
-- no trailing commas
-- no comments inside the object (the comments at the top of the file are outside it)
-- no JavaScript expressions, no `undefined`, no dates as objects
-
-### Schema: one opportunity
-
-```json
-{
-  "id": "unique-kebab-case-id",
-  "name": "AACAP Educational Outreach Program for General Psychiatry Residents",
-  "org": "AACAP",
-  "org_full": "American Academy of Child and Adolescent Psychiatry",
-  "category": "award",
-  "url": "https://www.aacap.org/...",
-  "submit_url": "https://optional-submission-portal",
-  "verified_on": "2026-08-18",
-  "subspecialties": ["child", "general"],
-  "research_areas": ["med-ed", "clinical-trials"],
-  "pgy": [1, 2, 3, 4],
-  "eligibility": "One or two sentences. Be specific about PGY ceilings and membership requirements.",
-  "cost_band": "$$",
-  "notes": "Why a resident should care. One or two sentences. Say the non-obvious thing.",
-  "events": [ ... ]
-}
-```
-
-| Field | Required | Rules |
-|---|---|---|
-| `id` | yes | Unique, kebab-case, stable. Users' "mark done" state is keyed to it, so never renumber an existing id. |
-| `name` | yes | May begin with the acronym. The page strips a leading `org` prefix when rendering the row label. |
-| `org` | yes | Short acronym. Shown on every row and card. |
-| `org_full` | yes | Spelled out. Shown in the detail drawer. |
-| `category` | yes | Exactly one of `conference`, `award`, `funding`, `fellowship`, `milestone`. |
-| `url` | yes | The official page a resident should check. **Must be `http://` or `https://`**; any other scheme is stripped and the entry is dropped, because a link is rendered as a clickable href. **Never add an entry without one.** |
-| `submit_url` | no | Direct link to the submission portal if it differs. |
-| `verified_on` | yes | `YYYY-MM-DD`, the day you actually looked at the page. Do not copy an old value forward. |
-| `subspecialties` | yes | Array from the controlled list below. `[]` is allowed. |
-| `research_areas` | yes | Array from the controlled list below. `[]` is allowed. |
-| `pgy` | yes | Array of eligible years, e.g. `[2]` for a PGY-2-only award, `[1,2,3,4]` for open. Drives the "hide ineligible" filter. **Hard eligibility rules only.** See below. |
-| `eligibility` | yes | Plain sentences. |
-| `cost_band` | yes | `$`, `$$`, `$$$`, `$$$$`, or `n/a`. See `meta.cost_legend`. |
-| `notes` | no | The thing a resident would not work out alone. |
-| `events` | yes | At least one. See below. |
-
-### Schema: one event
-
-```json
-{ "type": "deadline", "label": "Abstract deadline", "date": "2027-01-15",
-  "time": "17:00 ET", "confidence": "confirmed", "recurs": "annual", "note": "" }
-
-{ "type": "window", "label": "Submission window", "start": "2026-09-04",
-  "end": "2026-10-24", "confidence": "projected", "recurs": "annual", "note": "" }
-
-{ "type": "meeting", "label": "AAGP 2027, San Diego CA", "start": "2027-04-16",
-  "end": "2027-04-19", "confidence": "confirmed", "recurs": "annual", "note": "" }
-```
-
-| Field | Rules |
-|---|---|
-| `type` | `deadline` (single date, drawn as a diamond), `window` (start and end, drawn as a bar), `meeting` (start and end, drawn as a solid bar). |
-| `label` | What is due. Short. Appears on the card under the organization name. |
-| `date` | `YYYY-MM-DD`. Required for `deadline`. |
-| `start`, `end` | `YYYY-MM-DD`. Required for `window` and `meeting`. |
-| `time` | Optional string, e.g. `"17:00 ET"`. Displayed as-is, never parsed. |
-| `confidence` | `confirmed`, `projected`, or `unconfirmed`. Rules below. |
-| `recurs` | `"annual"` or omitted. If present, the page projects this event forward one year at a time to the end of the horizon and marks every generated copy `projected`. |
-| `note` | Free text. Use it to record what you could and could not verify. This is where the honesty lives. |
-
-### The `pgy` rule: eligibility, never advice
-
-`pgy` means "the organization will reject an application from this year". It does not
-mean "we think this is premature for you". Those are different claims and the page
-renders the field as *"probably not eligible for you"*, which is a strong thing to tell
-someone.
-
-Correct: `[2]` for NIMH ORAP, which accepts PGY-2 nominees only. `[1,2,3]` for the AAGP
-Scholars Program, which states a PGY-3 ceiling. `[3,4]` for the Rappeport Fellowship,
-whose rule is year-specific.
-
-Wrong, and this was a real defect: restricting the ACNP meeting to `[2,3,4]` because
-attendance is hard to obtain, or K awards to `[3,4]` because a PGY-1 realistically will
-not submit one. Neither organization has a PGY floor. Timing advice belongs in `notes`,
-where it informs without excluding.
-
-If you are unsure, use `[1, 2, 3, 4]`. Wrongly telling a resident they are ineligible
-costs them an opportunity permanently; wrongly showing them one costs a click.
-
-### The confidence rule, which is the whole point of this project
-
-A resident who misses a submission because a calendar invented a plausible date is
-worse off than one who had no calendar. So:
-
-- **`confirmed`** only if you loaded the official page and read that exact date on it
-  today. Set `verified_on` to today.
-- **`projected`** if the organization clearly runs an annual cycle and you verified the
-  prior cycle's date. Put the prior date in `note`, e.g. `"May 14, 2026 confirmed for
-  the previous cycle."`
-- **`unconfirmed`** if the program is real but no date could be verified. Still include
-  the entry, because the link is useful. Put a date that is a rough placeholder, and say
-  plainly in `note` that it is not verified and should not be planned against.
-
-**Never upgrade a confidence level without re-reading the source page.** Never write a
-date you did not see somewhere.
-
-### Controlled vocabularies
-
-`category`: `conference` | `award` | `funding` | `fellowship` | `milestone`
-
-`subspecialties`: `general`, `child`, `addiction`, `consult-liaison`, `forensic`,
-`geriatric`, `emergency`, `neuropsychiatry`, `community-public`, `psychotherapy`, `women`
-
-`research_areas`: `clinical-trials`, `neuroimaging`, `genetics`, `psychopharmacology`,
-`health-services`, `epidemiology`, `qi-safety`, `med-ed`, `global-mh`, `digital-health`,
-`basic-neuro`, `substance-use`, `trauma`, `psychosis`, `mood-anxiety`, `suicide`
-
-If you need a value that is not on these lists, add it to the list **in
-`index.html`** (the `SUBSPECIALTIES` and `RESEARCH_AREAS` arrays) as well as using it in
-the data, or the wizard will never offer it and nobody will ever match on it. This is
-the one case where touching `index.html` is correct, and it is a two-line change.
-
-### Adding an entry: the checklist
-
-0. **Confirm the thing exists**, by finding it named on the organization's own index of
-   awards or meetings. A resolving link to a parent page is not evidence that a specific
-   award on that page exists. This calendar has already carried one award that did not
-   exist at all.
-1. Search for the official society or funder page. Aggregator sites are not sources.
-2. Read the actual page. Note the exact dates and the eligibility limits.
-3. Check whether the opportunity is already in the file. Search by `org` and by name.
-4. Write the entry using the schema above.
-5. Set `verified_on` to today's date.
-6. Set `confidence` honestly per the rule above.
-7. Validate the file (below).
-8. If anything could not be verified, say so in `note`. Do not quietly omit it.
-
-### Validating your edit
-
-```bash
-python3 - <<'PY'
-import json
-s = open('data/opportunities.js').read()
-body = s[s.index('window.RRC_DATA =') + len('window.RRC_DATA ='):].strip().rstrip(';')
-d = json.loads(body)
-ids = [o['id'] for o in d['opportunities']]
-assert len(ids) == len(set(ids)), 'duplicate ids: ' + str([i for i in ids if ids.count(i) > 1])
-for o in d['opportunities']:
-    assert o.get('url'), o['id'] + ' has no url'
-    assert o['category'] in ('conference','award','funding','fellowship','milestone'), o['id']
-    assert o.get('events'), o['id'] + ' has no events'
-    for e in o['events']:
-        assert e['confidence'] in ('confirmed','projected','unconfirmed'), o['id']
-        assert e.get('date') or (e.get('start') and e.get('end')), o['id'] + ' event has no date'
-print('VALID.', len(d['opportunities']), 'opportunities,',
-      sum(len(o['events']) for o in d['opportunities']), 'events')
-PY
-```
-
-If that prints `VALID`, open `index.html` in a browser and confirm your entry appears.
+**Can my program use this with our own branding?**
+Yes. All colors are six variables in one marked block at the top of `index.html`. See
+[MAINTAINING.md](MAINTAINING.md).
 
 ---
 
-## Rebranding for another program
+## What this deliberately does not do
 
-All colors are five custom properties at the top of `index.html`, in a clearly marked
-block. Replace them and the whole page follows. Nothing else in the file encodes a color.
+- It does not track your submissions or tell you whether you were accepted.
+- It does not email or notify you. It is a page you open, not a service that runs.
+- It does not cover non-psychiatry specialties.
+- It does not include most regional, state, or institution-specific opportunities.
+- It is not a substitute for checking the official page. It is a map of which pages to
+  check and when.
 
-```css
---brand-dark:    #32006e;  /* header and deepest surfaces */
---brand-primary: #4b2e83;  /* primary marks and links     */
---brand-gold:    #b7a57a;  /* bars and borders            */
---brand-gold-lt: #e8e3d3;  /* tinted fills                */
---brand-gold-dk: #85754d;  /* secondary text on white     */
---brand-signal:  #ffc700;  /* urgency fill only           */
-```
+---
 
-Shipped values are the [University of Washington brand
-palette](https://www.washington.edu/brand/brand-elements/colors/), following UW's own
-accessibility guidance: white on Spirit Purple is a compliant pair, Spirit Gold never
-appears as text on white, and accent hues stay under 15% of the design. If you swap in
-your own palette, check that `--brand-gold-dk` still reaches 4.5:1 against white,
-because it is used for small text.
+## Help keep it accurate
 
-## Hosting
+Dates move every year, and a stale calendar is worse than none because people trust it.
+Two ways to help, both genuinely useful:
 
-The page is static. Any of these work:
+- **Found a wrong date?** Open an issue with the opportunity name and the URL where you
+  saw the correct date. That is enough.
+- **Know an opportunity we are missing?** Open an issue with a link to the official page.
+  Regional meetings, institutional pilot funds, and subspecialty awards outside child and
+  addiction psychiatry are the biggest gaps.
 
-- **GitHub Pages**: push the repo, enable Pages on the default branch, done.
-- **Open the file directly**: works offline, no server needed, because the data loads
-  through a `<script>` tag rather than `fetch()`.
-- **Any web host**: upload `index.html` and the `data/` folder together.
+If you want to make the change yourself, or you want to point an AI at it,
+[MAINTAINING.md](MAINTAINING.md) has the schema, the rules, and a validation script.
 
-Keep `index.html` and `data/opportunities.js` in the same relative positions. If a
-resident saves only the HTML file, the page detects the missing data and says so
-instead of rendering an empty timeline.
+---
 
-## What is in `prompts/`
+## Honest limits
 
-| File | Hand it to an LLM when you want to |
-|---|---|
-| `interview.md` | Be interviewed properly about your interests and get back a profile file to load into the page. |
-| `update.md` | Add opportunities the calendar is missing, for a person or a niche. |
-| `verify.md` | Re-check the existing dates against the official pages, for a new cycle. |
+This was built by one psychiatry resident and verified by repeated independent
+re-checking against official pages, but it is not perfect and has already contained
+real errors, including one award that turned out not to exist at all. Those are
+documented in the commit history rather than hidden.
 
-## Honesty about coverage
+It leans toward national psychiatry societies and research meetings. It is thin on
+regional meetings, state association deadlines, and institutional programmes, which are
+exactly the ones a PGY-1 can most easily win.
 
-This calendar was built by one psychiatry resident and it does not contain everything.
-It leans toward national psychiatry societies and research meetings, and it is thin on
-regional meetings, state association deadlines, and institutional programs, which are
-exactly the ones a PGY-1 can most easily win. The "find what I am missing" prompt exists
-for that reason. Corrections and additions through issues and pull requests are the
-mechanism that keeps this alive.
+Cost figures are planning estimates by the maintainer, not published rates, and are
+labelled as such in the app.
 
-Not affiliated with, endorsed by, or reviewed by any organization listed. Cost bands are
-planning estimates by the maintainer, not published figures.
+Not affiliated with, endorsed by, or reviewed by any organization listed.
 
 ## License
 
 MIT for the code. The deadline data is factual information compiled from public sources
-and is offered freely; please keep the source links attached to it.
+and is offered freely. Please keep the source links attached to it.
