@@ -14,8 +14,8 @@
 
 window.RRC_DATA = {
   "meta": {
-    "version": "1.2.0",
-    "last_updated": "2026-08-18",
+    "version": "1.3.0",
+    "last_updated": "2026-08-19",
     "maintainer": "Robert Chen, UW Psychiatry Research Chief",
     "contribute_url": "https://github.com/therealRYC/residency-research-calendar/issues/new",
     "confidence_legend": {
@@ -150,10 +150,10 @@ window.RRC_DATA = {
         {
           "type": "deadline",
           "label": "Application deadline",
-          "date": "2027-03-11",
+          "date": "2027-02-23",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "Earliest officially observed close (Mar 15 2024, Mar 11 2025, Mar 17 2026). No 2027 date is published. Do not confuse this with the APA/APAF Fellowship deadline in an adjacent box."
+          "note": "Deliberate early floor. No 2027 date is published and the observed range is bounded by patchy archive coverage rather than by APA's actual history."
         }
       ]
     },
@@ -665,7 +665,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "Open to all. The Scholars Program is specifically for medical students and PGY 1-3 residents.",
       "cost_band": "$$",
-      "notes": "AAGP publishes several distinct submission deadlines: general sessions close about eleven days before posters, and there is a late-breaking poster window from late November to January. Trainee registration was $150 early bird in 2026, one of the cheapest on this calendar.",
+      "notes": "AAGP publishes several distinct submission deadlines: general sessions close about eleven days before posters, and there is a late-breaking poster window from late November to January. Trainee registration was $150 early bird in 2026, one of the cheapest on this calendar. Both Member-in-Training awards also depend on letters someone else writes. Every AAGP nomination packet needs a letter of recommendation, and the Future Clinician-Educator Award needs TWO references, one of which must come from an AAGP member, which is the same find-a-member problem ACNP has.",
       "events": [
         {
           "type": "window",
@@ -736,7 +736,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "No PGY bar. The Career Development Leadership Program takes graduate degree students, interns, residents, and postdoctoral fellows. The Donald F. Klein Early Career Investigator Award requires a completed terminal degree at assistant professor rank or below, so an MD-holding resident qualifies but an MD/PhD student still in training does not.",
       "cost_band": "$$",
-      "notes": "Submissions for 2027 opened in mid-August 2026 and every deadline is already published, with session types closing two months before posters. Resident registration is $295 for members and $395 for non-members, and non-members need an institutional letter to get the reduced rate. Note ADAA's own 2027 page contains a copy-paste error calling Atlanta 'the heart of Chicago'.",
+      "notes": "Submissions for 2027 opened in mid-August 2026 and every deadline is already published, with session types closing two months before posters. Resident registration is $295 for members and $395 for non-members, and non-members need an institutional letter to get the reduced rate. Note ADAA's own 2027 page contains a copy-paste error calling Atlanta 'the heart of Chicago'. THE OCTOBER DEADLINE IS NOT A ONE-PERSON DEADLINE. Symposia, workshops, roundtables and state-of-the-art sessions are chair-assembled: the chair creates the shell and adds presenters, and each presenter then gets a system email and must log in and complete their own part before the close. If you are a presenter rather than the chair, someone else's inaction can sink your submission.",
       "events": [
         {
           "type": "meeting",
@@ -806,7 +806,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "No PGY or membership bar on submitting. Watch the membership class though: ISTSS Student membership means enrolled in a degree-granting program, which a residency is not, so a resident is Early Career (if within three years of the MD) or Regular. That matters because several ISTSS awards are student-only.",
       "cost_band": "$$",
-      "notes": "ISTSS publishes one deadline per submission type, all falling together in mid-to-late February, plus a genuine second chance: a late-breaking poster deadline in late July. Early Career member registration was $410 early bird in 2026. The 2027 meeting has not been announced.",
+      "notes": "ISTSS publishes one deadline per submission type, all falling together in mid-to-late February, plus a genuine second chance: a late-breaking poster deadline in late July. Early Career member registration was $410 early bird in 2026. The 2027 meeting has not been announced. Two traps sit AT the deadline rather than before it. For a panel, workshop or symposium the proposal is not complete until every presenter has separately submitted their own individual abstract AND their financial disclosure. One unresponsive co-presenter voids the whole submission.",
       "events": [
         {
           "type": "meeting",
@@ -1056,7 +1056,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "Closed meeting: only ACNP members and invited guests attend. The ordinary invited-guest route requires being at least a 3rd or 4th year resident on a research track. ACNP states ONE explicit exception to that career-stage rule: participants on a panel, mini-panel or study group, which is therefore the documented route for a PGY-1 or PGY-2. A Promising Targets acceptance also carries an invitation. Travel awards have no PGY floor of their own, but ACNP does not say in words that winning one waives the career-stage rule, so do not rely on that reading.",
       "cost_band": "$$$",
-      "notes": "One of the leading neuropsychopharmacology forums, roughly 2,000 attendees. Getting in is the hard part, not the abstract. Note ACNP does not accept late-breaking abstracts under any circumstances, and the poster deadline is not extended. Meeting month is not stable: January in 2026, 2027 and 2028, then December 2028.",
+      "notes": "One of the leading neuropsychopharmacology forums, roughly 2,000 attendees. Getting IN is the hard part, not the abstract. CRITICAL for January 2027: the invitation supply is capped and partly exhausted. The General Invitation Bank has hit its cap of 50 and is CLOSED. That leaves member personal guest invitations, a Promising Targets acceptance, or being a panel participant. ACNP does not accept late-breaking abstracts under any circumstances and does not extend the poster deadline. Meeting month is not stable: January in 2026, 2027 and 2028, then December 2028.",
       "events": [
         {
           "type": "meeting",
@@ -1115,7 +1115,7 @@ window.RRC_DATA = {
           "date": "2027-05-11",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "THE route in for a PGY-1 or PGY-2: the invited-guest career-stage requirement does not apply to panel participants. It closes about three months BEFORE the poster deadline."
+          "note": "THE route in for a PGY-1 or PGY-2, since the invited-guest career-stage rule does not apply to panel participants. But you CANNOT open a proposal yourself: an ACNP member chair must create the submission and add you as a presenter, then you complete your own part, then the chair finalises. Three steps, and the first one is not yours. Find your member chair months ahead."
         }
       ],
       "submit_url": "https://acnp.org/annual-meeting/submissions/"
@@ -1173,16 +1173,16 @@ window.RRC_DATA = {
           "label": "Oral and poster abstract deadline",
           "date": "2026-11-20",
           "time": "17:00 Central",
-          "confidence": "confirmed",
+          "confidence": "projected",
           "recurs": "annual",
-          "note": "SOBP has posted this date for the 2027 meeting. An earlier version of this entry said December 15, which was wrong."
+          "note": "SOBP has NOT published a 2027 date. Its submission page still renders the 2025 cycle. This is projected from SOBP's own prior closes (Nov 21 2025, Nov 22 2024). An earlier version of this entry said December 15, which was wrong in the dangerous direction."
         },
         {
           "type": "deadline",
           "label": "Late-breaking poster abstract deadline",
           "date": "2027-02-05",
           "time": "17:00 Central",
-          "confidence": "confirmed",
+          "confidence": "projected",
           "recurs": "annual",
           "note": "Opens Jan 8, closes Feb 5 2027. Late-breaking qualifies for a poster only, is not published in Biological Psychiatry, and every late-breaking poster is scheduled on the Saturday."
         },
@@ -1191,16 +1191,16 @@ window.RRC_DATA = {
           "label": "Symposium: chair starts proposal and must ADD presenters by this date",
           "date": "2026-09-18",
           "time": "17:00 Central",
-          "confidence": "confirmed",
+          "confidence": "projected",
           "recurs": "annual",
-          "note": "Three steps, all 5:00 pm Central: the chair starts the proposal and adds presenters Sept 18; individual presenter abstracts close Sept 24; the chair adds the overall abstract and finalises Sept 25. If you are a presenter rather than the chair, Sept 18 is your date, not Sept 25."
+          "note": "SOBP has published nothing for 2027. This is the prior chain walked forward: chair starts and adds presenters, presenter abstracts about six days later, chair finalises the day after. If you are a presenter in someone else's symposium, the chair's step gates you."
         },
         {
           "type": "deadline",
           "label": "Honorific award nominations, including the A.E. Bennett awards ($5,000, early career)",
           "date": "2026-10-23",
           "time": "17:00 Central",
-          "confidence": "confirmed",
+          "confidence": "projected",
           "recurs": "annual",
           "note": "Your DEPARTMENT CHAIR must nominate you, so the internal lead time is much longer than the posted date. Eligibility: under 45 as of Jan 1 of the award year, or within 10 years of your terminal degree or fellowship."
         },
@@ -1209,8 +1209,16 @@ window.RRC_DATA = {
           "label": "Special projects funding",
           "date": "2026-10-23",
           "time": "17:00 Central",
-          "confidence": "confirmed",
+          "confidence": "projected",
           "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "Travel Fellowship Award application deadline (ECI North America and Predoctoral)",
+          "date": "2026-10-05",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "$2,000 plus waived registration for this meeting and the next two. Closes about six weeks BEFORE the abstract deadline, so the award is the first thing in the cycle."
         }
       ]
     },
@@ -1307,9 +1315,9 @@ window.RRC_DATA = {
         "global-mh"
       ],
       "pgy": [],
-      "eligibility": "No membership requirement to submit an abstract. The Early Career Award explicitly names 'a resident or fellow in specialty (residency) training' as eligible, at any PGY year, provided you are under 40 by April 2027 and within five years of completing your terminal degree or specialist training. SIRS honours the STUDENT registration rate for anyone in medical residency, with a supervisor letter, which roughly halves the cost.",
+      "eligibility": "No membership requirement to submit an abstract. The Early Career Award explicitly names 'a resident or fellow in specialty (residency) training' as eligible, at any PGY year, provided you are under 40 by April 2027 and within five years of completing your terminal degree or specialist training. SIRS honours the STUDENT registration rate for anyone in medical residency, with a supervisor letter, which roughly halves the cost. Note the two awards use DIFFERENT tests: the Early Career Award requires under 40 AND within five years, while the Poster Award on the same submission uses OR. So a resident over 40 who is within five years of their MD still qualifies for the Poster Award.",
       "cost_band": "$$$$",
-      "notes": "Six separate deadlines. The Early Career Award and Poster Award applications live INSIDE the poster/oral submission, so one submission covers all three. Note that the society's own abstract-submissions page still shows 2023 Toronto dates and should be ignored; the conference portal is the live source.",
+      "notes": "Six separate deadlines. The Early Career Award and Poster Award applications live INSIDE the poster/oral submission, so one submission covers all three. Note that the society's own abstract-submissions page still shows 2023 Toronto dates and should be ignored; the conference portal is the live source. The Early Career Award is not a form you can finish alone: it needs a one-page supporting letter from your supervisor, training director or department chair confirming your career stage, plus a CV and a personal statement. Ask for that letter in October.",
       "events": [
         {
           "type": "meeting",
@@ -1541,7 +1549,6 @@ window.RRC_DATA = {
           "start": "2026-09-08",
           "end": "2026-09-15",
           "confidence": "confirmed",
-          "recurs": "annual",
           "time": "17:00 EDT",
           "note": "Capped at 2,500 late-breaking abstracts and the site closes early once the cap is hit. Also note this September window belongs to a November meeting; for the October 2027 meeting expect a summer window instead."
         },
@@ -1552,7 +1559,7 @@ window.RRC_DATA = {
           "end": "2027-05-07",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "Neuroscience 2027 is an OCTOBER meeting. Recent cycles opened abstracts 165 to 178 days before the meeting; the stored May 27 was only 149 days out. The last October meeting ran Apr 23 to May 9."
+          "note": "Neuroscience 2027 is an OCTOBER meeting. The last October meeting published April 23 to May 7 and only afterwards extended to May 9, so May 7 is the real close. The stored May 27 came from a November-meeting cycle and would have been about five weeks late."
         },
         {
           "type": "meeting",
@@ -1576,7 +1583,7 @@ window.RRC_DATA = {
           "time": "17:00 EST",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "Protective floor. SfN anchors late January (Jan 29, Jan 27, Jan 26 in recent cycles) and then extends. Plan for mid-January and never plan on an extension. Note a nanosymposium is a second route to organising a session and it rides the ABSTRACT deadline, not this one."
+          "note": "SfN publishes a date and then extends it, so the published date is the one that binds you. Verified published opens: Jan 23 2024 (later extended to Jan 29), Jan 22 2025 (extended), Jan 21 2026. Plan for the third week of January and never plan on an extension. A nanosymposium is a second route to organising a session and it rides the ABSTRACT deadline instead."
         },
         {
           "type": "window",
@@ -1624,7 +1631,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "An MD or DO, US citizen or permanent resident, employed by a domestic nonprofit or government institution, with qualified educational debt of at least 20 percent of your institutional base salary, doing qualifying research an average of 20 hours a week (260 hours per 13-week quarter). No PGY floor. Two things quietly disqualify residents: research salary or funding from a for-profit entity, and federal employment above 20 hours a week, which can include a heavy VA appointment.",
       "cost_band": "n/a",
-      "notes": "Repays one quarter of your total eligible debt per year up to $50,000, so you need about $200,000 in debt to reach the maximum. NIH also pays the IRS 39 percent of the repayment, making the real ceiling closer to $69,500 a year. NIH restructured the extramural programs in 2026 into three: L30 clinical research, L40 pediatric, L70 FOCUS. L32, L50 and L60 are gone. Most psychiatry residents doing patient-oriented work belong in L30. Your reference letters AND your institutional business official's certification are due on the same day as the application, and that certification must promise you paid protected research time for two years, so start the institutional conversation in September.",
+      "notes": "Repays one quarter of your total eligible debt per year up to $50,000, so you need about $200,000 in debt to reach the maximum. NIH also pays the IRS 39 percent of the repayment, making the real ceiling closer to $69,500 a year. NIH restructured the extramural programs in 2026 into three: L30 clinical research, L40 pediatric, L70 FOCUS. L32, L50 and L60 are gone. Most psychiatry residents doing patient-oriented work belong in L30. Your reference letters AND your institutional business official's certification are due on the same day as the application, and that certification must promise you paid protected research time for two years, so start the institutional conversation in September. LETTERS ARE THE USUAL KILLER: you need a MINIMUM of three and a maximum of five referees, and if you apply as a mentored research scientist one must be your mentor. All of them, plus the institutional certification, are due on the application date itself. Fewer than three received and the application is administratively dead. Ask in September.",
       "events": [
         {
           "type": "window",
@@ -1672,7 +1679,8 @@ window.RRC_DATA = {
         "suicide"
       ],
       "pgy": [
-        4
+        4,
+        5
       ],
       "eligibility": "Requires a doctoral degree AND, for an MD, a MINIMUM OF PGY-IV TRAINING, plus employment in a research training or faculty research position. BBRF states it is intended for advanced post-doctoral fellows, instructors, and assistant professors, and its FAQ says first-year post-docs are ineligible. A PGY-1, PGY-2, or PGY-3 cannot receive this. An on-site mentor is mandatory. Anyone who has been PI on an R01 or VA Merit is out.",
       "cost_band": "n/a",
@@ -1717,7 +1725,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "No PGY floor, but the binding rule makes this a post-residency award in practice: at the time of award you must hold a full-time academic appointment and commit at least 75 percent of full-time professional effort (nine person-months) to career development. That is incompatible with ACGME clinical duties, so a resident plans a K, they do not submit one. Clinical doctoral degree required, plus citizenship or permanent residence. Prior R01 or major K holders are ineligible. One important exception, explicit in both K23 announcements and absent from the K08 ones: candidates may submit an application BEFORE completing clinical training. So a PGY-4 finishing in June with a faculty appointment lined up can legitimately submit on the October date.",
       "cost_band": "n/a",
-      "notes": "Listed for lead time. NIMH funds K08 and K23 at up to $100,000 salary plus $50,000 research costs a year, typically four years. A mentor is mandatory and must be named before submission. NIH eliminated the dedicated AIDS due dates in 2026, so HIV-related applications now use the standard dates. All applications are due 5:00 pm local time at your institution, and a date falling on a weekend or federal holiday shifts to the next business day.",
+      "notes": "Listed for lead time. NIMH funds K08 and K23 at up to $100,000 salary plus $50,000 research costs a year, typically four years. A mentor is mandatory and must be named before submission. NIH eliminated the dedicated AIDS due dates in 2026, so HIV-related applications now use the standard dates. All applications are due 5:00 pm local time at your institution, and a date falling on a weekend or federal holiday shifts to the next business day. THE PREREQUISITE THAT KILLS K APPLICATIONS: three to five reference letters, submitted by the referees themselves through a separate system, not bundled into your application. Start eight weeks out.",
       "events": [
         {
           "type": "deadline",
@@ -1778,7 +1786,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "You must be in an accredited US or Canadian PSYCHIATRY residency for the full duration of the fellowship. PGY rules differ by track: most accept PGY-1 or PGY-2 with two years of training remaining, but Diversity Leadership and Community Diversity require PGY-2 or above, and Psychiatric Research wants PGY-3 or later with protected research time. PGY-3s and PGY-4s qualify if a subspecialty fellowship will cover the remaining years. IMGs are eligible; only the SAMHSA and Spurlock tracks require US citizenship or permanent residency. Two tracks accept post-residency applicants and a graduating PGY-4 should not rule them out: Spurlock Congressional (resident or early career, 1 to 7 years beyond residency) and Psychiatric Research.",
       "cost_band": "n/a",
-      "notes": "Nine fellowships, one application window: Leadership, Child and Adolescent, Diversity Leadership, Community Diversity (offered every other year), Public Psychiatry, Edwin Valdiserri Correctional, Psychiatric Research, Jeanne Spurlock Congressional, and Vanguard/SAMHSA Minority. Two catches. Vanguard runs on a different cycle and its next deadline is not posted. And the first 500 resident members to submit a completed application get free 2027 Annual Meeting registration plus three nights of lodging, so applying early is worth real money. Spurlock pays $100,000. Email fellowships@psych.org. TWO tracks are nomination-only with one nominee per residency program, the APA/APAF Leadership Fellowship (the flagship, up to 20 awards) and the Psychiatric Research Fellowship, so for those the real deadline is your program's internal selection months earlier.",
+      "notes": "Nine fellowships, one application window: Leadership, Child and Adolescent, Diversity Leadership, Community Diversity (offered every other year), Public Psychiatry, Edwin Valdiserri Correctional, Psychiatric Research, Jeanne Spurlock Congressional, and Vanguard/SAMHSA Minority. Two catches. Vanguard runs on a different cycle and its next deadline is not posted. And the first 500 resident members to submit a completed application get free 2027 Annual Meeting registration plus three nights of lodging, so applying early is worth real money. Spurlock pays $100,000. Email fellowships@psych.org. TWO tracks are nomination-only with one nominee per residency program, the APA/APAF Leadership Fellowship (the flagship, up to 20 awards) and the Psychiatric Research Fellowship, so for those the real deadline is your program's internal selection months earlier. Two further catches. APAF reserves the right to CLOSE THE APPLICATION EARLY if it receives its maximum number of applications, and it does not publish what that maximum is, so March 15 is a ceiling and not a plan. And six of the nine tracks need THREE online references submitted by the referees themselves, one of them from your training director or department chair.",
       "events": [
         {
           "type": "window",
@@ -1815,7 +1823,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "Residents, fellows, or junior faculty at a beginner or intermediate research career stage, with NO PGY floor. You must be training in the US or Canada (international applicants use a separate form and need institutional nomination), be an APA member or eligible to become one, and you are NOT eligible if you already hold a federal research award such as an R01 or R03.",
       "cost_band": "n/a",
-      "notes": "Pays a $3,600 stipend in three instalments, and it is genuinely mentored. The commitment is the catch: attendance is mandatory at the two-day colloquium, a webinar before and after, an early research career breakfast, a six-month booster at ACNP in January, and a twelve-month booster at SOBP in the spring. Getting leave for ACNP in January is the part to check before applying. Contact colloquium@psych.org.",
+      "notes": "Pays a $3,600 stipend in three instalments, and it is genuinely mentored. The commitment is the catch: attendance is mandatory at the two-day colloquium, a webinar before and after, an early research career breakfast, a six-month booster at ACNP in January, and a twelve-month booster at SOBP in the spring. Getting leave for ACNP in January is the part to check before applying. Contact colloquium@psych.org. The packet needs a letter of recommendation from your research mentor or another faculty member, plus a CV or biosketch (5 pages max), a 500-word abstract, a two-page research statement and a 250-word personal statement. Ask for the letter well before the January close.",
       "events": [
         {
           "type": "window",
@@ -1999,10 +2007,10 @@ window.RRC_DATA = {
         {
           "type": "deadline",
           "label": "Application deadline",
-          "date": "2027-06-02",
+          "date": "2027-06-01",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "June 2 confirmed for the 2026 cycle, but the 2025 deadline was June 27, so this date moves by weeks between cycles. AACAP's own 2026 flyer said June 1 while the award page said June 2. Treat the month as reliable and the day as not."
+          "note": "June 1 is the date AACAP's own 2026 awards flyer gives for both Educational Outreach awards. The award page said June 2; use the earlier."
         }
       ]
     },
@@ -2030,7 +2038,7 @@ window.RRC_DATA = {
       ],
       "eligibility": "Child and adolescent psychiatry fellows who are AACAP members and who attend and present a new research poster in person at the Annual Meeting. Not open to general psychiatry residents.",
       "cost_band": "n/a",
-      "notes": "There is no application. The Program Committee reviews every new research poster submitted by a child and adolescent psychiatry fellow and picks the winner, and non-recipients are never notified. So the only action is submitting the poster itself. $1,000 honorarium plus a plaque at the Junior Research Scholar Luncheon.",
+      "notes": "There is no application. The Program Committee reviews every new research poster submitted by a child and adolescent psychiatry fellow and picks the winner, and non-recipients are never notified. So the only action is submitting the poster itself. $1,000 honorarium plus a plaque at the Junior Research Scholar Luncheon. A disclosure of financial relationships form is required for ALL presenters and authors, and AACAP rejects the submission outright if those disclosures do not arrive.",
       "events": [
         {
           "type": "deadline",
@@ -2074,7 +2082,7 @@ window.RRC_DATA = {
       ],
       "eligibility": "Child and adolescent psychiatry residents or fellows, or early career psychiatrists within seven years of finishing fellowship. General psychiatry residents are not named in AACAP's eligibility list, so they are very likely out, but AACAP does not publish an explicit exclusion. AACAP membership required.",
       "cost_band": "n/a",
-      "notes": "Up to $8,000 per recipient across two disbursements, for a 12 to 16 week project, one or two awardees a year. A named mentor is a scored requirement. Deliverables include preliminary and final reports and an AACAP News article with your mentor as second author. This is child welfare and maltreatment work, not forensic psychiatry.",
+      "notes": "Up to $8,000 per recipient across two disbursements, for a 12 to 16 week project, one or two awardees a year. A named mentor is a scored requirement. Deliverables include preliminary and final reports and an AACAP News article with your mentor as second author. This is child welfare and maltreatment work, not forensic psychiatry. TWO letters written by other people are mandatory: one from your residency training director (or a professional reference if you have no supervisor) and one from your proposed mentor, each two pages maximum. Missing either kills the application.",
       "events": [
         {
           "type": "deadline",
@@ -2137,7 +2145,7 @@ window.RRC_DATA = {
         5
       ],
       "cost_band": "n/a",
-      "notes": "$20,000 across two years. The deadline moved from May 1 in 2025 to April 1 in 2026, so check the page.",
+      "notes": "$20,000 across two years. The deadline moved from May 1 in 2025 to April 1 in 2026, so check the page. ENDORSER TRAP: your mentor's letter must be uploaded BY THE MENTOR, not by you, and an incomplete application is never forwarded for scientific review. Start asking in January.",
       "events": [
         {
           "type": "deadline",
@@ -2242,15 +2250,15 @@ window.RRC_DATA = {
         5
       ],
       "cost_band": "n/a",
-      "notes": "Up to $10,000 for a year of support plus a $2,000 mentor stipend, and it funds travel to both the AACAP Annual Meeting and the NIDA Clinical Trials Network annual meeting.",
+      "notes": "Up to $10,000 for a year of support plus a $2,000 mentor stipend, and it funds travel to both the AACAP Annual Meeting and the NIDA Clinical Trials Network annual meeting. THREE letters, EMAILED SEPARATELY BY THE WRITERS rather than uploaded by you: your mentor, your department chair or program director, and a co-mentor if applicable. That is three other people's calendars sitting between you and this award.",
       "events": [
         {
           "type": "deadline",
           "label": "Application deadline",
-          "date": "2026-12-03",
+          "date": "2026-09-30",
           "confidence": "unconfirmed",
           "recurs": "annual",
-          "note": "NO 2026 DATE HAS BEEN ANNOUNCED. AACAP's only statement is its flyer saying 'FALL 2026'. Prior cycles: Nov 3 2021, Nov 3 2022, Nov 30 2023, Sep 30 2024, Dec 3 2025. Check the page weekly from September. Note the page's live submit link currently points at last year's closed form."
+          "note": "NO 2026 DATE IS ANNOUNCED. AACAP's only 2026 statement is its flyer saying 'FALL 2026'. Sept 30 is a deliberately EARLY placeholder, not a published date: verified prior closes span Sept 30 2024 to Dec 3 2025. Check the page weekly from September. The page's live submit link currently points at last year's closed form."
         }
       ],
       "id": "aacap-sud-training-award",
@@ -2277,7 +2285,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "NIMH-supported. Two-day institute at the Annual Meeting plus monthly webinars from November to June, with travel reimbursement up to $2,000. Explicitly open to general psychiatry residents, which most AACAP research programming is not. Materials go to research@aacap.org.",
+      "notes": "NIMH-supported. Two-day institute at the Annual Meeting plus monthly webinars from November to June, with travel reimbursement up to $2,000. Explicitly open to general psychiatry residents, which most AACAP research programming is not. Materials go to research@aacap.org. Only up to 12 scholars are taken, and the two-day institute opens a TWO-YEAR commitment with monthly webinars from November to June. Travel reimbursement up to $2,000. A letter of support is required.",
       "events": [
         {
           "type": "deadline",
@@ -2327,7 +2335,7 @@ window.RRC_DATA = {
       "org_full": "American Academy of Child and Adolescent Psychiatry",
       "category": "funding",
       "url": "https://www.aacap.org/AACAP/Awards/Resident_and_ECP_Awards/AACAP_Pilot_Research_Award_for_Learning_Disabilities.aspx",
-      "eligibility": "Enrolled in a general OR child psychiatry residency or fellowship, or board eligible/certified in child and adolescent psychiatry. Project must address learning problems, ADHD, or cognitive functioning."
+      "eligibility": "Enrolled in a general OR child psychiatry residency or fellowship, or board eligible/certified in child and adolescent psychiatry. Project must address learning problems, ADHD, or cognitive functioning. You must already be an AACAP member or have an application pending at the time you apply (the award does not pay the dues), and you must agree to present a poster on the work at the following year's Annual Meeting."
     },
     {
       "submit_url": "",
@@ -2431,7 +2439,7 @@ window.RRC_DATA = {
           "time": "17:00 Central",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "Every ACNP deadline sits about eight months before its meeting: Apr 18 2024 fed a December 2024 meeting, May 8 2025 fed January 2026, May 14 2026 feeds January 2027. All Thursdays at 5:00 pm Central. Notification is late July. The April date cannot recur while the meeting stays in January."
+          "note": "Every ACNP deadline sits about eight months before its meeting: Apr 18 2024 fed a December 2024 meeting, May 8 2025 fed January 2026, May 14 2026 feeds January 2027. All Thursdays at 5:00 pm Central. Notification is late July. The April date cannot recur while the meeting stays in January. New since the 2026 cycle: the ACNP member enters the supporting letter directly into the submission system as confidential text, so they must be at a computer inside the window. That is a dependency on someone else's calendar, not just their goodwill."
         }
       ]
     },
@@ -2458,7 +2466,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "Predoctoral scholars only: students CURRENTLY ENROLLED in an academic program (MD, MD/PhD, PhD, PsyD, PharmD, MA, MS), at any year of it. A resident is not currently enrolled in a degree program, so RESIDENTS SHOULD APPLY TO THE EARLY CAREER INVESTIGATOR TRACK INSTEAD. Past SOBP travel fellowship recipients may not reapply. Up to 16 selected. Geography: SOBP's two official pages disagree, one limiting to US/Canada/Mexico plus five IBRO regions and the other saying anywhere in the world. Email sobp@sobp.org rather than ruling yourself out.",
       "cost_band": "n/a",
-      "notes": "Listed here so residents do not waste time on it, and because medical students you mentor are eligible. $2,000 plus waived registration for the award year and the two following meetings, and the $40 abstract fee and member-sponsor requirement are waived.",
+      "notes": "Listed here so residents do not waste time on it, and because medical students you mentor are eligible. $2,000 plus waived registration for the award year and the two following meetings, and the $40 abstract fee and member-sponsor requirement are waived. Two of the four required documents are written by other people: a faculty letter of support and a SEPARATE letter confirming good academic standing, usually from a registrar or dean's office, which can take weeks.",
       "events": [
         {
           "type": "deadline",
@@ -2525,18 +2533,18 @@ window.RRC_DATA = {
         "global-mh"
       ],
       "pgy": [],
-      "eligibility": "Requires current ISTSS STUDENT membership and nomination by an ISTSS member. ISTSS defines a student as enrolled in a program of study leading to a degree, and a psychiatry residency does not lead to a degree, so a physician resident probably cannot hold student membership and probably cannot win this. ISTSS does not address the case directly. Email info@istss.org before investing effort. Priority goes to students from underrepresented and economically disadvantaged communities.",
+      "eligibility": "ISTSS publishes three criteria: current ISTSS member OR a student member last year, nominated by an ISTSS member, with priority to those who have a presentation accepted. Read the first one carefully: it says current MEMBER, not current STUDENT member, which is looser than the award's name suggests and may admit a resident holding regular or early career membership. ISTSS does not address the case directly, so ask info@istss.org before assuming either way.",
       "cost_band": "n/a",
       "notes": "$2,000 travel grant plus complimentary registration and a plaque. Listed with the eligibility caveat rather than removed, because medical students you mentor clearly do qualify. Package needs a statement of need, a two-page CV, and a letter of recommendation.",
       "events": [
         {
           "type": "deadline",
           "label": "Nomination deadline",
-          "date": "2027-03-17",
+          "date": "2027-03-01",
           "time": "23:59 ET",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "March 17 confirmed for both 2025 and 2026, but it was March 1 in 2024, so treat mid-March as the signal and the day as unfixed. ISTSS has not announced a 2027 meeting."
+          "note": "Deliberate safety floor. ISTSS runs ONE nomination deadline across every award it offers, so they all move together. Confirmed closes: Mar 1 2024, Mar 17 2025, Mar 17 2026."
         }
       ]
     },
@@ -2719,7 +2727,7 @@ window.RRC_DATA = {
         {
           "type": "deadline",
           "label": "Round 2, tied to the January poster window",
-          "date": "2027-01-23",
+          "date": "2027-01-22",
           "time": "23:59 ET",
           "confidence": "projected",
           "recurs": "annual",
@@ -2852,8 +2860,8 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "eligibility": "A current general psychiatry resident, child and adolescent fellow, or someone who graduated within the past two years. If the paper is co-authored you must be first author, it must have been written while you were a trainee, and your program director must review it. Your PD and institution must be AADPRT members in good standing.",
-      "notes": "The best fit on this calendar for work you have already done: it takes a published OR unpublished manuscript in child and adolescent psychiatry, up to 40 pages, and the committee weights your own role in conceiving and executing it above everything else. Papers on psychiatric education are strongly encouraged. $500 honorarium plus registration, airfare, two hotel nights, and meals.",
+      "eligibility": "A current general psychiatry resident, a child and adolescent psychiatry fellow, or someone who graduated within the past two years from a general or child training program. If the paper is co-authored you must be first author, it must have been written while you were a trainee, and your program director must review it. Your PD and institution must be AADPRT members in good standing.",
+      "notes": "The best fit on this calendar for work you have already done: it takes a published OR unpublished manuscript in child and adolescent psychiatry, up to 40 pages, and the committee weights your own role in conceiving and executing it above everything else. Papers on psychiatric education are strongly encouraged. $500 honorarium plus registration, airfare, two hotel nights, and meals. Up to 40 pages excluding bibliography. Note AADPRT membership renewal closes Aug 31 and expired institutional dues block submission, the same trap the Ginsberg Fellowship has.",
       "events": [
         {
           "type": "deadline",
@@ -2960,7 +2968,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "Four programs share one application route: Holtzman (preclinical), Early Career Investigators, International, and NIDA Director's (which requires existing NIDA support). Only one award per person per year. IMPORTANT AMBIGUITY: Holtzman and Early Career both say 'not more than 5 years beyond their doctorate or residency', which can be read as either including or excluding someone currently in residency. CPDD does not resolve it. Email info@cpdd.org before investing in a packet.",
       "cost_band": "n/a",
-      "notes": "Three of the four require an abstract, and the abstract deadline is a week earlier than the award deadline, so this is really a January 7 decision, not a January 14 one. Values: $1,000 plus comped registration for Holtzman, up to $1,500 Early Career, up to $2,500 International, up to $1,000 NIDA Director's. A separate MySafeRx award ($2,000) is described on the awards page but is not in the submission portal, so its deadline is unknown.",
+      "notes": "Three of the four require an abstract, and the abstract deadline is a week earlier than the award deadline, so this is really a January 7 decision, not a January 14 one. Values: $1,000 plus comped registration for Holtzman, up to $1,500 Early Career, up to $2,500 International, up to $1,000 NIDA Director's. A separate MySafeRx award ($2,000) is described on the awards page but is not in the submission portal, so its deadline is unknown. The abstract closes about five days BEFORE the award application, so this is really an early-December decision rather than a mid-December one.",
       "events": [
         {
           "type": "window",
@@ -3041,7 +3049,7 @@ window.RRC_DATA = {
       ],
       "eligibility": "NRMP requires that you have completed a psychiatry residency, so the operative year is PGY-4 applying for a fellowship starting after graduation. Forensic programs have voluntarily adopted the All In policy, meaning participating programs must place every position in the match, so there is no legitimate route around it.",
       "cost_band": "n/a",
-      "notes": "Forensic matches six weeks before addiction and eleven weeks before the main psychiatry match. The rank order list certification in early October is the last NRMP date, but it is NOT the last date that ends your ability to act: applying to programs is a separate and earlier process, and you cannot rank a program that never received your application. Program-level application deadlines are set per program and fall before Oct 7.",
+      "notes": "Forensic matches six weeks before addiction and eleven weeks before the main psychiatry match. The rank order list certification in early October is the last NRMP date, but it is NOT the last date that ends your ability to act: applying to programs is a separate and earlier process, and you cannot rank a program that never received your application. Program-level application deadlines are set per program and fall before Oct 7. REGISTERING FOR THE MATCH IS NOT APPLYING. Every date in this entry is an NRMP administrative step. You apply to programs separately and earlier, through ERAS, and you cannot rank a program that never received your application. Registration is also not complete until the fee is actually paid: an unpaid fee withdraws you from the match no matter how good your rank list is.",
       "events": [
         {
           "type": "deadline",
@@ -3093,7 +3101,7 @@ window.RRC_DATA = {
       ],
       "eligibility": "Covers exactly two subspecialties: child and adolescent psychiatry, and consultation-liaison psychiatry. Child fellowship can begin in the PGY-4 year, so CAP applicants apply during PGY-3. C-L requires a completed psychiatry residency, so those applicants are PGY-4. Geriatric psychiatry is NOT in this match and is not in ERAS either. Addiction psychiatry is in the Medicine and Pediatric Specialties Match.",
       "cost_band": "n/a",
-      "notes": "The CAP-applies-a-year-early asymmetry is the thing residents most often get wrong. Dates below are for July 2027 appointments and NRMP shifts them every year, so re-check rather than assuming they recur.",
+      "notes": "The CAP-applies-a-year-early asymmetry is the thing residents most often get wrong. Dates below are for July 2027 appointments and NRMP shifts them every year, so re-check rather than assuming they recur. REGISTERING FOR THE MATCH IS NOT APPLYING. Every date in this entry is an NRMP administrative step. You apply to programs separately and earlier, through ERAS, and you cannot rank a program that never received your application. Registration is also not complete until the fee is actually paid: an unpaid fee withdraws you from the match no matter how good your rank list is.",
       "events": [
         {
           "type": "deadline",
@@ -3128,7 +3136,7 @@ window.RRC_DATA = {
     },
     {
       "id": "mps-addiction-match",
-      "name": "Medicine and Pediatric Specialties Match (addiction psychiatry)",
+      "name": "Medicine and Pediatric Specialties Match (addiction, sleep, palliative, addiction medicine)",
       "org": "NRMP",
       "org_full": "National Resident Matching Program",
       "category": "milestone",
@@ -3136,7 +3144,10 @@ window.RRC_DATA = {
       "submit_url": "",
       "verified_on": "2026-08-18",
       "subspecialties": [
-        "addiction"
+        "addiction",
+        "general",
+        "consult-liaison",
+        "geriatric"
       ],
       "research_areas": [],
       "pgy": [
@@ -3144,8 +3155,8 @@ window.RRC_DATA = {
         4
       ],
       "cost_band": "n/a",
-      "eligibility": "Requires satisfactory completion of a general psychiatry residency, so the operative year is PGY-4.",
-      "notes": "Addiction psychiatry does not run in the Psychiatry Fellowship Match, which catches people out every year. It has its own calendar, and it matches five weeks before the psychiatry match.",
+      "eligibility": "Requires a completed general psychiatry residency for most tracks, so PGY-4 is the operative year. FOUR fellowships in this match are open to psychiatry residents, not just one: Addiction Psychiatry, Addiction Medicine, Sleep Medicine, and Hospice and Palliative Medicine. Hospice and Palliative is unusual in requiring only three clinical years rather than a completed residency.",
+      "notes": "Addiction psychiatry does not run in the Psychiatry Fellowship Match, which catches people out every year. It has its own calendar, and it matches five weeks before the psychiatry match. REGISTERING FOR THE MATCH IS NOT APPLYING. Every date in this entry is an NRMP administrative step. You apply to programs separately and earlier, through ERAS, and you cannot rank a program that never received your application. Registration is also not complete until the fee is actually paid: an unpaid fee withdraws you from the match no matter how good your rank list is. Most residents know only about addiction psychiatry here. Sleep medicine, hospice and palliative medicine, and addiction medicine all run in this same match on these same dates, and all four are genuinely open to psychiatry. If you are weighing any of them, this is one calendar, not four.",
       "events": [
         {
           "type": "deadline",
@@ -3176,6 +3187,716 @@ window.RRC_DATA = {
           "confidence": "confirmed"
         }
       ]
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general"
+      ],
+      "research_areas": [
+        "health-services"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "A seat on the APA Board of Trustees, which is the most senior national leadership role open to a resident in American psychiatry. Nationally elected.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Nomination deadline",
+          "date": "2026-09-01",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "apa-rfm-trustee",
+      "name": "APA Resident-Fellow Member Trustee-Elect",
+      "org": "APA",
+      "org_full": "American Psychiatric Association",
+      "category": "fellowship",
+      "url": "https://www.psychiatry.org/residents-medical-students/residents/leadership-positions",
+      "eligibility": "Any APA Resident-Fellow Member who will still be in training for the full two-year term (one year as non-voting Trustee-Elect, one as a voting Trustee). Self-nomination is allowed. Requires letters of recommendation."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general"
+      ],
+      "research_areas": [
+        "clinical-trials",
+        "basic-neuro",
+        "neuroimaging",
+        "genetics",
+        "epidemiology",
+        "health-services"
+      ],
+      "pgy": [
+        3,
+        4,
+        5
+      ],
+      "cost_band": "n/a",
+      "notes": "The 'skip the postdoc' award. Unusual and highly competitive, but it exists precisely for people finishing training who are ready to run their own lab, and most residents have never heard of it. Requires heavy institutional sponsorship, so start with your department chair, not the application.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline",
+          "date": "2026-09-10",
+          "time": "17:00 local",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "nih-dp5-early-independence",
+      "name": "NIH Director's Early Independence Award (DP5)",
+      "org": "NIH",
+      "org_full": "National Institutes of Health Common Fund",
+      "category": "funding",
+      "url": "https://commonfund.nih.gov/earlyindependence",
+      "eligibility": "For people completing clinical or research training within a defined window, which as of now means the class graduating June 2027: current PGY-4s and current fellows. It lets you skip the traditional postdoc and go straight to independence."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general"
+      ],
+      "research_areas": [
+        "clinical-trials",
+        "basic-neuro",
+        "neuroimaging",
+        "genetics"
+      ],
+      "pgy": [
+        2,
+        3
+      ],
+      "cost_band": "n/a",
+      "notes": "Spend your PGY-4 year doing research inside the NIMH intramural program. For a resident serious about a research career this is one of the highest-leverage years available, and the December date is for PRIORITY consideration, so earlier is better.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Priority consideration deadline",
+          "date": "2026-12-01",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "nimh-pgy4-residency",
+      "name": "NIMH PGY-4 Psychiatry Residency Research Program",
+      "org": "NIMH",
+      "org_full": "National Institute of Mental Health",
+      "category": "fellowship",
+      "url": "https://www.nimh.nih.gov/research/research-conducted-at-nimh/scientific-director/office-of-fellowship-and-training",
+      "eligibility": "Psychiatry residents who will have completed all ACGME clinical rotation requirements before starting, so in practice you apply as a PGY-3 for your PGY-4 year. An allied three-year NIMH clinical fellowship also exists."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general"
+      ],
+      "research_areas": [
+        "health-services",
+        "med-ed"
+      ],
+      "pgy": [
+        2,
+        3,
+        4
+      ],
+      "cost_band": "n/a",
+      "notes": "Two-year fellowship embedding you in a GAP committee alongside senior psychiatrists working on national position papers. One of the few routes where a resident does sustained scholarly work with people well outside their own institution.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline",
+          "date": "2026-10-01",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "gap-fellowship",
+      "name": "GAP Fellowship",
+      "org": "GAP",
+      "org_full": "Group for the Advancement of Psychiatry",
+      "category": "fellowship",
+      "url": "https://www.ourgap.org/gap-fellowship",
+      "eligibility": "PGY-2 or PGY-3 residents, PGY-4 residents entering a fellowship, or first-year fellows in a two-year fellowship, at any accredited US or Canadian program."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general"
+      ],
+      "research_areas": [
+        "med-ed",
+        "health-services"
+      ],
+      "pgy": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost_band": "n/a",
+      "notes": "Up to five awarded. Requires an educational innovation project proposal, like the Ginsberg. Same awards cycle and deadline as the Ginsberg and Henderson awards, and you may be nominated for more than one.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Nomination deadline",
+          "date": "2026-09-22",
+          "time": "23:59 CT",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "aadprt-img-fellowship",
+      "name": "AADPRT Nyapati Rao and Francis Lu IMG Fellowship",
+      "org": "AADPRT",
+      "org_full": "American Association of Directors of Psychiatric Residency Training",
+      "category": "fellowship",
+      "url": "https://www.aadprt.org/annual-meeting/awards-fellowships/award-detail?awardsid=97",
+      "eligibility": "INTERNATIONAL MEDICAL GRADUATE psychiatry residents and fellows only: PGY-1, 2, 3, CAP1 fellows, and PGY-4s committed to a full-time fellowship. Training-director nominated, and your PD and institution must have current AADPRT dues (they expire Aug 31)."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "child",
+        "general"
+      ],
+      "research_areas": [
+        "med-ed",
+        "health-services"
+      ],
+      "pgy": [
+        4,
+        5
+      ],
+      "cost_band": "n/a",
+      "notes": "Two-year fellowship placing you on AACAP Council, JAACAP, or the Program Committee. Up to $2,000.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline",
+          "date": "2026-11-20",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "aacap-emerging-leaders",
+      "name": "AACAP Emerging Leaders Fellowship",
+      "org": "AACAP",
+      "org_full": "American Academy of Child and Adolescent Psychiatry",
+      "category": "fellowship",
+      "url": "https://www.aacap.org/AACAP/Awards/Resident_and_ECP_Awards/Emerging_Leaders_Fellowship.aspx",
+      "eligibility": "CAP fellows, PGY-4 GENERAL psychiatry residents, and triple board or post-pediatric-portal residents in their final year. Note general psychiatry PGY-4s are explicitly included, which most AACAP programming does not do."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general",
+        "neuropsychiatry"
+      ],
+      "research_areas": [
+        "psychosis",
+        "neuroimaging",
+        "genetics",
+        "clinical-trials"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "A research grant rather than a travel award, and the OR test means a resident within five years of the MD qualifies regardless of age.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline",
+          "date": "2026-10-09",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Opens Aug 3."
+        }
+      ],
+      "id": "sirs-research-fund",
+      "name": "SIRS Research Fund Award",
+      "org": "SIRS",
+      "org_full": "Schizophrenia International Research Society",
+      "category": "funding",
+      "url": "https://schizophreniaresearchsociety.org/join/research-fund-award/",
+      "eligibility": "Early career researchers: under 40 by the congress OR within five years post-doc of your terminal degree, career breaks taken into account."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general",
+        "neuropsychiatry"
+      ],
+      "research_areas": [
+        "psychosis",
+        "neuroimaging",
+        "genetics"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Rare among honorific awards in accepting self-nomination, which removes the usual barrier for a resident with no senior sponsor.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Nomination deadline",
+          "date": "2026-12-01",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Opens Sept 1."
+        }
+      ],
+      "id": "sirs-rising-star",
+      "name": "SIRS Rising Star Award (honorific)",
+      "org": "SIRS",
+      "org_full": "Schizophrenia International Research Society",
+      "category": "award",
+      "url": "https://schizophreniaresearchsociety.org/meetings/awards-and-grants/",
+      "eligibility": "Current SIRS members. SELF-NOMINATION IS EXPLICITLY ALLOWED, so unlike most honorific awards you do not need to find a senior nominator."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general"
+      ],
+      "research_areas": [
+        "psychopharmacology",
+        "clinical-trials"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "No career-stage bar at all, so a resident who publishes there is eligible on the same terms as a full professor.",
+      "events": [
+        {
+          "type": "window",
+          "label": "Nomination window",
+          "start": "2026-11-01",
+          "end": "2027-01-27",
+          "time": "17:00 CT",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "ascp-wender-paper",
+      "name": "ASCP Paul Wender Best Paper Award",
+      "org": "ASCP",
+      "org_full": "American Society of Clinical Psychopharmacology",
+      "category": "award",
+      "url": "https://ascpp.org/paul-wender-best-paper-in-the-journal-of-clinical-psychiatry-award/",
+      "eligibility": "Anyone who published an original report or meta-analysis in The Journal of Clinical Psychiatry in the qualifying year. No career-stage bar and no membership requirement."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general",
+        "neuropsychiatry"
+      ],
+      "research_areas": [
+        "basic-neuro",
+        "psychopharmacology"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Biomedical Research Awareness Day fellowship, focused on science communication and advocacy for animal research rather than on doing the research itself. A distinct route into ACNP.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline",
+          "date": "2027-06-01",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "June 1 has been unusually stable across cycles."
+        }
+      ],
+      "id": "acnp-brad-fellowship",
+      "name": "ACNP/AMP BRAD Fellowship",
+      "org": "ACNP",
+      "org_full": "American College of Neuropsychopharmacology",
+      "category": "fellowship",
+      "url": "https://acnp.org/annual-meeting/travel-awards/",
+      "eligibility": "Any early career scientist holding an MD, explicitly including psychiatry residents, with direct or indirect experience of animal research. US legal residents."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general",
+        "child",
+        "psychotherapy"
+      ],
+      "research_areas": [
+        "trauma",
+        "clinical-trials",
+        "global-mh"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Unlike the ISTSS student awards, this one does not depend on student membership, so it is the cleaner ISTSS route for a physician resident.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Nomination deadline",
+          "date": "2027-03-01",
+          "time": "23:59 ET",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "ISTSS runs one nomination deadline across all its awards; safety floor set at the earliest observed close."
+        }
+      ],
+      "id": "istss-danieli-award",
+      "name": "ISTSS Bela and Chaim Danieli Early Career Professional Award",
+      "org": "ISTSS",
+      "org_full": "International Society for Traumatic Stress Studies",
+      "category": "award",
+      "url": "https://istss.org/awards/professional-awards/bela-and-chaim-danieli-early-career-professional-award/",
+      "eligibility": "Any psychiatry resident within eight years of the MD, at any PGY level, including PGY-4 and fellows. SELF-NOMINATION IS EXPLICITLY ALLOWED."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general",
+        "child",
+        "community-public"
+      ],
+      "research_areas": [
+        "trauma",
+        "epidemiology",
+        "global-mh"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Ten-year window and a broad definition of underrepresentation make this reachable for most residents who qualify.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Nomination deadline",
+          "date": "2027-03-01",
+          "time": "23:59 ET",
+          "confidence": "projected",
+          "recurs": "annual"
+        }
+      ],
+      "id": "istss-underrepresented-scholars",
+      "name": "ISTSS Underrepresented Scholars Award",
+      "org": "ISTSS",
+      "org_full": "International Society for Traumatic Stress Studies",
+      "category": "award",
+      "url": "https://istss.org/awards/professional-awards/underrepresented-scholars-award/",
+      "eligibility": "Within ten years of your highest degree, and identifying with a group underrepresented in academia or in traumatic stress, which ISTSS defines broadly."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "child",
+        "psychotherapy"
+      ],
+      "research_areas": [
+        "med-ed",
+        "health-services"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Up to $4,000 for psychodynamic child work. Two awards. The absence of any career-stage bar is unusual and makes it winnable early.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline",
+          "date": "2027-04-16",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "April 17 confirmed for the 2026 cycle."
+        }
+      ],
+      "id": "aacap-ldrf-grant",
+      "name": "AACAP Leatherman-Drell-Ritvo Fund Grant Award",
+      "org": "AACAP",
+      "org_full": "American Academy of Child and Adolescent Psychiatry",
+      "category": "funding",
+      "url": "https://www.aacap.org/AACAP/Awards/Leatherman-Drell-Ritvo_Fund_Grant_Award/Home.aspx",
+      "eligibility": "Any AACAP member or pending applicant. NO CAREER-STAGE BAR, so a resident or fellow member qualifies on the published rule."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general",
+        "neuropsychiatry"
+      ],
+      "research_areas": [
+        "basic-neuro",
+        "neuroimaging",
+        "genetics",
+        "clinical-trials"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "There is NO application and no deadline: the journals select from what they publish. Listed because it changes where you send a paper. A resident who first-authors in Biological Psychiatry is automatically in the running.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "No application; selected from published papers",
+          "date": "2027-05-06",
+          "confidence": "unconfirmed",
+          "note": "No deadline exists. Dated to the annual meeting only so it appears on the timeline as a reminder when choosing a journal."
+        }
+      ],
+      "id": "sobp-journal-awards",
+      "name": "SOBP journal paper awards (Somerfeld-Ziskind and siblings)",
+      "org": "SOBP",
+      "org_full": "Society of Biological Psychiatry",
+      "category": "award",
+      "url": "https://sobp.org/awards/current-awards/",
+      "eligibility": "Any FIRST AUTHOR of a top-ranked paper in Biological Psychiatry, or its sister journals CNNI and GOS. No career-stage bar, no membership requirement."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "general",
+        "consult-liaison"
+      ],
+      "research_areas": [],
+      "pgy": [
+        3,
+        4
+      ],
+      "cost_band": "n/a",
+      "notes": "Almost no psychiatry resident knows this is open to them. It runs on its OWN calendar, earlier than the psychiatry match, so finding out late means finding out too late.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Rank order list certification deadline",
+          "date": "2026-09-09",
+          "time": "21:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Match Day",
+          "date": "2026-09-23",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        }
+      ],
+      "id": "pain-medicine-match",
+      "name": "Pain Medicine Fellowship Match",
+      "org": "NRMP",
+      "org_full": "National Resident Matching Program",
+      "category": "milestone",
+      "url": "https://www.nrmp.org/fellowship/pain-medicine/",
+      "eligibility": "Psychiatry residency graduates. ABPN issues the pain medicine subspecialty certificate to psychiatrists, so an ACGME pain medicine fellowship is a genuine psychiatry route. Operative year is PGY-4."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "neuropsychiatry",
+        "general",
+        "consult-liaison"
+      ],
+      "research_areas": [],
+      "pgy": [
+        3,
+        4
+      ],
+      "cost_band": "n/a",
+      "notes": "A neuropsychiatry-adjacent route that runs in the Rehabilitation Medicine Match, a third calendar distinct from both the psychiatry and MPS matches.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Match opens, registration",
+          "date": "2026-09-16",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Rank order list certification deadline",
+          "date": "2026-12-02",
+          "time": "21:00 ET",
+          "confidence": "confirmed"
+        }
+      ],
+      "id": "brain-injury-match",
+      "name": "Brain Injury Medicine Fellowship (Rehabilitation Medicine Match)",
+      "org": "NRMP",
+      "org_full": "National Resident Matching Program",
+      "category": "milestone",
+      "url": "https://www.nrmp.org/fellowship/rehabilitation-medicine/",
+      "eligibility": "Psychiatry residents who have completed residency, so PGY-4 is the application year."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "addiction",
+        "general",
+        "community-public"
+      ],
+      "research_areas": [
+        "substance-use",
+        "health-services"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Two more checkboxes on the SAME form as the resident abstract award, so one submission can enter three awards at zero extra effort. Ticking makes you eligible, not selected.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Tied to whichever ASAM poster round you submit in",
+          "date": "2026-10-09",
+          "confidence": "unconfirmed",
+          "recurs": "annual",
+          "note": "Safety floor matching the resident abstract award."
+        }
+      ],
+      "id": "asam-abstract-award-family",
+      "name": "ASAM abstract awards: Representation in Research and Underserved Population",
+      "org": "ASAM",
+      "org_full": "American Society of Addiction Medicine",
+      "category": "award",
+      "url": "https://www.asam.org/membership/asam-award-programs/asam-abstract-submission-awards",
+      "eligibility": "Any poster primary author, residents included. Representation in Research is for authors from listed backgrounds; Underserved Population is for abstracts addressing underserved populations."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "consult-liaison",
+        "general"
+      ],
+      "research_areas": [
+        "health-services",
+        "qi-safety",
+        "clinical-trials"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Zero extra effort: entry is the abstract you already submitted, though you must upload your e-poster by the earlier award cutoff to be judged. First, second and third place, plus a separate best case report poster award.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "E-poster upload to be judged (entry is the abstract deadline)",
+          "date": "2026-10-14",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "aclp-trainee-poster-award",
+      "name": "ACLP Best Trainee Poster Award",
+      "org": "ACLP",
+      "org_full": "Academy of Consultation-Liaison Psychiatry",
+      "category": "award",
+      "url": "https://clpsychiatry.org/about-aclp/awards/",
+      "eligibility": "Trainees presenting a poster at the ACLP Annual Meeting. There is no separate application."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "consult-liaison",
+        "general"
+      ],
+      "research_areas": [
+        "health-services",
+        "clinical-trials",
+        "qi-safety"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Runs on the Wednesday of the Annual Meeting. Capped, and the non-competitive tracks close when the cap fills rather than on the posted date, so apply early rather than on time.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline (or earlier when the cap fills)",
+          "date": "2026-11-01",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        }
+      ],
+      "id": "aclp-research-colloquium",
+      "name": "ACLP Developing Scholarship and Research Colloquium",
+      "org": "ACLP",
+      "org_full": "Academy of Consultation-Liaison Psychiatry",
+      "category": "fellowship",
+      "url": "https://clpsychiatry.org/aclp-developing-scholars-research-colloquium/",
+      "eligibility": "ACLP members at ANY stage of clinical training, with residents explicitly named. You must be registered for the Annual Meeting and able to attend the full day in person. Capped at about 35 people."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "addiction",
+        "general"
+      ],
+      "research_areas": [
+        "substance-use",
+        "clinical-trials"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "Explicitly aimed at people who do NOT already have NIH funding, which is exactly the resident this calendar is for. Pairs you with a mentor.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Application deadline",
+          "date": "2026-09-30",
+          "confidence": "unconfirmed",
+          "recurs": "annual",
+          "note": "The last published cycle closed Sept 30. No current cycle date is posted; check the page."
+        }
+      ],
+      "id": "aaap-nida-mentor-award",
+      "name": "NIDA-AAAP Mentor-Facilitated Training Award",
+      "org": "AAAP",
+      "org_full": "American Academy of Addiction Psychiatry",
+      "category": "funding",
+      "url": "https://www.aaap.org/training-events/nida-aaap-mentor-facilitated-training-award/",
+      "eligibility": "Any resident or clinical fellow in an approved training program, with NO PGY floor, provided you hold no NIH research fellowship, research award, or career development award."
+    },
+    {
+      "submit_url": "",
+      "verified_on": "2026-08-19",
+      "subspecialties": [
+        "child",
+        "psychotherapy"
+      ],
+      "research_areas": [
+        "med-ed"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "notes": "A paper award for a case report, which is one of the few formats a junior resident can produce without data or a lab.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Submission deadline",
+          "date": "2027-04-16",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "April 17 confirmed for the 2026 cycle."
+        }
+      ],
+      "id": "aacap-rieger-award",
+      "name": "AACAP Norbert and Charlotte Rieger Psychodynamic Psychotherapy Award",
+      "org": "AACAP",
+      "org_full": "American Academy of Child and Adolescent Psychiatry",
+      "category": "award",
+      "url": "https://www.aacap.org/AACAP/Awards/Academic_Paper_Awards/Home.aspx",
+      "eligibility": "AACAP members at any level of experience, with trainees explicitly named, so a resident qualifies. The paper must be a psychodynamic psychotherapy case report."
     }
   ]
 };
