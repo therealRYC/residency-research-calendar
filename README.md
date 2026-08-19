@@ -34,10 +34,10 @@ internet connection required after the download.
 | | |
 |---|---|
 | **65** opportunities | across **25** organizations |
-| **159** dated deadlines | conferences, abstracts, travel awards, funding, fellowships, match dates |
-| **103** confirmed | read off the official page and dated |
-| **54** projected | the society repeats annually and we projected from a verified prior cycle |
-| **2** unconfirmed | the programme is real, the date is not established |
+| **171** dated deadlines | conferences, abstracts, travel awards, funding, fellowships, match dates |
+| **105** confirmed | read off the official page and dated |
+| **63** projected | the society repeats annually and we projected from a verified prior cycle |
+| **3** unconfirmed | the programme is real, the date is not established |
 
 Covers general adult, child and adolescent, addiction, consultation-liaison, forensic,
 geriatric, emergency, neuropsychiatry, community and public psychiatry, plus the

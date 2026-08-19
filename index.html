@@ -651,7 +651,7 @@ function expandEvents(opp, hz) {
   (opp.events || []).forEach(ev => {
     const base = Object.assign({}, ev, { generated: false });
     out.push(base);
-    const k = ev.type + ":" + (ev.date || ev.start || "").slice(0, 4);
+    const k = ev.type + ":" + ev.label + ":" + (ev.date || ev.start || "").slice(0, 4);
     seen.add(k);
   });
   (opp.events || []).forEach(ev => {
@@ -661,7 +661,7 @@ function expandEvents(opp, hz) {
     for (let n = 1; n <= 6; n++) {
       const d0 = addYears(anchor, n);
       if (d0 > hz.end) break;
-      const key = ev.type + ":" + d0.getFullYear();
+      const key = ev.type + ":" + ev.label + ":" + d0.getFullYear();
       if (seen.has(key)) continue;
       seen.add(key);
       /* A projected occurrence must never inherit the announced location, and must
