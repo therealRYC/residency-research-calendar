@@ -14,7 +14,7 @@
 
 window.RRC_DATA = {
   "meta": {
-    "version": "1.4.0",
+    "version": "1.5.0",
     "last_updated": "2026-08-19",
     "maintainer": "Robert Chen, UW Psychiatry Research Chief",
     "contribute_url": "https://github.com/therealRYC/residency-research-calendar/issues/new",
@@ -507,11 +507,12 @@ window.RRC_DATA = {
         "med-ed"
       ],
       "pgy": [
+        3,
         4,
         5
       ],
       "cost_band": "n/a",
-      "eligibility": "PGY-4 or above, a C-L psychiatry fellow or related subspecialty fellow, or in the first year of practice after fellowship, judged AT THE TIME THE AWARD IS RECEIVED rather than when you apply. Academy membership required, and you must already have attended at least one ACLP Annual Meeting.",
+      "eligibility": "PGY-4 or above, a C-L psychiatry fellow or related subspecialty fellow, or in the first year of practice after fellowship, judged AT THE TIME THE AWARD IS RECEIVED rather than when you apply. Academy membership required, and you must already have attended at least one ACLP Annual Meeting. Because eligibility is judged when the award is RECEIVED in November, a PGY-3 applying in the spring qualifies: they become PGY-4 on July 1, before the deadline itself.",
       "notes": "Up to eight a year, $2,000 honorarium spread over two years. Academy membership is required and joining as a resident is NOT instant: the online application will not complete without a statement on your institution's letterhead. Start that weeks ahead.",
       "events": [
         {
@@ -708,6 +709,14 @@ window.RRC_DATA = {
           "confidence": "confirmed",
           "recurs": "annual",
           "note": "Two of the ten awards are open to medical students, psychiatry residents, and geriatric psychiatry fellows: the Member-in-Training Research Award and the Member-in-Training Future Clinician-Educator Award. Research awards want an example of your scientific work. BOTH Member-in-Training awards require CURRENT AAGP membership, which is a binary gate: assembling a packet as a non-member loses the cycle."
+        },
+        {
+          "type": "meeting",
+          "label": "AAGP 2028, Orlando FL",
+          "start": "2028-03-02",
+          "end": "2028-03-06",
+          "confidence": "confirmed",
+          "note": "AAGP returns to MARCH in 2028, about six weeks earlier than 2027. The whole 2028 submission cycle pulls forward with it, so do not project a September poster deadline by analogy with this year."
         }
       ]
     },
@@ -1028,7 +1037,7 @@ window.RRC_DATA = {
           "date": "2027-03-05",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "Posters close about five weeks after workshops."
+          "note": "Caution: the most recent cycle advertised ONE close in late January covering posters and the educators' showcase, rather than a separate March date. If AAP has consolidated, March is five weeks late and costs the cycle. Plan against late January until AAP republishes per-type dates."
         },
         {
           "type": "deadline",
@@ -1227,6 +1236,15 @@ window.RRC_DATA = {
           "confidence": "confirmed",
           "recurs": "annual",
           "note": "$2,000 plus waived registration for this meeting and the next two. Closes about six weeks BEFORE the abstract deadline, so the award is the first thing in the cycle."
+        },
+        {
+          "type": "deadline",
+          "label": "Symposium: YOUR individual speaker abstract, if you are a presenter rather than the chair",
+          "date": "2026-09-24",
+          "time": "17:00 Central",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "The file previously carried only the chair's step, leaving a resident speaker with no entry for the one deadline they personally control."
         }
       ]
     },
@@ -1450,7 +1468,7 @@ window.RRC_DATA = {
       "org_full": "College on Problems of Drug Dependence",
       "category": "conference",
       "url": "https://cpdd.org/meetings/future-meetings/",
-      "verified_on": "2026-08-18",
+      "verified_on": "2026-08-19",
       "subspecialties": [
         "addiction",
         "general"
@@ -1465,7 +1483,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "No career-stage or PGY restriction. There is a submission FEE of $50 for members and $75 for non-members, and only one submission per presenter. Residents qualify for CPDD's Member-In-Training category, which is $50 a year.",
       "cost_band": "$$",
-      "notes": "Spans preclinical through health services, roughly 1,300 attendees. The travel award close has always fallen AFTER the abstract close and requires a submitted abstract, so finish the abstract first. CPDD published two conflicting travel closes for one cycle (Dec 9 in its newsletter versus Dec 16 on the site), so treat the earlier as binding. Submission costs $50 for members, $75 otherwise, one per presenter.",
+      "notes": "Spans preclinical through health services, roughly 1,300 attendees. The travel award closes a week AFTER the abstract and requires a submitted abstract, so finish the abstract first. Submission costs $50 for members and $75 otherwise, one per presenter, separate from registration. All deadlines are 11:59 pm Eastern.",
       "events": [
         {
           "type": "meeting",
@@ -1487,28 +1505,28 @@ window.RRC_DATA = {
           "type": "window",
           "label": "Poster and oral abstract window",
           "start": "2026-08-19",
-          "end": "2026-12-04",
+          "end": "2027-01-07",
           "time": "23:59 ET",
-          "confidence": "projected",
+          "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Stored Jan 7 was a twice-extended close carried forward. No cycle has ever been PUBLISHED as closing later than late December."
+          "note": "Read off CPDD's own submission portal on the day submissions opened for this cycle, so it is the ORIGINAL published close with no extension applied, and corroborated by CPDD's call document. An earlier pass of this calendar moved it to December on the theory it was an extension carried forward; that inference was wrong."
         },
         {
           "type": "deadline",
           "label": "Symposium, mini-symposium, and workshop proposals",
-          "date": "2026-10-12",
+          "date": "2026-10-22",
           "time": "23:59 ET",
-          "confidence": "projected",
+          "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Stored Oct 22 was late: published closes were Oct 13 2022, Oct 20 2023, Oct 18 2024. This sits at or below the earliest."
+          "note": "Portal value for this cycle. Note the call-for-proposals PDF CPDD links from the card is the PRIOR cycle's and is internally inconsistent; ignore it."
         },
         {
           "type": "window",
           "label": "Late-breaking research abstracts",
-          "start": "2027-02-09",
-          "end": "2027-03-12",
+          "start": "2027-03-03",
+          "end": "2027-04-08",
           "time": "23:59 ET",
-          "confidence": "projected",
+          "confidence": "confirmed",
           "recurs": "annual",
           "note": "Published closes: Mar 17 2023, Mar 15 2024, Mar 14 2025, Mar 19 2026. Set at or below the minimum."
         },
@@ -1525,12 +1543,14 @@ window.RRC_DATA = {
         {
           "type": "deadline",
           "label": "Travel award deadline",
-          "date": "2026-12-09",
-          "confidence": "projected",
+          "date": "2027-01-14",
+          "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Always falls AFTER the abstract close, by 5 to 20 days, and requires a submitted abstract."
+          "note": "Opens Oct 1. Requires an abstract already submitted, and the abstract closes a week earlier on Jan 7.",
+          "time": "23:59 ET"
         }
-      ]
+      ],
+      "submit_url": "https://cpdd.societyconference.com/"
     },
     {
       "id": "sfn-neuroscience",
@@ -2268,10 +2288,10 @@ window.RRC_DATA = {
         {
           "type": "deadline",
           "label": "Application deadline",
-          "date": "2026-09-30",
+          "date": "2026-09-02",
           "confidence": "unconfirmed",
           "recurs": "annual",
-          "note": "NO 2026 DATE IS ANNOUNCED. AACAP's only 2026 statement is its flyer saying 'FALL 2026'. Sept 30 is a deliberately EARLY placeholder, not a published date: verified prior closes span Sept 30 2024 to Dec 3 2025. Check the page weekly from September. The page's live submit link currently points at last year's closed form."
+          "note": "NO 2026 DATE IS PUBLISHED. AACAP's only statement is its flyer line 'APPLICATION DEADLINE: FALL 2026'. Sept 2 is the earliest ORIGINAL published close on record and is a deliberate floor, not a prediction. The award page is frozen on the prior cycle and its submit link points at a closed form."
         }
       ],
       "id": "aacap-sud-training-award",
@@ -2980,7 +3000,7 @@ window.RRC_DATA = {
         "epidemiology"
       ],
       "pgy": [],
-      "eligibility": "Four programs share one application route: Holtzman (preclinical), Early Career Investigators, International, and NIDA Director's (which requires existing NIDA support). Only one award per person per year. IMPORTANT AMBIGUITY: Holtzman and Early Career both say 'not more than 5 years beyond their doctorate or residency', which can be read as either including or excluding someone currently in residency. CPDD does not resolve it. Email info@cpdd.org before investing in a packet.",
+      "eligibility": "Four programs share one application route: Holtzman (preclinical), Early Career Investigators, International, and NIDA Director's (which requires existing NIDA support). Only one award per person per year. IMPORTANT AMBIGUITY: Holtzman and Early Career both say 'not more than 5 years beyond their doctorate or residency', which can be read as either including or excluding someone currently in residency. CPDD does not resolve it. Email info@cpdd.org before investing in a packet. TWO PREREQUISITES OTHER PEOPLE CONTROL: you cannot apply without an abstract already in the system, and you need a mentor's SIGNED letter on institutional letterhead. CPDD states outright that applications missing an actual signature will not be reviewed.",
       "cost_band": "n/a",
       "notes": "Seven travel awards exist, each with distinct criteria, and only four run through the consolidated portal route. Only one award per person per year. A separate MySafeRx award of $2,000 defines early career as within ten years of the terminal clinical degree, which cleanly includes a current resident, but it is not in the portal so its deadline is unknown. Values: $1,000 plus comped registration for Holtzman, up to $1,500 Early Career, up to $2,500 International, up to $1,000 NIDA Director's.",
       "events": [
@@ -2988,11 +3008,11 @@ window.RRC_DATA = {
           "type": "window",
           "label": "Travel award application window",
           "start": "2026-10-01",
-          "end": "2026-12-09",
+          "end": "2027-01-14",
           "time": "23:59 ET",
-          "confidence": "projected",
+          "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Nothing is published for the Toronto 2027 cycle yet; the last cycle opened in late August, so check now. The prior cycle first published Dec 9 then pushed the whole table back 7 days to Dec 16."
+          "note": "Single consolidated window on CPDD's portal for this cycle."
         }
       ]
     },
@@ -3823,11 +3843,27 @@ window.RRC_DATA = {
       "events": [
         {
           "type": "deadline",
-          "label": "E-poster upload to be judged (entry is the abstract deadline)",
+          "label": "E-poster upload to be JUDGED for an award",
           "date": "2026-10-14",
           "confidence": "confirmed",
           "recurs": "annual",
           "time": "23:59 ET"
+        },
+        {
+          "type": "deadline",
+          "label": "Abstract deadline: answer the trainee-involvement question here or you are not in the running",
+          "date": "2027-04-01",
+          "time": "23:59 ET",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "This is the real gate. The October upload cannot rescue a wrong answer given in April."
+        },
+        {
+          "type": "deadline",
+          "label": "All accepted posters must be uploaded (separate from the award cutoff)",
+          "date": "2026-11-16",
+          "confidence": "confirmed",
+          "recurs": "annual"
         }
       ],
       "id": "aclp-trainee-poster-award",
@@ -3855,12 +3891,13 @@ window.RRC_DATA = {
       "notes": "Runs on the Wednesday of the Annual Meeting. Capped, and the non-competitive tracks close when the cap fills rather than on the posted date, so apply early rather than on time.",
       "events": [
         {
-          "type": "deadline",
+          "type": "window",
           "label": "Independent Investigator track deadline (the competitive, funded research track)",
-          "date": "2027-08-01",
-          "confidence": "confirmed",
+          "confidence": "projected",
           "recurs": "annual",
-          "note": "This is the track that names residents and it closes THREE MONTHS before the other two. Missing it is the difference between the funded research track and a non-competitive registration."
+          "note": "Applications open April 1 and the competitive track takes about six people, so waiting until August can lose the window even before the date.",
+          "start": "2027-04-01",
+          "end": "2027-08-01"
         },
         {
           "type": "deadline",
@@ -3895,11 +3932,10 @@ window.RRC_DATA = {
       "events": [
         {
           "type": "deadline",
-          "label": "Application deadline",
-          "date": "2026-09-30",
+          "label": "Check whether a new cycle has opened (nothing posted since the last close)",
+          "date": "2026-09-01",
           "confidence": "unconfirmed",
-          "recurs": "annual",
-          "note": "The last published cycle closed Sept 30. No current cycle date is posted; check the page."
+          "note": "This programme looks DORMANT: the page is frozen on a cycle that closed in 2024 and no recent awardee is listed. The entry is kept because the award is real and may reopen, but the annual projection was removed so it does not paint years of phantom deadlines across your timeline. Treat this as a prompt to check, not a deadline."
         }
       ],
       "id": "aaap-nida-mentor-award",
@@ -3955,7 +3991,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "One of only two AAGP awards aimed squarely at trainees. The nomination packet needs a CV and a letter of recommendation somebody else writes.",
+      "notes": "The packet needs a CV and a letter of recommendation. One of only two AAGP awards aimed squarely at trainees.",
       "events": [
         {
           "type": "deadline",
@@ -3972,7 +4008,7 @@ window.RRC_DATA = {
       "org_full": "American Association for Geriatric Psychiatry",
       "category": "award",
       "url": "https://aagponline.org/about-aagp/awards/",
-      "eligibility": "Medical students, psychiatry residents, or geriatric psychiatry fellows. CURRENT AAGP MEMBERSHIP IS REQUIRED, which is a binary gate: assembling a packet as a non-member loses the cycle. Research awards also want an example of your scientific work."
+      "eligibility": "AAGP Member-in-Training or Student Member specifically, not generic AAGP membership. Medical students, psychiatry residents, or geriatric psychiatry fellows. SELF-NOMINATION IS EXPLICITLY WELCOME, so you do not need to find a senior nominator."
     },
     {
       "submit_url": "",
@@ -3986,7 +4022,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "Needs TWO letters of reference, and one of them MUST come from an AAGP member, which is the same find-a-member problem ACNP has. Start looking early.",
+      "notes": "Needs a current CV, a short essay, AND two reference letters, one of which must come from an AAGP member. That member requirement is the part to start early.",
       "events": [
         {
           "type": "deadline",
@@ -4002,7 +4038,7 @@ window.RRC_DATA = {
       "org_full": "American Association for Geriatric Psychiatry",
       "category": "award",
       "url": "https://aagponline.org/about-aagp/awards/",
-      "eligibility": "Medical students, psychiatry residents, or geriatric psychiatry fellows, with current AAGP membership required."
+      "eligibility": "Medical students, psychiatry residents, or geriatric psychiatry fellows, holding AAGP Member-in-Training or Student Member status specifically; self-nomination is welcome."
     },
     {
       "submit_url": "",
@@ -4065,7 +4101,7 @@ window.RRC_DATA = {
       "org_full": "Academy of Consultation-Liaison Psychiatry",
       "category": "award",
       "url": "https://clpsychiatry.org/about-aclp/awards/",
-      "eligibility": "ACLP members. No published career-stage bar."
+      "eligibility": "ACLP members. Self-nomination is allowed. Note the award recognises an educational innovation rather than a career, so the thing being judged is the program or tool you built, not your seniority."
     },
     {
       "submit_url": "",
@@ -4080,7 +4116,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "Two-stage: you enter via the annual abstract deadline, then shortlisted work goes forward. So the April abstract date is the real entry point.",
+      "notes": "You cannot apply for this. The only lever you control is submitting clinical research good enough to be programmed as an oral paper.",
       "events": [
         {
           "type": "deadline",
@@ -4097,7 +4133,7 @@ window.RRC_DATA = {
       "org_full": "Academy of Consultation-Liaison Psychiatry",
       "category": "award",
       "url": "https://clpsychiatry.org/about-aclp/awards/",
-      "eligibility": "ACLP members submitting clinical research to the Annual Meeting."
+      "eligibility": "INVITATION ONLY: ACLP selects from among live oral paper presentations at the Annual Meeting, so you cannot apply directly. ACLP membership is NOT required to submit an abstract, so the route in is simply submitting strong clinical research and being selected for an oral slot."
     },
     {
       "submit_url": "",
@@ -4131,7 +4167,7 @@ window.RRC_DATA = {
       "org_full": "Society of Biological Psychiatry",
       "category": "award",
       "url": "https://sobp.org/travel-fellowship-awards-early-career-investigator-international/",
-      "eligibility": "Same ten-year rule as the North American track, for applicants at institutions outside North America. Up to 10 awarded, with priority to less well-funded countries."
+      "eligibility": "Applicants at institutions in the five IBRO regions outside North America, which is broader than simply 'not North America'. Same ten-year rule as the North American track. Up to 10 awarded, with priority to less well-funded countries."
     },
     {
       "submit_url": "",
@@ -4146,7 +4182,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "ASAM's own two award lists disagree with each other, and the conference call for abstracts is the operative one. Check which categories exist in the cycle you are submitting to.",
+      "notes": "ASAM's membership page and its conference call for abstracts list DIFFERENT award sets, and the conference document is the operative one. Check which categories exist in the cycle you are submitting to rather than assuming last year's list.",
       "events": [
         {
           "type": "deadline",
@@ -4154,15 +4190,22 @@ window.RRC_DATA = {
           "date": "2026-10-09",
           "confidence": "unconfirmed",
           "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "Round 2 poster window (second chance at the same checkboxes)",
+          "date": "2027-01-22",
+          "confidence": "projected",
+          "recurs": "annual"
         }
       ],
       "id": "asam-abstract-awards-other",
-      "name": "ASAM abstract awards: Associated Professionals and Young Investigator",
+      "name": "ASAM abstract award checkboxes: what a resident can actually tick",
       "org": "ASAM",
       "org_full": "American Society of Addiction Medicine",
       "category": "award",
       "url": "https://www.asam.org/membership/asam-award-programs/asam-abstract-submission-awards",
-      "eligibility": "Further checkbox categories on the same ASAM poster abstract form. Read each definition: the Young Investigator category has been defined by years since degree rather than by trainee status, which can exclude a current resident."
+      "eligibility": "Read the categories carefully, because two of them look open and are not. Associated Professionals EXPLICITLY EXCLUDES MD and DO holders. Young Investigator is defined by years since degree and does not appear on the conference's own operative award list at all. The categories a resident can genuinely tick are the Resident award, Representation in Research, and Underserved Population."
     },
     {
       "submit_url": "",
@@ -4181,7 +4224,7 @@ window.RRC_DATA = {
         {
           "type": "deadline",
           "label": "Enrollment window closes",
-          "date": "2027-03-31",
+          "date": "2027-03-24",
           "confidence": "projected",
           "recurs": "annual",
           "note": "Window runs roughly mid-January to end of March."
@@ -4210,7 +4253,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "ISTSS runs ONE nomination deadline across every award it offers, so all of these move together with the travel and Putnam awards. Worth scanning the full list once rather than per-award.",
+      "notes": "Most ISTSS awards share a single March nomination round, but NOT all of them, which is the trap. The Sarah Haley Memorial Award is for clinical excellence and needs no research record, making it one of the few trauma awards a clinically-focused resident can win.",
       "events": [
         {
           "type": "deadline",
@@ -4219,6 +4262,15 @@ window.RRC_DATA = {
           "time": "23:59 ET",
           "confidence": "projected",
           "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "FAIR Data Award ONLY: claimed on the annual meeting abstract form, not the March round",
+          "date": "2027-02-11",
+          "time": "23:59 ET",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "Its only entry route is the abstract submission, weeks before the nomination round. Planning it for March means you have already missed it."
         }
       ],
       "id": "istss-clinical-awards",
