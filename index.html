@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residency Research Calendar</title>
+<meta name="description" content="A personalized timeline of psychiatry conference, abstract, travel award, funding, and fellowship deadlines for residents at any PGY year.">
+
+<!-- ==========================================================================
+     REBRANDING: change only the block below. Nothing else in this file
+     encodes a color. Swap these five values for your own institution and the
+     whole page follows.
+
+     Shipped palette is the University of Washington brand:
+       https://www.washington.edu/brand/brand-elements/colors/
+     UW accessibility guidance followed here:
+       - white on Spirit Purple is a compliant pair
+       - Spirit Gold is never placed on white (non-compliant); it appears only
+         as a fill behind dark purple text
+       - accent colors stay under 15% of the design
+     ========================================================================== -->
+<style>
+:root {
+  --brand-dark:    #32006e;  /* Husky Purple    - header, deepest surfaces   */
+  --brand-primary: #4b2e83;  /* Spirit Purple   - primary marks, links       */
+  --brand-gold:    #b7a57a;  /* Husky Gold      - bars, borders              */
+  --brand-gold-lt: #e8e3d3;  /* Husky Gold web  - tinted fills               */
+  --brand-gold-dk: #85754d;  /* Heritage Gold   - gold text on white (AA)    */
+  --brand-signal:  #ffc700;  /* Spirit Gold     - urgency fill ONLY, never text on white */
+
+  /* Neutrals. Light theme is pinned deliberately; see the note below. */
+  --bg-page:   #ffffff;
+  --bg-card:   #f7f5fa;
+  --bg-sunk:   #efecf4;
+  --text:      #241a33;
+  --text-mute: #5b5468;
+  --line:      #d9d3e3;
+
+  --radius: 10px;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --month-w: 58px;   /* width of one month column in the timeline */
+  --label-w: 232px;  /* width of the sticky row-label column      */
+}
+
+/* This page is light in all three viewer states. A page with no explicit
+   background borrows the host's dark ground and turns unreadable, so the light
+   values are repainted rather than merely left undefined. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #ffffff; --bg-card: #f7f5fa; --bg-sunk: #efecf4;
+    --text: #241a33; --text-mute: #5b5468; --line: #d9d3e3;
+  }
+}
+:root[data-theme="dark"] {
+  --bg-page: #ffffff; --bg-card: #f7f5fa; --bg-sunk: #efecf4;
+  --text: #241a33; --text-mute: #5b5468; --line: #d9d3e3;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .4em; font-weight: 700; }
+a { color: var(--brand-primary); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand-signal); outline-offset: 2px; }
+
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+
+/* ---------- header ---------- */
+.masthead { background: var(--brand-dark); color: #fff; padding: 22px 0 20px; }
+.masthead h1 { font-size: 25px; margin: 0; letter-spacing: -.01em; }
+.masthead .tag { color: var(--brand-gold-lt); font-size: 14px; margin-top: 4px; }
+.masthead-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; }
+.who {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28);
+  border-radius: var(--radius); padding: 7px 12px; font-size: 13px; color: #fff;
+}
+.who strong { color: var(--brand-signal); }
+
+/* ---------- generic controls ---------- */
+.btn {
+  background: var(--brand-primary); color: #fff; border: 1px solid var(--brand-primary);
+  border-radius: 7px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+}
+.btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn.ghost { background: transparent; color: var(--brand-primary); border-color: var(--line); }
+.btn.ghost:hover { background: var(--bg-card); color: var(--brand-dark); }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn.onDark { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); color: #fff; }
+.btn.onDark:hover { background: #fff; color: var(--brand-dark); }
+
+/* ---------- controls bar ---------- */
+.controls { background: var(--bg-card); border-bottom: 1px solid var(--line); padding: 12px 0; }
+.controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg-page); color: var(--text-mute);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600;
+}
+.chip[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { background: var(--bg-page); border: 0; padding: 6px 13px; font-size: 13px; font-weight: 600; color: var(--text-mute); }
+.seg button[aria-pressed="true"] { background: var(--brand-primary); color: #fff; }
+.tick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-mute); }
+
+/* ---------- urgent strip ---------- */
+.urgent { padding: 20px 0 6px; }
+.urgent h2 { font-size: 17px; display: flex; align-items: baseline; gap: 10px; }
+.urgent h2 .count { font-size: 13px; font-weight: 600; color: var(--text-mute); }
+.ulist { display: grid; gap: 7px; margin-top: 10px; }
+.uitem {
+  display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: center;
+  background: var(--bg-card); border: 1px solid var(--line);
+  border-left: 5px solid var(--brand-gold); border-radius: var(--radius);
+  padding: 9px 13px; text-align: left; width: 100%;
+}
+.uitem:hover { background: var(--bg-sunk); }
+.uitem.soon { border-left-color: var(--brand-signal); }
+.uitem.passed { opacity: .5; }
+.countdown { font-weight: 700; font-size: 13px; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
+.uitem.soon .countdown { background: var(--brand-signal); color: var(--brand-dark); border-radius: 5px; padding: 2px 7px; text-align: center; }
+.uitem .what { font-size: 14px; }
+.uitem .what b { font-weight: 700; }
+.uitem .what span { color: var(--text-mute); }
+.uitem .what .sub { display: block; font-size: 13px; color: var(--text-mute); }
+.uitem .what b { display: block; }
+.uitem .when { font-size: 13px; color: var(--text-mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- timeline ---------- */
+.tl-section { padding: 22px 0 40px; }
+.tl-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-mute); align-items: center; }
+.legend i { display: inline-block; width: 22px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.sw-meeting { background: var(--brand-primary); }
+.sw-window  { background: var(--brand-gold); }
+.sw-proj    { background: repeating-linear-gradient(135deg, var(--brand-gold) 0 4px, var(--brand-gold-lt) 4px 8px); }
+.sw-unconf  { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
+
+.tl-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-page); }
+.tl-grid { position: relative; min-width: max-content; }
+.tl-axis { display: flex; position: sticky; top: 0; z-index: 5; background: var(--bg-card); border-bottom: 1px solid var(--line); }
+.tl-axis .corner {
+  width: var(--label-w); flex: 0 0 var(--label-w); position: sticky; left: 0; z-index: 6;
+  background: var(--bg-card); border-right: 1px solid var(--line);
+  font-size: 11px; font-weight: 700; color: var(--text-mute); padding: 6px 10px;
+  text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: flex-end;
+}
+.months { display: flex; }
+.mo {
+  width: var(--month-w); flex: 0 0 var(--month-w); text-align: center; padding: 4px 0 5px;
+  font-size: 11px; color: var(--text-mute); border-left: 1px solid var(--line);
+}
+.mo.jan { border-left: 2px solid var(--brand-gold-dk); }
+.mo .yr { display: block; font-weight: 700; color: var(--brand-dark); font-size: 10px; }
+
+.grp { display: flex; background: var(--bg-sunk); border-bottom: 1px solid var(--line); }
+.grp .lbl {
+  width: var(--label-w); flex: 0 0 var(--label-w); position: sticky; left: 0; z-index: 4;
+  background: var(--bg-sunk); border-right: 1px solid var(--line);
+  padding: 5px 10px; font-size: 11px; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--brand-dark);
+}
+.grp .fill { flex: 1 1 auto; }
+
+.row { display: flex; border-bottom: 1px solid var(--line); }
+.row:hover { background: var(--bg-card); }
+.row .lbl {
+  width: var(--label-w); flex: 0 0 var(--label-w); position: sticky; left: 0; z-index: 4;
+  background: var(--bg-page); border-right: 1px solid var(--line);
+  padding: 8px 10px; cursor: pointer; text-align: left; border-top: 0; border-bottom: 0;
+}
+.row:hover .lbl { background: var(--bg-card); }
+.row .lbl .org { display: block; font-size: 10px; font-weight: 700; color: var(--brand-gold-dk); letter-spacing: .04em; }
+.row .lbl .nm  { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+                 overflow: hidden; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--text); }
+.row.done .lbl .nm { text-decoration: line-through; color: var(--text-mute); }
+.row.done .lane { opacity: .35; }
+
+.lane { position: relative; height: 46px; flex: 1 1 auto; }
+.lane .gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.lane .gridline.jan { width: 2px; background: var(--brand-gold-dk); opacity: .5; }
+
+.bar {
+  position: absolute; top: 13px; height: 20px; border-radius: 4px; padding: 0;
+  border: 1px solid transparent; min-width: 6px;
+}
+.bar.meeting { background: var(--brand-primary); border-color: var(--brand-dark); }
+.bar.window  { background: var(--brand-gold); border-color: var(--brand-gold-dk); }
+.bar.projected.window  { background: repeating-linear-gradient(135deg, var(--brand-gold) 0 4px, var(--brand-gold-lt) 4px 8px); }
+.bar.projected.meeting { background: repeating-linear-gradient(135deg, var(--brand-primary) 0 4px, #7a63a6 4px 8px); }
+.bar.unconfirmed { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
+.bar:hover { filter: brightness(1.12); box-shadow: 0 0 0 2px var(--brand-signal); }
+
+.pin { position: absolute; top: 12px; width: 0; height: 0; padding: 0; border: 0; background: none; }
+.pin i {
+  display: block; width: 13px; height: 13px; margin-left: -6px; margin-top: 4px;
+  background: var(--brand-dark); transform: rotate(45deg); border-radius: 2px;
+}
+.pin.projected i { background: var(--brand-gold-dk); }
+.pin.unconfirmed i { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
+.pin.soon i { background: var(--brand-signal); box-shadow: 0 0 0 2px var(--brand-dark); }
+.pin:hover i { box-shadow: 0 0 0 3px var(--brand-signal); }
+
+.todayline { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--brand-signal); z-index: 3; pointer-events: none; }
+.todayflag {
+  position: absolute; top: 0; transform: translateX(-50%); z-index: 7;
+  background: var(--brand-signal); color: var(--brand-dark);
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 0 0 4px 4px;
+}
+
+/* ---------- list view ---------- */
+.listview { display: grid; gap: 8px; }
+.lrow {
+  display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start;
+  border: 1px solid var(--line); border-left: 5px solid var(--brand-gold);
+  border-radius: var(--radius); padding: 10px 13px; background: var(--bg-page); text-align: left; width: 100%;
+}
+.lrow:hover { background: var(--bg-card); }
+.lrow.soon { border-left-color: var(--brand-signal); }
+.lrow .d { font-size: 12px; font-weight: 700; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
+.lrow .d small { display: block; font-weight: 600; color: var(--text-mute); }
+
+/* ---------- detail drawer ---------- */
+.drawer {
+  position: fixed; right: 0; top: 0; bottom: 0; width: min(430px, 100%);
+  background: var(--bg-page); border-left: 1px solid var(--line);
+  box-shadow: -10px 0 34px rgba(50,0,110,.16); z-index: 60;
+  transform: translateX(100%); transition: transform .18s ease; overflow-y: auto;
+}
+.drawer[data-open="1"] { transform: translateX(0); }
+.drawer .dh { background: var(--brand-dark); color: #fff; padding: 16px 18px; position: sticky; top: 0; }
+.drawer .dh .org { font-size: 11px; letter-spacing: .05em; color: var(--brand-gold-lt); text-transform: uppercase; font-weight: 700; }
+.drawer .dh h3 { margin: 3px 0 0; font-size: 19px; }
+.drawer .db { padding: 16px 18px 60px; }
+.drawer .close { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,.16); border: 0; color: #fff; border-radius: 6px; padding: 3px 9px; font-size: 16px; }
+.kv { margin: 0 0 14px; }
+.kv dt { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--brand-gold-dk); font-weight: 700; }
+.kv dd { margin: 2px 0 0; font-size: 14px; }
+.evt { border-top: 1px solid var(--line); padding: 10px 0; }
+.evt .lab { font-weight: 600; font-size: 14px; }
+.evt .dt { font-size: 13px; color: var(--brand-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
+.evt .nt { font-size: 13px; color: var(--text-mute); margin-top: 3px; }
+
+.badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: 1px; }
+.badge.confirmed  { background: var(--brand-gold-lt); color: var(--brand-dark); }
+.badge.projected  { background: var(--bg-sunk); color: var(--brand-gold-dk); border: 1px solid var(--brand-gold); }
+.badge.unconfirmed{ background: var(--bg-page); color: var(--text-mute); border: 1px dashed var(--text-mute); }
+.badge.urgent     { background: var(--brand-signal); color: var(--brand-dark); }
+
+/* ---------- wizard ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(36,26,51,.55); z-index: 80; display: none; }
+.scrim[data-open="1"] { display: grid; place-items: center; padding: 18px; }
+.modal { background: var(--bg-page); border-radius: 14px; width: min(560px, 100%); max-height: 92vh; overflow-y: auto; }
+.modal .mh { background: var(--brand-dark); color: #fff; padding: 18px 22px; border-radius: 14px 14px 0 0; }
+.modal .mh h2 { margin: 0; font-size: 19px; }
+.modal .mh p { margin: 5px 0 0; font-size: 13px; color: var(--brand-gold-lt); }
+.modal .mb { padding: 20px 22px; }
+.modal .mf { padding: 14px 22px 20px; display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--line); }
+.qtext { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+.qhelp { font-size: 13px; color: var(--text-mute); margin: 0 0 14px; }
+.opts { display: grid; gap: 7px; }
+.opt {
+  display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line);
+  border-radius: 9px; padding: 10px 13px; background: var(--bg-page); text-align: left; width: 100%;
+}
+.opt:hover { background: var(--bg-card); }
+.opt[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--bg-card); box-shadow: inset 3px 0 0 var(--brand-primary); }
+.opt .ol { font-weight: 600; font-size: 14px; }
+.opt .od { font-size: 12px; color: var(--text-mute); }
+.progress { height: 4px; background: var(--bg-sunk); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+.progress i { display: block; height: 100%; background: var(--brand-gold); }
+
+/* ---------- misc sections ---------- */
+.panel { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 18px 0; }
+.panel h3 { font-size: 15px; }
+.panel p { font-size: 13px; color: var(--text-mute); margin: 0 0 10px; }
+.field { display: grid; gap: 4px; margin-bottom: 9px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; }
+.field input, .field select, .field textarea {
+  font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg-page); color: var(--text);
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.empty { padding: 34px 18px; text-align: center; color: var(--text-mute); font-size: 14px; }
+footer { border-top: 1px solid var(--line); background: var(--bg-card); padding: 22px 0 34px; font-size: 13px; color: var(--text-mute); }
+footer a { color: var(--brand-primary); }
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+  background: var(--brand-dark); color: #fff; padding: 10px 18px; border-radius: 8px;
+  font-size: 14px; z-index: 90; opacity: 0; pointer-events: none; transition: all .18s ease;
+}
+.toast[data-open="1"] { opacity: 1; transform: translateX(-50%) translateY(0); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  :root { --label-w: 150px; --month-w: 46px; }
+  .masthead h1 { font-size: 21px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .uitem { grid-template-columns: 62px 1fr; }
+  .uitem .when { grid-column: 2; }
+}
+@media print {
+  .controls, .drawer, .scrim, .no-print { display: none !important; }
+  .tl-scroll { overflow: visible; border: 0; }
+  body { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <div>
+      <h1>Residency Research Calendar</h1>
+      <div class="tag">Conference, abstract, travel award, funding, and fellowship deadlines for psychiatry residents</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div class="who" id="whoBox" hidden></div>
+      <button class="btn onDark small" id="btnProfile">Edit my profile</button>
+    </div>
+  </div>
+</header>
+
+<div class="controls no-print">
+  <div class="wrap">
+    <div class="controls-row">
+      <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
+      <div class="spacer"></div>
+      <label class="tick"><input type="checkbox" id="hidePassed" checked> Hide passed</label>
+      <label class="tick"><input type="checkbox" id="hideIneligible"> Hide ineligible</label>
+      <label class="tick"><input type="checkbox" id="matchOnly"> Only my interests</label>
+      <div class="seg" role="group" aria-label="View">
+        <button id="viewGantt" aria-pressed="true">Timeline</button>
+        <button id="viewList" aria-pressed="false">List</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="urgent no-print">
+    <h2>Next 90 days <span class="count" id="urgentCount"></span></h2>
+    <div class="ulist" id="urgentList"></div>
+  </section>
+
+  <section class="tl-section">
+    <div class="tl-head">
+      <h2 style="font-size:17px;margin:0" id="tlTitle">Your timeline</h2>
+      <div class="legend">
+        <span><i class="sw-meeting"></i>Meeting</span>
+        <span><i class="sw-window"></i>Submission window</span>
+        <span><i class="sw-proj"></i>Projected date</span>
+        <span><i class="sw-unconf"></i>Unconfirmed</span>
+        <span>&#9670; single deadline</span>
+      </div>
+    </div>
+    <div id="ganttWrap" class="tl-scroll"><div class="tl-grid" id="gantt"></div></div>
+    <div id="listWrap" class="listview" hidden></div>
+  </section>
+
+  <section class="panel no-print">
+    <h3>Add your own deadline</h3>
+    <p>Program research day, IRB submission, internal grant, a mentor check-in. Saved in this browser only, never uploaded anywhere.</p>
+    <div class="grid2">
+      <div class="field"><label for="cName">What is it</label><input id="cName" placeholder="Program Research Day abstract"></div>
+      <div class="field"><label for="cDate">Date</label><input id="cDate" type="date"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="cOrg">Where / who</label><input id="cOrg" placeholder="UW Psychiatry"></div>
+      <div class="field"><label for="cUrl">Link (optional)</label><input id="cUrl" placeholder="https://"></div>
+    </div>
+    <button class="btn" id="btnAddCustom">Add to my timeline</button>
+    <div id="customList" style="margin-top:12px"></div>
+  </section>
+
+  <section class="panel no-print">
+    <h3>Keep this current</h3>
+    <p>This calendar ships with what could be verified on its last update. Two things keep it useful.</p>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn ghost" id="btnAiPrompt">Copy a prompt to find what I am missing</button>
+      <button class="btn ghost" id="btnIcs">Download my deadlines as a calendar file</button>
+      <button class="btn ghost" id="btnExport">Export my profile</button>
+      <button class="btn ghost" id="btnImport">Import a profile</button>
+      <a class="btn ghost" id="linkContribute" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Report a wrong date</a>
+    </div>
+    <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    <p style="margin-top:12px">Paste the copied prompt into Claude, ChatGPT, Gemini, or Grok. It will search for opportunities that match your interests and are not on this list, and hand you back entries you can submit as a correction.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footMeta"></p>
+    <p>Dates marked <span class="badge projected">projected</span> or <span class="badge unconfirmed">unconfirmed</span> have not been verified against the official page for that cycle. Every entry links to the page that governs it. Check the link before you plan around a date.</p>
+    <p>Built by a psychiatry research chief for residents anywhere. Free, open, and not affiliated with or endorsed by any society listed. Cost bands are planning estimates, not published figures.</p>
+  </div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh">
+    <button class="close" id="drawerClose" aria-label="Close details">&times;</button>
+    <div class="org" id="dOrg"></div>
+    <h3 id="dName"></h3>
+  </div>
+  <div class="db" id="dBody"></div>
+</aside>
+
+<div class="scrim" id="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
+    <div class="mh">
+      <h2 id="wizTitle">Set up your calendar</h2>
+      <p>Six questions. Skip any of them, or skip the whole thing and see every opportunity.</p>
+    </div>
+    <div class="mb">
+      <div class="progress"><i id="wizBar" style="width:0%"></i></div>
+      <div id="wizStep"></div>
+    </div>
+    <div class="mf">
+      <button class="btn ghost small" id="wizBack">Back</button>
+      <button class="btn small" id="wizNext">Next</button>
+      <div class="spacer"></div>
+      <button class="btn ghost small" id="wizSkip">Skip, show me everything</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/opportunities.js"></script>
+<script>
+/* ============================================================================
+   Residency Research Calendar — application logic
+   Data lives in data/opportunities.js. This file renders it. An LLM asked to
+   update the calendar should edit the data file and leave this alone.
+   ========================================================================== */
+"use strict";
+
+const DATA = (window.RRC_DATA || { meta: {}, opportunities: [] });
+const OPPS = DATA.opportunities || [];
+
+const STORE = {
+  profile: "rrc.profile.v1",
+  custom:  "rrc.custom.v1",
+  done:    "rrc.done.v1"
+};
+
+const CATEGORIES = [
+  { id: "conference", label: "Conferences" },
+  { id: "award",      label: "Awards & travel" },
+  { id: "funding",    label: "Funding" },
+  { id: "fellowship", label: "Fellowships" },
+  { id: "milestone",  label: "Training milestones" },
+  { id: "custom",     label: "Mine" }
+];
+
+const SUBSPECIALTIES = [
+  ["general", "General adult"], ["child", "Child & adolescent"], ["addiction", "Addiction"],
+  ["consult-liaison", "Consultation-liaison"], ["forensic", "Forensic"], ["geriatric", "Geriatric"],
+  ["emergency", "Emergency"], ["neuropsychiatry", "Neuropsychiatry"],
+  ["community-public", "Community & public"], ["psychotherapy", "Psychotherapy"], ["women", "Women's mental health"]
+];
+
+const RESEARCH_AREAS = [
+  ["clinical-trials", "Clinical trials"], ["neuroimaging", "Neuroimaging"], ["genetics", "Genetics & genomics"],
+  ["psychopharmacology", "Psychopharmacology"], ["health-services", "Health services & policy"],
+  ["epidemiology", "Epidemiology"], ["qi-safety", "QI & patient safety"], ["med-ed", "Medical education"],
+  ["global-mh", "Global mental health"], ["digital-health", "Digital & AI"], ["basic-neuro", "Basic neuroscience"],
+  ["substance-use", "Substance use"], ["trauma", "Trauma & PTSD"], ["psychosis", "Psychosis"],
+  ["mood-anxiety", "Mood & anxiety"], ["suicide", "Suicide prevention"]
+];
+
+/* ---------------------------------------------------------------- utilities */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+function readStore(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch (e) { return fallback; }
+}
+function writeStore(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
+}
+
+/* Dates are parsed as local, never UTC. "2026-09-10" must not become Sept 9
+   for anyone west of Greenwich, which is what new Date(string) would do. */
+function parseDate(s) {
+  if (!s) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3]);
+}
+function iso(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function today() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+function addYears(d, n) { return new Date(d.getFullYear() + n, d.getMonth(), d.getDate()); }
+function monthIndex(d, origin) { return (d.getFullYear() - origin.getFullYear()) * 12 + (d.getMonth() - origin.getMonth()); }
+
+const MONTH_ABBR = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(d) { return MONTH_ABBR[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+function fmtShort(d) { return MONTH_ABBR[d.getMonth()] + " " + d.getDate(); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* --------------------------------------------------------------- state */
+let profile = readStore(STORE.profile, null);
+let customItems = readStore(STORE.custom, []);
+let doneIds = new Set(readStore(STORE.done, []));
+let activeCats = new Set(CATEGORIES.map(c => c.id));
+let view = "gantt";
+let urgentExpanded = false;
+
+/* --------------------------------------------------- horizon and eligibility */
+/* Academic year runs July 1 to June 30. A PGY-1 in August 2026 graduates in
+   June 2030, so their timeline is nearly four years long; a PGY-4 gets one. */
+function academicYearEnd() {
+  const t = today();
+  return t.getMonth() >= 6 ? t.getFullYear() + 1 : t.getFullYear();
+}
+function horizon() {
+  const start = new Date(today().getFullYear(), today().getMonth(), 1);
+  let end;
+  const pgy = profile && profile.pgy;
+  if (typeof pgy === "number" && pgy >= 1 && pgy <= 4) {
+    end = new Date(academicYearEnd() + Math.max(0, 4 - pgy), 5, 30);
+  } else {
+    end = new Date(start.getFullYear() + 2, start.getMonth(), 1); // default 24 months
+  }
+  const minEnd = new Date(start.getFullYear() + 1, start.getMonth(), 1);
+  const maxEnd = new Date(start.getFullYear() + 4, start.getMonth() + 6, 1);
+  if (end < minEnd) end = minEnd;
+  if (end > maxEnd) end = maxEnd;
+  return { start, end, months: monthIndex(end, start) + 1 };
+}
+function isEligible(opp) {
+  if (!profile || typeof profile.pgy !== "number") return true;
+  if (!Array.isArray(opp.pgy) || !opp.pgy.length) return true;
+  return opp.pgy.indexOf(profile.pgy) !== -1;
+}
+function relevance(opp) {
+  if (!profile) return 1;
+  const subs = profile.subspecialties || [];
+  const areas = profile.areas || [];
+  if (!subs.length && !areas.length) return 1;
+  let score = 0;
+  (opp.subspecialties || []).forEach(s => { if (subs.indexOf(s) !== -1) score += 2; });
+  (opp.research_areas || []).forEach(a => { if (areas.indexOf(a) !== -1) score += 2; });
+  if (!score && subs.length && (opp.subspecialties || []).indexOf("general") !== -1) score += 1;
+  if (opp.category === "custom") score += 5;
+  return score;
+}
+
+/* --------------------------------------------- expand recurring occurrences */
+/* An event marked "recurs": "annual" is projected forward through the horizon
+   so a PGY-1 sees four cycles of a deadline, not one. Generated occurrences are
+   never labelled confirmed, because nobody has confirmed them. */
+function expandEvents(opp, hz) {
+  const out = [];
+  const seen = new Set();
+  (opp.events || []).forEach(ev => {
+    const base = Object.assign({}, ev, { generated: false });
+    out.push(base);
+    const k = ev.type + ":" + (ev.date || ev.start || "").slice(0, 4);
+    seen.add(k);
+  });
+  (opp.events || []).forEach(ev => {
+    if (ev.recurs !== "annual") return;
+    const anchor = parseDate(ev.date || ev.start);
+    if (!anchor) return;
+    for (let n = 1; n <= 6; n++) {
+      const d0 = addYears(anchor, n);
+      if (d0 > hz.end) break;
+      const key = ev.type + ":" + d0.getFullYear();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const gen = Object.assign({}, ev, {
+        generated: true,
+        confidence: ev.confidence === "unconfirmed" ? "unconfirmed" : "projected",
+        note: "Projected one year on from " + fmtDate(anchor) + ". Nobody has announced this date yet."
+      });
+      if (ev.date)  gen.date  = iso(d0);
+      if (ev.start) gen.start = iso(addYears(parseDate(ev.start), n));
+      if (ev.end)   gen.end   = iso(addYears(parseDate(ev.end), n));
+      out.push(gen);
+    }
+  });
+  return out;
+}
+/* The date a resident actually has to act on. */
+function actionDate(ev) {
+  if (ev.type === "window") return parseDate(ev.end) || parseDate(ev.start);
+  if (ev.type === "meeting") return parseDate(ev.start);
+  return parseDate(ev.date) || parseDate(ev.end) || parseDate(ev.start);
+}
+
+/* --------------------------------------------------------- assembled model */
+function customAsOpp(c) {
+  return {
+    id: c.id, name: c.name, org: c.org || "Mine", org_full: c.org || "Personal deadline",
+    category: "custom", url: c.url || "", verified_on: c.added || "",
+    subspecialties: [], research_areas: [], pgy: [], eligibility: "Your own entry.",
+    cost_band: "n/a", notes: "Added by you. Stored in this browser only.",
+    events: [{ type: "deadline", label: c.name, date: c.date, confidence: "confirmed" }]
+  };
+}
+function buildModel() {
+  const hz = horizon();
+  const all = OPPS.concat(customItems.map(customAsOpp));
+  const t = today();
+  const rows = all.map(opp => {
+    const events = expandEvents(opp, hz)
+      .map(ev => {
+        const d = actionDate(ev);
+        return Object.assign({}, ev, { _d: d, _days: d ? daysBetween(t, d) : null });
+      })
+      .filter(ev => ev._d && ev._d <= hz.end)
+      .sort((a, b) => a._d - b._d);
+    const upcoming = events.filter(e => e._days >= 0);
+    return {
+      opp: opp,
+      events: events,
+      next: upcoming.length ? upcoming[0] : null,
+      eligible: isEligible(opp),
+      relevance: relevance(opp)
+    };
+  }).filter(r => r.events.length);
+  return { hz: hz, rows: rows };
+}
+function visibleRows(model) {
+  const hidePassed = $("#hidePassed").checked;
+  const hideIneligible = $("#hideIneligible").checked;
+  const matchOnly = $("#matchOnly").checked;
+  return model.rows.filter(r => {
+    if (!activeCats.has(r.opp.category)) return false;
+    if (hideIneligible && !r.eligible) return false;
+    if (matchOnly && r.relevance <= 0) return false;
+    if (hidePassed && !r.next) return false;
+    return true;
+  }).sort((a, b) => {
+    const ca = CATEGORIES.findIndex(c => c.id === a.opp.category);
+    const cb = CATEGORIES.findIndex(c => c.id === b.opp.category);
+    if (ca !== cb) return ca - cb;
+    const da = a.next ? a.next._d : new Date(9999, 0, 1);
+    const db = b.next ? b.next._d : new Date(9999, 0, 1);
+    return da - db;
+  });
+}
+
+/* ------------------------------------------------------------------ layout */
+function monthWidth() {
+  const v = getComputedStyle(document.documentElement).getPropertyValue("--month-w");
+  return parseFloat(v) || 58;
+}
+function labelWidth() {
+  const v = getComputedStyle(document.documentElement).getPropertyValue("--label-w");
+  return parseFloat(v) || 232;
+}
+function xFor(d, hz, mw) {
+  const mi = monthIndex(d, hz.start);
+  const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  return (mi + (d.getDate() - 1) / dim) * mw;
+}
+
+/* Most names already begin with the acronym ("AACAP Annual Meeting"), so the
+   row label would otherwise read "AACAP" above "AACAP Annual Meeting". */
+function displayName(opp) {
+  const o = opp.org;
+  if (o && opp.name.indexOf(o + " ") === 0) return opp.name.slice(o.length + 1);
+  return opp.name;
+}
+
+/* ------------------------------------------------------------- filter chips */
+function renderChips() {
+  $("#catChips").innerHTML = CATEGORIES.map(c =>
+    '<button class="chip" data-cat="' + c.id + '" aria-pressed="' + (activeCats.has(c.id) ? "true" : "false") + '">' +
+    esc(c.label) + "</button>").join("");
+  $$("#catChips .chip").forEach(b => b.addEventListener("click", () => {
+    const c = b.dataset.cat;
+    if (activeCats.has(c)) activeCats.delete(c); else activeCats.add(c);
+    renderChips(); renderAll();
+  }));
+}
+
+/* ------------------------------------------------------------ urgent strip */
+function renderUrgent(model) {
+  const rows = visibleRows(model);
+  const items = [];
+  rows.forEach(r => r.events.forEach(ev => {
+    if (ev._days !== null && ev._days >= 0 && ev._days <= 90) items.push({ r: r, ev: ev });
+  }));
+  items.sort((a, b) => a.ev._d - b.ev._d);
+  $("#urgentCount").textContent = items.length
+    ? items.length + (items.length === 1 ? " deadline" : " deadlines")
+    : "";
+  if (!items.length) {
+    $("#urgentList").innerHTML =
+      '<div class="empty">Nothing due in the next 90 days for the filters you have set. Widen the filters, or check the timeline below for what is coming after that.</div>';
+    return;
+  }
+  const cap = urgentExpanded ? items.length : 6;
+  let html = items.slice(0, cap).map(it => {
+    const soon = it.ev._days <= 21;
+    const label = it.ev.generated ? it.ev.label + " (projected)" : it.ev.label;
+    return '<button class="uitem' + (soon ? " soon" : "") + '" data-id="' + esc(it.r.opp.id) + '">' +
+      '<span class="countdown">' + (it.ev._days === 0 ? "today" : it.ev._days + " days") + "</span>" +
+      '<span class="what"><b>' + esc(it.r.opp.org) + " &middot; " + esc(displayName(it.r.opp)) + "</b>" +
+      '<span class="sub">' + esc(label) +
+      (it.ev.confidence !== "confirmed" ? ' <span class="badge ' + it.ev.confidence + '">' + it.ev.confidence + "</span>" : "") +
+      "</span></span>" +
+      '<span class="when">' + fmtDate(it.ev._d) + (it.ev.time ? " &middot; " + esc(it.ev.time) : "") + "</span>" +
+      "</button>";
+  }).join("");
+  if (items.length > cap) {
+    html += '<button class="btn ghost small" id="urgentMore" style="justify-self:start">Show all ' + items.length + " deadlines</button>";
+  } else if (urgentExpanded && items.length > 6) {
+    html += '<button class="btn ghost small" id="urgentLess" style="justify-self:start">Show fewer</button>';
+  }
+  $("#urgentList").innerHTML = html;
+  $$("#urgentList .uitem").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.id, model)));
+  const more = $("#urgentMore"), less = $("#urgentLess");
+  if (more) more.addEventListener("click", () => { urgentExpanded = true; renderAll(); });
+  if (less) less.addEventListener("click", () => { urgentExpanded = false; renderAll(); });
+}
+
+/* ---------------------------------------------------------------- timeline */
+function renderGantt(model) {
+  const hz = model.hz, mw = monthWidth(), lw = labelWidth();
+  const rows = visibleRows(model);
+  const total = hz.months * mw;
+  const t = today();
+
+  let axis = '<div class="tl-axis"><div class="corner">Deadline &rarr;</div><div class="months">';
+  for (let i = 0; i < hz.months; i++) {
+    const d = new Date(hz.start.getFullYear(), hz.start.getMonth() + i, 1);
+    const jan = d.getMonth() === 0 || i === 0;
+    axis += '<div class="mo' + (jan ? " jan" : "") + '">' +
+      (jan ? '<span class="yr">' + d.getFullYear() + "</span>" : '<span class="yr">&nbsp;</span>') +
+      MONTH_ABBR[d.getMonth()] + "</div>";
+  }
+  axis += "</div></div>";
+
+  let gridlines = "";
+  for (let i = 0; i < hz.months; i++) {
+    const d = new Date(hz.start.getFullYear(), hz.start.getMonth() + i, 1);
+    gridlines += '<span class="gridline' + (d.getMonth() === 0 ? " jan" : "") + '" style="left:' + (i * mw) + 'px"></span>';
+  }
+
+  let body = "";
+  let lastCat = null;
+  rows.forEach(r => {
+    if (r.opp.category !== lastCat) {
+      lastCat = r.opp.category;
+      const c = CATEGORIES.find(x => x.id === lastCat);
+      body += '<div class="grp"><div class="lbl">' + esc(c ? c.label : lastCat) +
+        '</div><div class="fill" style="width:' + total + 'px"></div></div>';
+    }
+    const done = doneIds.has(r.opp.id);
+    let lane = gridlines;
+    r.events.forEach((ev, idx) => {
+      const conf = ev.confidence || "confirmed";
+      const title = r.opp.org + ": " + ev.label + " (" + fmtDate(ev._d) + (conf !== "confirmed" ? ", " + conf : "") + ")";
+      if (ev.type === "window" || ev.type === "meeting") {
+        const s = parseDate(ev.start) || ev._d;
+        const e = parseDate(ev.end) || ev._d;
+        const x1 = Math.max(0, xFor(s, hz, mw));
+        const x2 = Math.max(x1 + 6, xFor(e, hz, mw));
+        lane += '<button class="bar ' + ev.type + " " + conf + '" data-ev="' + idx + '" title="' + esc(title) +
+          '" style="left:' + x1 + "px;width:" + (x2 - x1) + 'px" aria-label="' + esc(title) + '"></button>';
+      } else {
+        const soon = ev._days !== null && ev._days >= 0 && ev._days <= 21;
+        lane += '<button class="pin ' + conf + (soon ? " soon" : "") + '" data-ev="' + idx + '" title="' + esc(title) +
+          '" style="left:' + xFor(ev._d, hz, mw) + 'px" aria-label="' + esc(title) + '"><i></i></button>';
+      }
+    });
+    body += '<div class="row' + (done ? " done" : "") + '" data-id="' + esc(r.opp.id) + '">' +
+      '<button class="lbl" title="' + esc(r.opp.name) + '"><span class="org">' + esc(r.opp.org) + (r.eligible ? "" : " &middot; not eligible") +
+      '</span><span class="nm">' + esc(displayName(r.opp)) + "</span></button>" +
+      '<div class="lane" style="width:' + total + 'px">' + lane + "</div></div>";
+  });
+
+  if (!rows.length) {
+    body = '<div class="empty">No opportunities match these filters. Try turning off "Only my interests" or re-enabling a category above.</div>';
+  }
+
+  const todayX = lw + xFor(t, hz, mw);
+  const marker = (t >= hz.start && t <= hz.end)
+    ? '<div class="todayline" style="left:' + todayX + 'px"></div><div class="todayflag" style="left:' + todayX + 'px">today</div>'
+    : "";
+
+  $("#gantt").innerHTML = axis + body + marker;
+  $$("#gantt .row").forEach(row => {
+    row.addEventListener("click", e => {
+      const btn = e.target.closest(".bar, .pin, .lbl");
+      if (!btn) return;
+      openDrawer(row.dataset.id, model);
+    });
+  });
+}
+
+/* -------------------------------------------------------------- list view */
+function renderList(model) {
+  const rows = visibleRows(model);
+  const items = [];
+  rows.forEach(r => r.events.forEach(ev => { if (ev._days !== null) items.push({ r: r, ev: ev }); }));
+  items.sort((a, b) => a.ev._d - b.ev._d);
+  const shown = items.filter(it => !$("#hidePassed").checked || it.ev._days >= 0);
+  if (!shown.length) {
+    $("#listWrap").innerHTML = '<div class="empty">Nothing matches these filters.</div>';
+    return;
+  }
+  $("#listWrap").innerHTML = shown.map(it => {
+    const soon = it.ev._days >= 0 && it.ev._days <= 21;
+    const conf = it.ev.confidence || "confirmed";
+    return '<button class="lrow' + (soon ? " soon" : "") + '" data-id="' + esc(it.r.opp.id) + '">' +
+      '<span class="d">' + fmtShort(it.ev._d) + "<small>" + it.ev._d.getFullYear() +
+      (it.ev._days >= 0 ? " &middot; " + it.ev._days + "d" : " &middot; passed") + "</small></span>" +
+      "<span><b>" + esc(it.r.opp.org) + "</b> &middot; " + esc(it.r.opp.name) + "<br>" +
+      '<span style="color:var(--text-mute);font-size:13px">' + esc(it.ev.label) + "</span> " +
+      '<span class="badge ' + conf + '">' + conf + "</span></span></button>";
+  }).join("");
+  $$("#listWrap .lrow").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.id, model)));
+}
+
+/* ------------------------------------------------------------------ drawer */
+let drawerModel = null;
+function openDrawer(id, model) {
+  drawerModel = model;
+  const r = model.rows.find(x => x.opp.id === id);
+  if (!r) return;
+  const o = r.opp;
+  $("#dOrg").textContent = o.org_full || o.org;
+  $("#dName").textContent = o.name;
+
+  const legend = (DATA.meta.cost_legend || {})[o.cost_band] || "";
+  const done = doneIds.has(o.id);
+  let html = "";
+
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">';
+  if (o.url) html += '<a class="btn small" href="' + esc(o.url) + '" target="_blank" rel="noopener" style="text-decoration:none">Open official page</a>';
+  if (o.submit_url) html += '<a class="btn ghost small" href="' + esc(o.submit_url) + '" target="_blank" rel="noopener" style="text-decoration:none">Submission portal</a>';
+  html += '<button class="btn ghost small" id="dDone">' + (done ? "Mark not done" : "Mark done") + "</button>";
+  html += "</div>";
+
+  if (!r.eligible) {
+    html += '<div class="panel" style="margin-top:0"><strong>Probably not eligible for you.</strong> This one lists PGY ' +
+      (o.pgy || []).join(", ") + " and your profile says PGY " + (profile ? profile.pgy : "?") + ".</div>";
+  }
+
+  html += '<dl class="kv"><dt>Who can apply</dt><dd>' + esc(o.eligibility || "Not stated.") + "</dd></dl>";
+  if (o.notes) html += '<dl class="kv"><dt>Worth knowing</dt><dd>' + esc(o.notes) + "</dd></dl>";
+  html += '<dl class="kv"><dt>Rough cost to attend</dt><dd>' + esc(o.cost_band || "n/a") +
+    (legend ? " &mdash; " + esc(legend) : "") + '<br><span style="color:var(--text-mute);font-size:12px">' +
+    esc(DATA.meta.cost_disclaimer || "") + "</span></dd></dl>";
+
+  html += '<dl class="kv"><dt>Dates</dt></dl>';
+  r.events.forEach(ev => {
+    const conf = ev.confidence || "confirmed";
+    html += '<div class="evt"><div class="lab">' + esc(ev.label) + ' <span class="badge ' + conf + '">' + conf + "</span></div>";
+    if (ev.type === "window" || ev.type === "meeting") {
+      const s = parseDate(ev.start), e = parseDate(ev.end);
+      html += '<div class="dt">' + (s ? fmtDate(s) : "?") + " &rarr; " + (e ? fmtDate(e) : "?") + "</div>";
+    } else {
+      html += '<div class="dt">' + fmtDate(ev._d) + (ev.time ? " at " + esc(ev.time) : "") + "</div>";
+    }
+    if (ev._days !== null) {
+      html += '<div class="nt">' + (ev._days >= 0 ? ev._days + " days from today" : Math.abs(ev._days) + " days ago") + "</div>";
+    }
+    if (ev.note) html += '<div class="nt">' + esc(ev.note) + "</div>";
+    html += "</div>";
+  });
+
+  html += '<dl class="kv" style="margin-top:16px"><dt>Provenance</dt><dd>';
+  html += o.verified_on ? "Checked against the official page on " + esc(o.verified_on) + "." : "No verification date recorded.";
+  html += o.url ? '<br><a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.url) + "</a>" : "";
+  html += "</dd></dl>";
+
+  $("#dBody").innerHTML = html;
+  const db = $("#dDone");
+  if (db) db.addEventListener("click", () => {
+    if (doneIds.has(o.id)) doneIds.delete(o.id); else doneIds.add(o.id);
+    writeStore(STORE.done, Array.from(doneIds));
+    closeDrawer(); renderAll();
+  });
+  $("#drawer").dataset.open = "1";
+  $("#drawer").setAttribute("aria-hidden", "false");
+}
+function closeDrawer() {
+  $("#drawer").dataset.open = "0";
+  $("#drawer").setAttribute("aria-hidden", "true");
+}
+
+/* ------------------------------------------------------------------ wizard */
+const PGY_OPTIONS = [
+  { v: 1, l: "PGY-1", d: "Intern year. Your timeline runs about four years." },
+  { v: 2, l: "PGY-2", d: "Three years of timeline. The best year to start a project that finishes before you graduate." },
+  { v: 3, l: "PGY-3", d: "Two years. Fellowship applications and career development awards start mattering now." },
+  { v: 4, l: "PGY-4", d: "One year. Everything shown is still actionable before you graduate." },
+  { v: 5, l: "PGY-5, chief, or fellow", d: "Shows a two-year window." },
+  { v: 0, l: "Prefer not to say", d: "Shows a two-year window and hides nothing on eligibility." }
+];
+const WIZ = [
+  { key: "pgy",   q: "What year are you?", h: "This sets how far your timeline reaches and hides things you are not eligible for.", type: "single", opts: PGY_OPTIONS },
+  { key: "subspecialties", q: "Which areas of psychiatry interest you?", h: "Pick as many as you like, or none. This decides which society meetings show up.", type: "multi", opts: SUBSPECIALTIES.map(s => ({ v: s[0], l: s[1], d: "" })) },
+  { key: "areas", q: "What kind of research or scholarship?", h: "Including medical education and quality improvement, which count and are often the fastest route to a first poster.", type: "multi", opts: RESEARCH_AREAS.map(s => ({ v: s[0], l: s[1], d: "" })) },
+  { key: "identity", q: "Who is this for?", h: "Optional, stored only in this browser, never sent anywhere.", type: "text" },
+  { key: "cats",  q: "What should the calendar track?", h: "You can change all of these later with the chips at the top of the page.", type: "multi", opts: CATEGORIES.filter(c => c.id !== "custom").map(c => ({ v: c.id, l: c.label, d: "" })) },
+  { key: "review", q: "That is everything.", h: "", type: "review" }
+];
+let wizIdx = 0;
+let wizDraft = null;
+
+function openWizard() {
+  wizDraft = JSON.parse(JSON.stringify(profile || {
+    pgy: null, subspecialties: [], areas: [], name: "", program: "",
+    cats: CATEGORIES.filter(c => c.id !== "custom").map(c => c.id)
+  }));
+  wizIdx = 0;
+  $("#scrim").dataset.open = "1";
+  renderWizard();
+}
+function closeWizard() { $("#scrim").dataset.open = "0"; }
+
+function renderWizard() {
+  const step = WIZ[wizIdx];
+  $("#wizBar").style.width = Math.round((wizIdx / (WIZ.length - 1)) * 100) + "%";
+  $("#wizBack").style.visibility = wizIdx === 0 ? "hidden" : "visible";
+  $("#wizNext").textContent = wizIdx === WIZ.length - 1 ? "Build my calendar" : "Next";
+
+  let html = '<p class="qtext">' + esc(step.q) + "</p>";
+  if (step.h) html += '<p class="qhelp">' + esc(step.h) + "</p>";
+
+  if (step.type === "single" || step.type === "multi") {
+    const cur = wizDraft[step.key];
+    html += '<div class="opts">' + step.opts.map(o => {
+      const on = step.type === "single" ? cur === o.v : (Array.isArray(cur) && cur.indexOf(o.v) !== -1);
+      return '<button class="opt" data-v="' + esc(o.v) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span><span class="ol">' + esc(o.l) + "</span>" + (o.d ? '<br><span class="od">' + esc(o.d) + "</span>" : "") + "</span></button>";
+    }).join("") + "</div>";
+  } else if (step.type === "text") {
+    html += '<div class="field"><label for="wName">Your name (optional)</label><input id="wName" value="' + esc(wizDraft.name || "") + '"></div>';
+    html += '<div class="field"><label for="wProg">Your program or city (optional)</label><input id="wProg" value="' + esc(wizDraft.program || "") + '" placeholder="University of Washington"></div>';
+  } else {
+    const pgyLabel = (PGY_OPTIONS.find(p => p.v === wizDraft.pgy) || {}).l || "not set";
+    const nSub = (wizDraft.subspecialties || []).length, nArea = (wizDraft.areas || []).length;
+    html += '<div class="panel" style="margin:0">' +
+      "<p style='margin:0 0 6px'><strong>" + esc(pgyLabel) + "</strong>" + (wizDraft.program ? " &middot; " + esc(wizDraft.program) : "") + "</p>" +
+      "<p style='margin:0 0 6px'>" + nSub + " subspecialty interest" + (nSub === 1 ? "" : "s") + ", " + nArea + " research area" + (nArea === 1 ? "" : "s") + " selected.</p>" +
+      "<p style='margin:0'>Everything is stored in this browser only. Use <em>Export my profile</em> at the bottom of the page to move it to another computer.</p></div>";
+  }
+  $("#wizStep").innerHTML = html;
+
+  $$("#wizStep .opt").forEach(b => b.addEventListener("click", () => {
+    const raw = b.dataset.v;
+    const val = step.key === "pgy" ? Number(raw) : raw;
+    if (step.type === "single") {
+      wizDraft[step.key] = val;
+    } else {
+      const arr = wizDraft[step.key] || (wizDraft[step.key] = []);
+      const i = arr.indexOf(val);
+      if (i === -1) arr.push(val); else arr.splice(i, 1);
+    }
+    renderWizard();
+  }));
+}
+function captureTextStep() {
+  if (WIZ[wizIdx].type !== "text") return;
+  const n = $("#wName"), p = $("#wProg");
+  if (n) wizDraft.name = n.value.trim();
+  if (p) wizDraft.program = p.value.trim();
+}
+function finishWizard() {
+  captureTextStep();
+  profile = wizDraft;
+  if (profile.pgy === 0) profile.pgy = null;
+  writeStore(STORE.profile, profile);
+  activeCats = new Set((profile.cats && profile.cats.length ? profile.cats : CATEGORIES.map(c => c.id)).concat(["custom"]));
+  const hasInterests = (profile.subspecialties || []).length || (profile.areas || []).length;
+  $("#matchOnly").checked = !!hasInterests;
+  closeWizard(); renderChips(); renderAll();
+  toast("Calendar built for " + ((PGY_OPTIONS.find(p => p.v === profile.pgy) || {}).l || "you"));
+}
+
+/* -------------------------------------------------------------- custom items */
+function renderCustom() {
+  if (!customItems.length) { $("#customList").innerHTML = ""; return; }
+  $("#customList").innerHTML = customItems.map(c =>
+    '<div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)">' +
+    '<span style="font-weight:700;font-size:13px;min-width:96px">' + esc(c.date) + "</span>" +
+    "<span style='flex:1'>" + esc(c.name) + ' <span style="color:var(--text-mute)">' + esc(c.org || "") + "</span></span>" +
+    '<button class="btn ghost small" data-del="' + esc(c.id) + '">Remove</button></div>').join("");
+  $$("#customList [data-del]").forEach(b => b.addEventListener("click", () => {
+    customItems = customItems.filter(c => c.id !== b.dataset.del);
+    writeStore(STORE.custom, customItems);
+    renderCustom(); renderAll();
+  }));
+}
+
+/* --------------------------------------------------------------- ICS export */
+function icsEscape(s) { return String(s).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n"); }
+function icsStamp(d) {
+  return d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, "0") + String(d.getUTCDate()).padStart(2, "0") +
+    "T" + String(d.getUTCHours()).padStart(2, "0") + String(d.getUTCMinutes()).padStart(2, "0") + "00Z";
+}
+function icsDay(d) {
+  return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+}
+function downloadIcs(model) {
+  const rows = visibleRows(model);
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Residency Research Calendar//EN", "CALSCALE:GREGORIAN"];
+  let n = 0;
+  rows.forEach(r => r.events.forEach((ev, i) => {
+    if (ev._days === null || ev._days < 0) return;
+    n++;
+    const end = new Date(ev._d.getFullYear(), ev._d.getMonth(), ev._d.getDate() + 1);
+    const conf = ev.confidence || "confirmed";
+    const desc = ev.label + "\n" + (r.opp.eligibility || "") + "\nConfidence: " + conf +
+      (ev.note ? "\nNote: " + ev.note : "") + (r.opp.url ? "\n" + r.opp.url : "") +
+      "\n\nFrom the Residency Research Calendar. Verify against the official page before relying on this date.";
+    lines.push("BEGIN:VEVENT",
+      "UID:" + r.opp.id + "-" + i + "@residency-research-calendar",
+      "DTSTAMP:" + icsStamp(new Date()),
+      "DTSTART;VALUE=DATE:" + icsDay(ev._d),
+      "DTEND;VALUE=DATE:" + icsDay(end),
+      "SUMMARY:" + icsEscape(r.opp.org + ": " + ev.label + (conf !== "confirmed" ? " [" + conf + "]" : "")),
+      "DESCRIPTION:" + icsEscape(desc),
+      r.opp.url ? "URL:" + r.opp.url : "",
+      "END:VEVENT");
+  }));
+  lines.push("END:VCALENDAR");
+  saveFile(lines.filter(Boolean).join("\r\n"), "residency-research-calendar.ics", "text/calendar");
+  toast(n + " deadlines exported");
+}
+function saveFile(text, name, mime) {
+  const blob = new Blob([text], { type: mime + ";charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ------------------------------------------------------------- the AI prompt */
+function buildAiPrompt() {
+  const p = profile || {};
+  const subs = (p.subspecialties || []).map(s => (SUBSPECIALTIES.find(x => x[0] === s) || [s, s])[1]);
+  const areas = (p.areas || []).map(s => (RESEARCH_AREAS.find(x => x[0] === s) || [s, s])[1]);
+  const known = OPPS.map(o => o.org + " " + o.name).join("; ");
+  return [
+    "You are helping a psychiatry resident in the United States find deadlines they are missing.",
+    "",
+    "ABOUT THEM",
+    "- Training year: " + ((PGY_OPTIONS.find(x => x.v === p.pgy) || {}).l || "not specified"),
+    "- Program or city: " + (p.program || "not specified"),
+    "- Subspecialty interests: " + (subs.length ? subs.join(", ") : "not specified"),
+    "- Research and scholarship interests: " + (areas.length ? areas.join(", ") : "not specified"),
+    "- Today's date: " + iso(today()),
+    "",
+    "ALREADY ON THEIR CALENDAR (do not repeat these)",
+    known,
+    "",
+    "YOUR TASK",
+    "Search the web and find opportunities that fit this resident and are NOT in the list above. Prioritise:",
+    "1. Conference abstract, poster, workshop, and symposium deadlines they could still meet.",
+    "2. Travel awards, trainee scholarships, and named resident awards.",
+    "3. Research funding a resident can realistically win, including foundation seed grants and loan repayment.",
+    "4. Fellowships and structured mentorship programs open to residents.",
+    "5. Regional, state, and institutional meetings near their program, which are often the easiest first poster.",
+    "",
+    "RULES",
+    "- Only include something if you found a real page for it. Give the URL.",
+    "- Never invent a date. If the date for the next cycle is not published, say so and give the prior cycle's date as a pattern, clearly labelled.",
+    "- Prefer official society and funder pages over aggregator sites.",
+    "- Note the eligibility limits, especially PGY-year ceilings and society membership requirements.",
+    "",
+    "OUTPUT FORMAT",
+    "Return a JSON array of objects in exactly this shape, and nothing else:",
+    "",
+    JSON.stringify([{
+      id: "short-kebab-id",
+      name: "Award or meeting name",
+      org: "ACRONYM",
+      org_full: "Full organization name",
+      category: "conference | award | funding | fellowship | milestone",
+      url: "https://official-page",
+      verified_on: iso(today()),
+      subspecialties: ["general"],
+      research_areas: ["clinical-trials"],
+      pgy: [1, 2, 3, 4],
+      eligibility: "Who can apply, in one or two sentences.",
+      cost_band: "$$",
+      notes: "Why a resident should care, in one or two sentences.",
+      events: [{ type: "deadline", label: "Abstract deadline", date: "2027-01-15", confidence: "confirmed", recurs: "annual", note: "" }]
+    }], null, 2),
+    "",
+    "Field rules: type is deadline, window, or meeting. A window uses start and end instead of date. A meeting uses start and end. confidence is confirmed only if you read the date on the official page today, projected if you inferred it from a verified prior cycle, unconfirmed if the program is real but you could not verify a date. Valid subspecialties: " +
+      SUBSPECIALTIES.map(s => s[0]).join(", ") + ". Valid research_areas: " + RESEARCH_AREAS.map(s => s[0]).join(", ") + "."
+  ].join("\n");
+}
+
+/* -------------------------------------------------------------------- misc */
+let toastTimer = null;
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.dataset.open = "1";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.dataset.open = "0"; }, 2600);
+}
+function renderWho() {
+  const box = $("#whoBox");
+  if (!profile) { box.hidden = true; return; }
+  const pgy = (PGY_OPTIONS.find(x => x.v === profile.pgy) || {}).l || "Resident";
+  box.hidden = false;
+  box.innerHTML = (profile.name ? esc(profile.name) + " &middot; " : "") + "<strong>" + esc(pgy) + "</strong>" +
+    (profile.program ? " &middot; " + esc(profile.program) : "");
+}
+function renderAll() {
+  const model = buildModel();
+  renderWho();
+  renderUrgent(model);
+  if (view === "gantt") {
+    $("#ganttWrap").hidden = false; $("#listWrap").hidden = true;
+    renderGantt(model);
+  } else {
+    $("#ganttWrap").hidden = true; $("#listWrap").hidden = false;
+    renderList(model);
+  }
+  const hz = model.hz;
+  $("#tlTitle").textContent = "Your timeline: " + MONTH_ABBR[hz.start.getMonth()] + " " + hz.start.getFullYear() +
+    " to " + MONTH_ABBR[hz.end.getMonth()] + " " + hz.end.getFullYear();
+  renderCustom();
+  window.__model = model;
+}
+
+/* -------------------------------------------------------------------- init */
+function init() {
+  if (!OPPS.length) {
+    document.querySelector("main").innerHTML =
+      '<div class="empty" style="padding:60px 20px"><h2>The data file did not load.</h2>' +
+      "<p>This page needs <code>data/opportunities.js</code> sitting next to it. If you saved only the HTML file, " +
+      "download the whole folder instead.</p></div>";
+    return;
+  }
+  $("#footMeta").innerHTML = "Data version " + esc(DATA.meta.version || "?") + ", last updated " +
+    esc(DATA.meta.last_updated || "?") + ". " + OPPS.length + " opportunities tracked. Maintained by " +
+    esc(DATA.meta.maintainer || "the project");
+  if (DATA.meta.contribute_url) $("#linkContribute").href = DATA.meta.contribute_url;
+
+  if (profile && profile.cats && profile.cats.length) {
+    activeCats = new Set(profile.cats.concat(["custom"]));
+  }
+  const hasInterests = profile && ((profile.subspecialties || []).length || (profile.areas || []).length);
+  $("#matchOnly").checked = !!hasInterests;
+
+  if (window.innerWidth < 760) {
+    view = "list";
+    $("#viewList").setAttribute("aria-pressed", "true");
+    $("#viewGantt").setAttribute("aria-pressed", "false");
+  }
+
+  renderChips();
+
+  $("#hidePassed").addEventListener("change", renderAll);
+  $("#hideIneligible").addEventListener("change", renderAll);
+  $("#matchOnly").addEventListener("change", renderAll);
+  $("#viewGantt").addEventListener("click", () => { view = "gantt"; $("#viewGantt").setAttribute("aria-pressed", "true"); $("#viewList").setAttribute("aria-pressed", "false"); renderAll(); });
+  $("#viewList").addEventListener("click", () => { view = "list"; $("#viewList").setAttribute("aria-pressed", "true"); $("#viewGantt").setAttribute("aria-pressed", "false"); renderAll(); });
+  $("#btnProfile").addEventListener("click", openWizard);
+  $("#drawerClose").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawer(); closeWizard(); } });
+
+  $("#wizNext").addEventListener("click", () => {
+    captureTextStep();
+    if (wizIdx === WIZ.length - 1) { finishWizard(); return; }
+    wizIdx++; renderWizard();
+  });
+  $("#wizBack").addEventListener("click", () => { captureTextStep(); if (wizIdx > 0) { wizIdx--; renderWizard(); } });
+  $("#wizSkip").addEventListener("click", () => {
+    closeWizard();
+    activeCats = new Set(CATEGORIES.map(c => c.id));
+    $("#matchOnly").checked = false;
+    renderChips(); renderAll();
+  });
+
+  $("#btnAddCustom").addEventListener("click", () => {
+    const name = $("#cName").value.trim(), date = $("#cDate").value;
+    if (!name || !date) { toast("Give it a name and a date"); return; }
+    customItems.push({
+      id: "custom-" + Date.now(), name: name, date: date,
+      org: $("#cOrg").value.trim(), url: $("#cUrl").value.trim(), added: iso(today())
+    });
+    writeStore(STORE.custom, customItems);
+    $("#cName").value = ""; $("#cDate").value = ""; $("#cOrg").value = ""; $("#cUrl").value = "";
+    activeCats.add("custom"); renderChips(); renderAll();
+    toast("Added to your timeline");
+  });
+
+  $("#btnAiPrompt").addEventListener("click", () => {
+    const text = buildAiPrompt();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => toast("Prompt copied. Paste it into any AI chat."),
+        () => saveFile(text, "find-what-im-missing.txt", "text/plain"));
+    } else {
+      saveFile(text, "find-what-im-missing.txt", "text/plain");
+    }
+  });
+  $("#btnIcs").addEventListener("click", () => downloadIcs(window.__model || buildModel()));
+  $("#btnExport").addEventListener("click", () => {
+    saveFile(JSON.stringify({ profile: profile, custom: customItems, done: Array.from(doneIds), exported: iso(today()) }, null, 2),
+      "my-research-calendar-profile.json", "application/json");
+    toast("Profile downloaded");
+  });
+  $("#btnImport").addEventListener("click", () => $("#fileImport").click());
+  $("#fileImport").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const o = JSON.parse(fr.result);
+        if (o.profile) { profile = o.profile; writeStore(STORE.profile, profile); }
+        if (Array.isArray(o.custom)) { customItems = o.custom; writeStore(STORE.custom, customItems); }
+        if (Array.isArray(o.done)) { doneIds = new Set(o.done); writeStore(STORE.done, o.done); }
+        if (profile && profile.cats && profile.cats.length) activeCats = new Set(profile.cats.concat(["custom"]));
+        renderChips(); renderAll();
+        toast("Profile loaded");
+      } catch (err) { toast("That file could not be read"); }
+    };
+    fr.readAsText(f);
+    e.target.value = "";
+  });
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderAll, 180); });
+
+  renderAll();
+  if (!profile) openWizard();
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
