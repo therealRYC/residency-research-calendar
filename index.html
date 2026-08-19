@@ -390,12 +390,60 @@ footer a { color: var(--brand-primary); }
     <p>This calendar ships with what could be verified on its last update. Two things keep it useful.</p>
     <div style="display:flex;gap:9px;flex-wrap:wrap">
       <button class="btn ghost" id="btnAiPrompt">Copy a prompt to find what I am missing</button>
-      <button class="btn ghost" id="btnIcs">Download my deadlines as a calendar file</button>
+      <button class="btn ghost" id="btnIcs" aria-expanded="false">Add to my calendar (.ics)</button>
       <button class="btn ghost" id="btnExport">Export my profile</button>
       <button class="btn ghost" id="btnImport">Import a profile</button>
       <a class="btn ghost" id="linkContribute" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Report a wrong date</a>
     </div>
     <input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+    <div id="icsPanel" hidden style="margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-page)">
+      <h4 style="margin:0 0 4px;font-size:14px">What goes into the calendar file</h4>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--text-mute)">
+        Your filters above already apply. These narrow it further. <span id="icsCount"></span>
+      </p>
+      <div class="grid2">
+        <div>
+          <div class="field"><label>Include which dates</label></div>
+          <label class="tick"><input type="checkbox" id="icsDeadlines" checked> Deadlines (abstracts, awards, applications)</label><br>
+          <label class="tick"><input type="checkbox" id="icsWindows" checked> Submission windows and registration periods</label><br>
+          <label class="tick"><input type="checkbox" id="icsMeetings" checked> The meetings themselves</label>
+        </div>
+        <div>
+          <div class="field"><label>How certain must a date be</label></div>
+          <label class="tick"><input type="checkbox" id="icsConfirmed" checked disabled> Confirmed</label><br>
+          <label class="tick"><input type="checkbox" id="icsProjected" checked> Projected (not yet announced)</label><br>
+          <label class="tick"><input type="checkbox" id="icsUnconfirmed"> Unconfirmed (date not established)</label>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="field">
+          <label for="icsAlarm">Remind me before each deadline</label>
+          <select id="icsAlarm">
+            <option value="">No reminders</option>
+            <option value="7">7 days before</option>
+            <option value="30,7" selected>30 and 7 days before</option>
+            <option value="60,30,7">60, 30 and 7 days before</option>
+            <option value="90,60,30,7">90, 60, 30 and 7 days before</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="icsHorizon">How far ahead</label>
+          <select id="icsHorizon">
+            <option value="6">Next 6 months</option>
+            <option value="12" selected>Next 12 months</option>
+            <option value="24">Next 24 months</option>
+            <option value="0">Everything on my timeline</option>
+          </select>
+        </div>
+      </div>
+      <label class="tick" style="margin-top:6px;display:block"><input type="checkbox" id="icsEligibleOnly"> Only things I am eligible for</label>
+      <button class="btn" id="btnIcsGo" style="margin-top:12px">Download the file</button>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--text-mute)">
+        Reminders are attached to deadlines only, never to the meetings themselves. Projected and
+        unconfirmed dates import as <em>tentative</em>, so most calendar apps show them differently.
+      </p>
+    </div>
 
     <ol style="margin:14px 0 8px;padding-left:20px;font-size:13px;color:var(--text-mute)">
       <li>Click the button above. The prompt is now on your clipboard.</li>
@@ -466,7 +514,8 @@ const STORE = {
   profile: "rrc.profile.v1",
   custom:  "rrc.custom.v1",
   done:    "rrc.done.v1",
-  imported: "rrc.imported.v1"
+  imported: "rrc.imported.v1",
+  ics: "rrc.ics.v1"
 };
 
 const CATEGORIES = [
@@ -1158,31 +1207,181 @@ function icsStamp(d) {
 function icsDay(d) {
   return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
 }
+/* RFC 5545 caps a content line at 75 OCTETS, not characters. This calendar uses a
+   middot separator and em dashes, which are 2 and 3 bytes each, so counting characters
+   silently overruns. Also never split immediately after a backslash, or the escape
+   sequence it starts breaks in half. */
+function icsFold(line) {
+  const out = [];
+  let cur = "", bytes = 0;
+  for (const ch of String(line)) {
+    const cp = ch.codePointAt(0);
+    const b = cp < 0x80 ? 1 : cp < 0x800 ? 2 : cp < 0x10000 ? 3 : 4;
+    if (bytes + b > 72) {
+      let carry = "";
+      while (cur.length && cur.charAt(cur.length - 1) === "\\") {
+        carry = "\\" + carry;
+        cur = cur.slice(0, -1);
+      }
+      out.push(cur);
+      cur = " " + carry;
+      bytes = 1 + carry.length;
+    }
+    cur += ch;
+    bytes += b;
+  }
+  out.push(cur);
+  return out.join("\r\n");
+}
+
+function readIcsOpts() {
+  const o = {
+    deadlines: $("#icsDeadlines").checked,
+    windows: $("#icsWindows").checked,
+    meetings: $("#icsMeetings").checked,
+    projected: $("#icsProjected").checked,
+    unconfirmed: $("#icsUnconfirmed").checked,
+    eligibleOnly: $("#icsEligibleOnly").checked,
+    alarm: $("#icsAlarm").value,
+    horizon: parseInt($("#icsHorizon").value, 10) || 0
+  };
+  writeStore(STORE.ics, o);
+  return o;
+}
+function applyIcsOpts() {
+  const o = readStore(STORE.ics, null);
+  if (!o) return;
+  $("#icsDeadlines").checked = o.deadlines !== false;
+  $("#icsWindows").checked = o.windows !== false;
+  $("#icsMeetings").checked = o.meetings !== false;
+  $("#icsProjected").checked = o.projected !== false;
+  $("#icsUnconfirmed").checked = !!o.unconfirmed;
+  $("#icsEligibleOnly").checked = !!o.eligibleOnly;
+  if (typeof o.alarm === "string") $("#icsAlarm").value = o.alarm;
+  if (typeof o.horizon === "number") $("#icsHorizon").value = String(o.horizon);
+}
+
+/* Which (row, event) pairs the current options select. */
+function icsSelection(model, o) {
+  const t = today();
+  const cutoff = o.horizon ? new Date(t.getFullYear(), t.getMonth() + o.horizon, t.getDate()) : null;
+  const picked = [];
+  visibleRows(model).forEach(r => {
+    if (o.eligibleOnly && !r.eligible) return;
+    r.events.forEach((ev, i) => {
+      if (ev._days === null || ev._days < 0) return;
+      if (cutoff && ev._d > cutoff) return;
+      const conf = ev.confidence || "confirmed";
+      if (conf === "projected" && !o.projected) return;
+      if (conf === "unconfirmed" && !o.unconfirmed) return;
+      if (ev.type === "deadline" && !o.deadlines) return;
+      if (ev.type === "window" && !o.windows) return;
+      if (ev.type === "meeting" && !o.meetings) return;
+      picked.push({ r: r, ev: ev, i: i });
+    });
+  });
+  return picked;
+}
+
+const CONF_EXPLAIN = {
+  confirmed: "CONFIRMED. Someone read this exact date off the official page.",
+  projected: "PROJECTED. This date has NOT been announced. It was moved forward one year from a verified prior cycle, because the organization runs an annual cycle. Check the official page before you rely on it.",
+  unconfirmed: "UNCONFIRMED. The programme is real but no date could be established. The link is the truth here, this date is not."
+};
+
+/* A calendar entry is read months later with no surrounding context, so it has to
+   carry everything. "AACAP: Application deadline" is useless in November. */
+function icsSummary(r, ev) {
+  const conf = ev.confidence || "confirmed";
+  const tail = conf === "projected" ? " (projected)" : (conf === "unconfirmed" ? " (date unconfirmed)" : "");
+  if (ev.type === "meeting") return r.opp.org + " · " + ev.label + tail;
+  const closes = ev.type === "window" ? " closes" : "";
+  return r.opp.org + " · " + displayName(r.opp) + " — " + ev.label + closes + tail;
+}
+function icsDescription(r, ev) {
+  const o = r.opp;
+  const conf = ev.confidence || "confirmed";
+  const parts = [];
+  parts.push(o.name);
+  if (o.org_full && o.org_full !== o.name) parts.push(o.org_full);
+  parts.push("");
+  parts.push("WHAT THIS DATE IS");
+  parts.push(ev.label + (ev.time ? " at " + ev.time : ""));
+  if (ev.type === "window" && ev.start) parts.push("The window opened " + fmtDate(parseDate(ev.start)) + ".");
+  if (ev.note) parts.push(ev.note);
+  if (o.eligibility) { parts.push(""); parts.push("WHO CAN APPLY"); parts.push(o.eligibility); }
+  if (o.notes) { parts.push(""); parts.push("WORTH KNOWING (a human's read, not published by the society)"); parts.push(o.notes); }
+  parts.push("");
+  parts.push("HOW RELIABLE IS THIS DATE");
+  parts.push(CONF_EXPLAIN[conf] || conf);
+  if (o.verified_on) parts.push("Entry last checked against the official page on " + o.verified_on + ".");
+  if (o.cost_band && o.cost_band !== "n/a") {
+    const legend = (DATA.meta.cost_legend || {})[o.cost_band] || "";
+    parts.push("");
+    parts.push("ROUGH COST TO ATTEND");
+    parts.push(o.cost_band + (legend ? " " + legend : "") + " Planning estimate, not a published rate.");
+  }
+  const u = safeHttpUrl(o.url), su = safeHttpUrl(o.submit_url);
+  parts.push("");
+  if (u) parts.push("OFFICIAL PAGE: " + u);
+  if (su && su !== u) parts.push("SUBMISSION PORTAL: " + su);
+  parts.push("");
+  parts.push("From the Residency Research Calendar. Always verify against the official page.");
+  return parts.join("\n");
+}
+
 function downloadIcs(model) {
-  const rows = visibleRows(model);
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Residency Research Calendar//EN", "CALSCALE:GREGORIAN"];
-  let n = 0;
-  rows.forEach(r => r.events.forEach((ev, i) => {
-    if (ev._days === null || ev._days < 0) return;
-    n++;
-    const end = new Date(ev._d.getFullYear(), ev._d.getMonth(), ev._d.getDate() + 1);
+  const o = readIcsOpts();
+  const picked = icsSelection(model, o);
+  if (!picked.length) { toast("Nothing matches those options"); return; }
+  const alarms = o.alarm ? o.alarm.split(",").map(Number).filter(n => n > 0) : [];
+  const stamp = icsStamp(new Date());
+  const lines = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Residency Research Calendar//EN",
+    "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    icsFold("X-WR-CALNAME:Residency Research Calendar"),
+    icsFold("X-WR-CALDESC:Psychiatry residency conference, award, funding and fellowship deadlines")
+  ];
+  picked.forEach(pick => {
+    const r = pick.r, ev = pick.ev;
     const conf = ev.confidence || "confirmed";
-    const desc = ev.label + "\n" + (r.opp.eligibility || "") + "\nConfidence: " + conf +
-      (ev.note ? "\nNote: " + ev.note : "") + (safeHttpUrl(r.opp.url) ? "\n" + safeHttpUrl(r.opp.url) : "") +
-      "\n\nFrom the Residency Research Calendar. Verify against the official page before relying on this date.";
-    lines.push("BEGIN:VEVENT",
-      "UID:" + r.opp.id + "-" + i + "@residency-research-calendar",
-      "DTSTAMP:" + icsStamp(new Date()),
-      "DTSTART;VALUE=DATE:" + icsDay(ev._d),
-      "DTEND;VALUE=DATE:" + icsDay(end),
-      "SUMMARY:" + icsEscape(r.opp.org + ": " + ev.label + (conf !== "confirmed" ? " [" + conf + "]" : "")),
-      "DESCRIPTION:" + icsEscape(desc),
-      safeHttpUrl(r.opp.url) ? "URL:" + safeHttpUrl(r.opp.url) : "",
-      "END:VEVENT");
-  }));
+    /* All-day events use an exclusive end date. A five-day meeting must therefore end
+       on the day after it finishes, or it renders as a single day. */
+    let dtStart = ev._d, dtEnd = new Date(ev._d.getFullYear(), ev._d.getMonth(), ev._d.getDate() + 1);
+    if (ev.type === "meeting" && ev.start && ev.end) {
+      const st = parseDate(ev.start), en = parseDate(ev.end);
+      if (st && en) { dtStart = st; dtEnd = new Date(en.getFullYear(), en.getMonth(), en.getDate() + 1); }
+    }
+    const u = safeHttpUrl(r.opp.url);
+    lines.push("BEGIN:VEVENT");
+    lines.push("UID:" + r.opp.id + "-" + pick.i + "-" + icsDay(ev._d) + "@residency-research-calendar");
+    lines.push("DTSTAMP:" + stamp);
+    lines.push("DTSTART;VALUE=DATE:" + icsDay(dtStart));
+    lines.push("DTEND;VALUE=DATE:" + icsDay(dtEnd));
+    lines.push(icsFold("SUMMARY:" + icsEscape(icsSummary(r, ev))));
+    lines.push(icsFold("DESCRIPTION:" + icsEscape(icsDescription(r, ev))));
+    lines.push(icsFold("CATEGORIES:" + icsEscape("Residency Research Calendar," + r.opp.category + "," + r.opp.org)));
+    lines.push("STATUS:" + (conf === "confirmed" ? "CONFIRMED" : "TENTATIVE"));
+    lines.push("TRANSP:TRANSPARENT");
+    if (u) lines.push(icsFold("URL:" + u));
+    /* Reminders belong on things you must act on, not on the meeting you are attending. */
+    if (ev.type !== "meeting") {
+      alarms.forEach(days => {
+        lines.push("BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P" + days + "D",
+          icsFold("DESCRIPTION:" + icsEscape(days + " days until: " + icsSummary(r, ev))), "END:VALARM");
+      });
+    }
+    lines.push("END:VEVENT");
+  });
   lines.push("END:VCALENDAR");
-  saveFile(lines.filter(Boolean).join("\r\n"), "residency-research-calendar.ics", "text/calendar");
-  toast(n + " deadlines exported");
+  saveFile(lines.join("\r\n") + "\r\n", "residency-research-calendar.ics", "text/calendar");
+  toast(picked.length + " " + (picked.length === 1 ? "date" : "dates") + " exported");
+}
+function updateIcsCount() {
+  const el = $("#icsCount");
+  if (!el || $("#icsPanel").hidden) return;
+  const n = icsSelection(window.__model || buildModel(), readIcsOpts()).length;
+  el.textContent = n + (n === 1 ? " date selected." : " dates selected.");
 }
 function saveFile(text, name, mime) {
   const blob = new Blob([text], { type: mime + ";charset=utf-8" });
@@ -1291,6 +1490,7 @@ function renderAll() {
   renderCustom();
   renderImported();
   window.__model = model;
+  if ($("#icsPanel") && !$("#icsPanel").hidden) updateIcsCount();
 }
 
 /* -------------------------------------------------------------------- init */
@@ -1373,7 +1573,15 @@ function init() {
     toast(r.msg);
     if (r.ok) { box.value = ""; renderChips(); renderAll(); }
   });
-  $("#btnIcs").addEventListener("click", () => downloadIcs(window.__model || buildModel()));
+  applyIcsOpts();
+  $("#btnIcs").addEventListener("click", () => {
+    const panel = $("#icsPanel");
+    panel.hidden = !panel.hidden;
+    $("#btnIcs").setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+    updateIcsCount();
+  });
+  $$("#icsPanel input, #icsPanel select").forEach(el => el.addEventListener("change", updateIcsCount));
+  $("#btnIcsGo").addEventListener("click", () => downloadIcs(window.__model || buildModel()));
   $("#btnExport").addEventListener("click", () => {
     saveFile(JSON.stringify({ profile: profile, custom: customItems, done: Array.from(doneIds), exported: iso(today()) }, null, 2),
       "my-research-calendar-profile.json", "application/json");

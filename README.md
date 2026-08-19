@@ -98,7 +98,7 @@ Two deliberate choices you should know about:
 |---|---|
 | Change my year or interests later | **Edit my profile**, top right. |
 | Use it on my phone | It opens in list view on narrow screens. Toggle at the top right. |
-| Get these into Outlook or Google Calendar | **Download my deadlines as a calendar file** makes an `.ics` you can import. |
+| Get these into Outlook or Google Calendar | **Add to my calendar (.ics)** opens an options panel: pick which kinds of date, how certain they must be, how far ahead, and whether to attach reminders. Then import the file. |
 | Move my profile to another computer | **Export my profile**, then **Import a profile** on the other machine. |
 | Track my own deadlines too | **Add your own deadline**: program research day, IRB submission, a mentor check-in. |
 | Find opportunities this list is missing | **Copy a prompt to find what I am missing**, paste it into any AI chat, then paste the whole reply back into the box underneath. Code fences and chatter get stripped automatically. |
@@ -131,6 +131,27 @@ first poster for a junior resident, so additions there are especially welcome.
 It reflects a rule the organization actually publishes, for example that NIMH ORAP takes
 PGY-2 nominees only, or that AAGP Scholars caps at PGY-3. If you think it is wrong, check
 the linked page and open an issue, because we have got this wrong before.
+
+**What actually ends up in my calendar?**
+A lot, deliberately. Each event carries the full opportunity name in its title (so
+"AACAP · Systems of Care Fellowship — Application deadline", never just "Application
+deadline"), and the description holds what the date is, who can apply, what is worth
+knowing, how reliable the date is and why, the rough cost, and links to the official page
+and submission portal. You are reading it months later with no context, so it has to
+stand alone.
+
+Multi-day meetings import as multi-day events. Projected and unconfirmed dates import as
+**tentative**, which most calendar apps display differently. Reminders attach to deadlines
+only, never to the meetings themselves. Everything imports as free rather than busy, so it
+will not make you look unavailable.
+
+**Can I export only some of it?**
+Yes. The export panel lets you choose which kinds of date (deadlines, submission windows,
+the meetings themselves), the minimum certainty (confirmed only, or include projected and
+unconfirmed), how far ahead to go, whether to limit it to things you are eligible for, and
+which reminders to attach. Whatever you have filtered on the page already applies too, and
+the panel shows a live count of how many dates you are about to export. Your choices are
+remembered.
 
 **Does it work offline?**
 Yes, completely, once downloaded. The only things needing internet are the outbound links
