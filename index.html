@@ -311,8 +311,33 @@ footer a { color: var(--brand-primary); }
 }
 @media print {
   .controls, .drawer, .scrim, .no-print { display: none !important; }
-  .tl-scroll { overflow: visible; border: 0; }
-  body { font-size: 11px; }
+  #urgentMore, #urgentLess { display: none !important; }
+
+  /* The swimlane is roughly 3,000px wide at a four-year horizon and letter paper is
+     about 816px, so printing it clips two thirds of the timeline without saying so.
+     Print the list view instead: it is linear, paginates, and keeps the confidence
+     badges as words rather than hatching that paper cannot carry. */
+  #ganttWrap { display: none !important; }
+  #listWrap  { display: block !important; }
+  #printNote { display: block !important; }
+  /* the legend describes bar styling that the printed list view does not use */
+  .legend { display: none !important; }
+  #printNote p {
+    font-size: 10px; border: 1px solid #000; padding: 6px 8px; border-radius: 4px; margin: 0 0 10px;
+  }
+
+  body { font-size: 11px; background: #fff; }
+  .masthead { background: #fff; color: #000; padding: 0 0 8px; border-bottom: 2px solid #000; }
+  .masthead h1 { font-size: 16px; }
+  .masthead .tag, .who { color: #000; }
+  .who { border-color: #000; background: none; }
+  .who strong { color: #000; }
+
+  .lrow, .uitem { break-inside: avoid; page-break-inside: avoid; border-color: #999; }
+  .urgent h2, .tl-head { break-after: avoid; page-break-after: avoid; }
+  .badge { border: 1px solid #000; }
+  a { text-decoration: none; color: #000; }
+  footer { border-top: 1px solid #000; }
 }
 </style>
 </head>
@@ -350,10 +375,16 @@ footer a { color: var(--brand-primary); }
 
 <main class="wrap">
 
-  <section class="urgent no-print">
+  <section class="urgent">
     <h2>Next 90 days <span class="count" id="urgentCount"></span></h2>
     <div class="ulist" id="urgentList"></div>
   </section>
+
+  <div id="printNote" hidden>
+    <p><strong>Printed from the Residency Research Calendar.</strong> Dates marked <em>projected</em> have not been
+    announced; they were moved forward a year from a verified prior cycle. Dates marked <em>unconfirmed</em> could not
+    be established at all. Check the official page before planning around anything that is not marked confirmed.</p>
+  </div>
 
   <section class="tl-section">
     <div class="tl-head">
@@ -1605,6 +1636,15 @@ function init() {
     };
     fr.readAsText(f);
     e.target.value = "";
+  });
+
+  window.addEventListener("beforeprint", () => {
+    const model = window.__model || buildModel();
+    renderList(model);
+    $("#listWrap").hidden = false;
+  });
+  window.addEventListener("afterprint", () => {
+    if (view === "gantt") $("#listWrap").hidden = true;
   });
 
   let resizeTimer = null;

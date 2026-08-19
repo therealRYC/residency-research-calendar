@@ -103,7 +103,7 @@ Two deliberate choices you should know about:
 | Track my own deadlines too | **Add your own deadline**: program research day, IRB submission, a mentor check-in. |
 | Find opportunities this list is missing | **Copy a prompt to find what I am missing**, paste it into any AI chat, then paste the whole reply back into the box underneath. Code fences and chatter get stripped automatically. |
 | See only what is urgent | The "Next 90 days" panel, or tick **Hide passed**. |
-| Print it or save a PDF | Just print the page. The filters and buttons drop out automatically. |
+| Print it or save a PDF | Print the page as normal. It prints the list, not the swimlane, because a four-year timeline is about 3,000 pixels wide and paper is not. **Filter first**: printing everything at a four-year horizon runs to roughly 34 pages, while one year of your own interests is a handful. |
 | Tell us a date is wrong | **Report a wrong date**. Please include the URL you checked. |
 
 ---
