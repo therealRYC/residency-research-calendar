@@ -339,6 +339,7 @@ footer a { color: var(--brand-primary); }
       <label class="tick"><input type="checkbox" id="hidePassed" checked> Hide passed</label>
       <label class="tick"><input type="checkbox" id="hideIneligible"> Hide ineligible</label>
       <label class="tick"><input type="checkbox" id="matchOnly"> Only my interests</label>
+      <span class="tick" id="countNote" aria-live="polite"></span>
       <div class="seg" role="group" aria-label="View">
         <button id="viewGantt" aria-pressed="true">Timeline</button>
         <button id="viewList" aria-pressed="false">List</button>
@@ -395,7 +396,18 @@ footer a { color: var(--brand-primary); }
       <a class="btn ghost" id="linkContribute" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Report a wrong date</a>
     </div>
     <input type="file" id="fileImport" accept="application/json,.json" hidden>
-    <p style="margin-top:12px">Paste the copied prompt into Claude, ChatGPT, Gemini, or Grok. It will search for opportunities that match your interests and are not on this list, and hand you back entries you can submit as a correction.</p>
+
+    <ol style="margin:14px 0 8px;padding-left:20px;font-size:13px;color:var(--text-mute)">
+      <li>Click the button above. The prompt is now on your clipboard.</li>
+      <li>Paste it into Claude, ChatGPT, Gemini, or Grok, with web search on.</li>
+      <li>Copy whatever it gives back, code and all, and paste it in the box below.</li>
+    </ol>
+    <div class="field">
+      <label for="aiPaste">Paste the AI's answer here</label>
+      <textarea id="aiPaste" rows="4" placeholder="Paste the whole reply. Code fences, stray commentary, and markdown are fine, they get stripped."></textarea>
+    </div>
+    <button class="btn" id="btnAiIngest">Add these to my timeline</button>
+    <div id="importedList" style="margin-top:12px"></div>
   </section>
 
 </main>
@@ -453,7 +465,8 @@ const OPPS = DATA.opportunities || [];
 const STORE = {
   profile: "rrc.profile.v1",
   custom:  "rrc.custom.v1",
-  done:    "rrc.done.v1"
+  done:    "rrc.done.v1",
+  imported: "rrc.imported.v1"
 };
 
 const CATEGORIES = [
@@ -520,6 +533,7 @@ function esc(s) {
 /* --------------------------------------------------------------- state */
 let profile = readStore(STORE.profile, null);
 let customItems = readStore(STORE.custom, []);
+let importedOpps = readStore(STORE.imported, []);
 let doneIds = new Set(readStore(STORE.done, []));
 let activeCats = new Set(CATEGORIES.map(c => c.id));
 let view = "gantt";
@@ -588,10 +602,20 @@ function expandEvents(opp, hz) {
       const key = ev.type + ":" + d0.getFullYear();
       if (seen.has(key)) continue;
       seen.add(key);
+      /* A projected occurrence must never inherit the announced location, and must
+         not carry the source year in its label. Copying "AAGP 2027, San Diego CA"
+         onto a 2028 bar asserts two facts nobody has published. */
+      const yr = d0.getFullYear();
+      const isMeeting = ev.type === "meeting";
       const gen = Object.assign({}, ev, {
         generated: true,
         confidence: ev.confidence === "unconfirmed" ? "unconfirmed" : "projected",
-        note: "Projected one year on from " + fmtDate(anchor) + ". Nobody has announced this date yet."
+        label: isMeeting
+          ? (opp.org + " " + yr + " meeting, location not announced")
+          : String(ev.label).replace(/\b(19|20)\d{2}\b/g, y => String(parseInt(y, 10) + n)),
+        note: isMeeting
+          ? ("Projected from " + fmtDate(anchor) + ". Neither the dates nor the host city have been announced. Societies move cities every year, so treat the month as the only signal here.")
+          : ("Projected one year on from " + fmtDate(anchor) + ". Nobody has announced this date yet.")
       });
       if (ev.date)  gen.date  = iso(d0);
       if (ev.start) gen.start = iso(addYears(parseDate(ev.start), n));
@@ -620,7 +644,7 @@ function customAsOpp(c) {
 }
 function buildModel() {
   const hz = horizon();
-  const all = OPPS.concat(customItems.map(customAsOpp));
+  const all = OPPS.concat(importedOpps).concat(customItems.map(customAsOpp));
   const t = today();
   const rows = all.map(opp => {
     const events = expandEvents(opp, hz)
@@ -760,6 +784,7 @@ function renderGantt(model) {
     gridlines += '<span class="gridline' + (d.getMonth() === 0 ? " jan" : "") + '" style="left:' + (i * mw) + 'px"></span>';
   }
 
+  const hidePassed = $("#hidePassed").checked;
   let body = "";
   let lastCat = null;
   rows.forEach(r => {
@@ -771,7 +796,8 @@ function renderGantt(model) {
     }
     const done = doneIds.has(r.opp.id);
     let lane = gridlines;
-    r.events.forEach((ev, idx) => {
+    const laneEvents = hidePassed ? r.events.filter(ev => ev._days === null || ev._days >= 0) : r.events;
+    laneEvents.forEach((ev, idx) => {
       const conf = ev.confidence || "confirmed";
       const title = r.opp.org + ": " + ev.label + " (" + fmtDate(ev._d) + (conf !== "confirmed" ? ", " + conf : "") + ")";
       if (ev.type === "window" || ev.type === "meeting") {
@@ -885,7 +911,11 @@ function openDrawer(id, model) {
   });
 
   html += '<dl class="kv" style="margin-top:16px"><dt>Provenance</dt><dd>';
-  html += o.verified_on ? "Checked against the official page on " + esc(o.verified_on) + "." : "No verification date recorded.";
+  if (o.ai_added) {
+    html += "<strong>You added this from an AI search on " + esc(o.ai_added) + ".</strong> Nobody has checked it against the official page, so treat every date here as a lead rather than a fact. ";
+  } else {
+    html += o.verified_on ? "Checked against the official page on " + esc(o.verified_on) + "." : "No verification date recorded.";
+  }
   html += o.url ? '<br><a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.url) + "</a>" : "";
   html += "</dd></dl>";
 
@@ -1010,6 +1040,99 @@ function renderCustom() {
   }));
 }
 
+/* ------------------------------------------------- ingesting an AI's answer */
+/* Models wrap JSON in prose and code fences, and they disagree about whether the
+   answer is an array, an object with an "opportunities" key, or a profile export.
+   Accept all of it rather than making the resident reformat anything. */
+function extractJson(raw) {
+  let t = String(raw || "").trim();
+  if (!t) return null;
+  const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (fence) t = fence[1].trim();
+  try { return JSON.parse(t); } catch (e) { /* fall through to bracket scan */ }
+  const first = Math.min.apply(null, [t.indexOf("["), t.indexOf("{")].filter(i => i >= 0).concat([Infinity]));
+  const last = Math.max(t.lastIndexOf("]"), t.lastIndexOf("}"));
+  if (first === Infinity || last <= first) return null;
+  try { return JSON.parse(t.slice(first, last + 1)); } catch (e) { return null; }
+}
+const VALID_CATS = ["conference", "award", "funding", "fellowship", "milestone"];
+function coerceOpportunity(o, idx) {
+  if (!o || typeof o !== "object") return null;
+  if (!o.name || !o.url) return null;
+  const events = (Array.isArray(o.events) ? o.events : []).filter(e =>
+    e && (e.date || (e.start && e.end)));
+  if (!events.length) return null;
+  const existing = OPPS.concat(importedOpps).map(x => x.id);
+  let id = String(o.id || ("ai-" + idx)).replace(/[^a-z0-9\-]/gi, "-").toLowerCase();
+  while (existing.indexOf(id) !== -1) id = id + "-ai";
+  return {
+    id: id,
+    name: String(o.name),
+    org: String(o.org || "Added"),
+    org_full: String(o.org_full || o.org || "Added by you"),
+    category: VALID_CATS.indexOf(o.category) !== -1 ? o.category : "award",
+    url: String(o.url),
+    submit_url: o.submit_url ? String(o.submit_url) : "",
+    verified_on: String(o.verified_on || iso(today())),
+    subspecialties: Array.isArray(o.subspecialties) ? o.subspecialties : [],
+    research_areas: Array.isArray(o.research_areas) ? o.research_areas : [],
+    pgy: Array.isArray(o.pgy) ? o.pgy : [],
+    eligibility: String(o.eligibility || "Not stated."),
+    cost_band: o.cost_band || "n/a",
+    notes: String(o.notes || ""),
+    ai_added: iso(today()),
+    events: events.map(e => ({
+      type: e.type === "meeting" || e.type === "window" ? e.type : "deadline",
+      label: String(e.label || "Deadline"),
+      date: e.date, start: e.start, end: e.end, time: e.time,
+      /* An AI's own "confirmed" is not this project's confirmed. Nothing arriving
+         this way outranks projected until a human checks the link. */
+      confidence: e.confidence === "unconfirmed" ? "unconfirmed" : "projected",
+      recurs: e.recurs === "annual" ? "annual" : undefined,
+      note: (e.note ? e.note + " " : "") + "Added from an AI search on " + iso(today()) + ", not verified against the official page."
+    }))
+  };
+}
+function ingestAiAnswer(raw) {
+  const parsed = extractJson(raw);
+  if (!parsed) return { ok: false, msg: "Could not find any JSON in that. Paste the whole reply including the code block." };
+  if (!Array.isArray(parsed) && parsed.profile) {
+    profile = parsed.profile;
+    writeStore(STORE.profile, profile);
+    if (Array.isArray(parsed.custom) && parsed.custom.length) {
+      customItems = customItems.concat(parsed.custom);
+      writeStore(STORE.custom, customItems);
+    }
+    if (profile.cats && profile.cats.length) activeCats = new Set(profile.cats.concat(["custom"]));
+    return { ok: true, msg: "Profile loaded" };
+  }
+  const list = Array.isArray(parsed) ? parsed
+    : (Array.isArray(parsed.opportunities) ? parsed.opportunities : [parsed]);
+  const good = list.map(coerceOpportunity).filter(Boolean);
+  if (!good.length) return { ok: false, msg: "Found JSON, but nothing in it had a name, a link, and a date." };
+  importedOpps = importedOpps.concat(good);
+  writeStore(STORE.imported, importedOpps);
+  const skipped = list.length - good.length;
+  return { ok: true, msg: "Added " + good.length + (good.length === 1 ? " opportunity" : " opportunities") +
+    (skipped ? ", skipped " + skipped + " with no link or date" : "") };
+}
+function renderImported() {
+  if (!importedOpps.length) { $("#importedList").innerHTML = ""; return; }
+  $("#importedList").innerHTML =
+    '<p style="margin:0 0 6px"><strong>' + importedOpps.length + " added from AI searches.</strong> " +
+    'These are shown as projected until you check the link yourself.</p>' +
+    importedOpps.map(o =>
+      '<div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)">' +
+      '<span style="flex:1;font-size:13px"><b>' + esc(o.org) + "</b> " + esc(o.name) + "</span>" +
+      '<a class="btn ghost small" href="' + esc(o.url) + '" target="_blank" rel="noopener" style="text-decoration:none">Check</a>' +
+      '<button class="btn ghost small" data-delimp="' + esc(o.id) + '">Remove</button></div>').join("");
+  $$("#importedList [data-delimp]").forEach(b => b.addEventListener("click", () => {
+    importedOpps = importedOpps.filter(o => o.id !== b.dataset.delimp);
+    writeStore(STORE.imported, importedOpps);
+    renderAll();
+  }));
+}
+
 /* --------------------------------------------------------------- ICS export */
 function icsEscape(s) { return String(s).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n"); }
 function icsStamp(d) {
@@ -1107,6 +1230,9 @@ function buildAiPrompt() {
       events: [{ type: "deadline", label: "Abstract deadline", date: "2027-01-15", confidence: "confirmed", recurs: "annual", note: "" }]
     }], null, 2),
     "",
+    "",
+    "WHEN YOU ARE DONE: end your reply with the JSON array in a single code block and nothing after it. The resident will copy your whole reply and paste it into the 'Paste the AI's answer here' box on their calendar page, which reads the JSON out of it automatically. Do not tell them to save a file or edit anything by hand.",
+    "",
     "Field rules: type is deadline, window, or meeting. A window uses start and end instead of date. A meeting uses start and end. confidence is confirmed only if you read the date on the official page today, projected if you inferred it from a verified prior cycle, unconfirmed if the program is real but you could not verify a date. Valid subspecialties: " +
       SUBSPECIALTIES.map(s => s[0]).join(", ") + ". Valid research_areas: " + RESEARCH_AREAS.map(s => s[0]).join(", ") + "."
   ].join("\n");
@@ -1140,10 +1266,14 @@ function renderAll() {
     $("#ganttWrap").hidden = true; $("#listWrap").hidden = false;
     renderList(model);
   }
+  const vis = visibleRows(model).length, tot = model.rows.length;
+  $("#countNote").textContent = "showing " + vis + " of " + tot;
+  $("#countNote").style.color = vis < tot ? "var(--brand-gold-dk)" : "var(--text-mute)";
   const hz = model.hz;
   $("#tlTitle").textContent = "Your timeline: " + MONTH_ABBR[hz.start.getMonth()] + " " + hz.start.getFullYear() +
     " to " + MONTH_ABBR[hz.end.getMonth()] + " " + hz.end.getFullYear();
   renderCustom();
+  renderImported();
   window.__model = model;
 }
 
@@ -1219,6 +1349,12 @@ function init() {
     } else {
       saveFile(text, "find-what-im-missing.txt", "text/plain");
     }
+  });
+  $("#btnAiIngest").addEventListener("click", () => {
+    const box = $("#aiPaste");
+    const r = ingestAiAnswer(box.value);
+    toast(r.msg);
+    if (r.ok) { box.value = ""; renderChips(); renderAll(); }
   });
   $("#btnIcs").addEventListener("click", () => downloadIcs(window.__model || buildModel()));
   $("#btnExport").addEventListener("click", () => {

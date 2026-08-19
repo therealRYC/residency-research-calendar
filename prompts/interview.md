@@ -118,5 +118,7 @@ After the JSON block, in plain prose, tell them:
 - anything you could not verify, named explicitly
 - which of their answers most changed your recommendations
 
-Tell them to save the JSON as a `.json` file and load it with "Import a profile" at the
-bottom of the calendar page.
+Tell them to copy your JSON block and paste it into the **"Paste the AI's answer here"**
+box near the bottom of the calendar page, then click "Add these to my timeline". They do
+not need to save a file or edit anything. The box strips code fences and surrounding
+chatter on its own.

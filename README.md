@@ -26,7 +26,7 @@ you a small file you can carry to another machine.
 | Get the deadlines into Outlook or Google Calendar | "Download my deadlines as a calendar file" creates an `.ics` you can import. |
 | Move my profile to another computer | "Export my profile", then "Import a profile" on the other machine. |
 | Track my own deadlines too | "Add your own deadline". Program research day, IRB submission, a mentor meeting. |
-| Find things this list is missing | "Copy a prompt to find what I am missing", then paste it into any AI chat. |
+| Find things this list is missing | "Copy a prompt to find what I am missing", paste it into any AI chat, then paste the whole reply back into the box underneath. Code fences and chatter get stripped automatically. |
 | Report a wrong date | "Report a wrong date" opens an issue. Please include the URL you checked. |
 
 ### How much to trust a date
@@ -41,6 +41,13 @@ Every date carries one of three labels, and the page shows them everywhere.
 
 Solid bars are confirmed. Hatched bars are projected. Dotted outlines are unconfirmed.
 **Check the link before you plan around anything that is not confirmed.**
+
+Anything you add by pasting an AI's answer is forced to **projected** no matter how
+confident the model sounded, and its detail panel says so. A model's "confirmed" is not
+this project's confirmed.
+
+Projected *meetings* never carry a location. Societies change host city every year, so a
+projected bar tells you the likely month and nothing more.
 
 ---
 
@@ -110,7 +117,7 @@ Everything inside that object is **strict JSON**. Keep it that way:
 | `verified_on` | yes | `YYYY-MM-DD`, the day you actually looked at the page. Do not copy an old value forward. |
 | `subspecialties` | yes | Array from the controlled list below. `[]` is allowed. |
 | `research_areas` | yes | Array from the controlled list below. `[]` is allowed. |
-| `pgy` | yes | Array of eligible years, e.g. `[2]` for a PGY-2-only award, `[1,2,3,4]` for open. Drives the "hide ineligible" filter. |
+| `pgy` | yes | Array of eligible years, e.g. `[2]` for a PGY-2-only award, `[1,2,3,4]` for open. Drives the "hide ineligible" filter. **Hard eligibility rules only.** See below. |
 | `eligibility` | yes | Plain sentences. |
 | `cost_band` | yes | `$`, `$$`, `$$$`, `$$$$`, or `n/a`. See `meta.cost_legend`. |
 | `notes` | no | The thing a resident would not work out alone. |
@@ -139,6 +146,25 @@ Everything inside that object is **strict JSON**. Keep it that way:
 | `confidence` | `confirmed`, `projected`, or `unconfirmed`. Rules below. |
 | `recurs` | `"annual"` or omitted. If present, the page projects this event forward one year at a time to the end of the horizon and marks every generated copy `projected`. |
 | `note` | Free text. Use it to record what you could and could not verify. This is where the honesty lives. |
+
+### The `pgy` rule: eligibility, never advice
+
+`pgy` means "the organization will reject an application from this year". It does not
+mean "we think this is premature for you". Those are different claims and the page
+renders the field as *"probably not eligible for you"*, which is a strong thing to tell
+someone.
+
+Correct: `[2]` for NIMH ORAP, which accepts PGY-2 nominees only. `[1,2,3]` for the AAGP
+Scholars Program, which states a PGY-3 ceiling. `[3,4]` for the Rappeport Fellowship,
+whose rule is year-specific.
+
+Wrong, and this was a real defect: restricting the ACNP meeting to `[2,3,4]` because
+attendance is hard to obtain, or K awards to `[3,4]` because a PGY-1 realistically will
+not submit one. Neither organization has a PGY floor. Timing advice belongs in `notes`,
+where it informs without excluding.
+
+If you are unsure, use `[1, 2, 3, 4]`. Wrongly telling a resident they are ineligible
+costs them an opportunity permanently; wrongly showing them one costs a click.
 
 ### The confidence rule, which is the whole point of this project
 

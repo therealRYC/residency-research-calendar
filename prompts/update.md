@@ -51,6 +51,11 @@ important points, repeated because they are the ones that get broken:
 7. **Report back** in prose: what you added, what you deliberately did not add and why,
    and every place where you had to guess.
 
+If you are working in a chat window rather than with file access, do not describe the
+edit. Output the new entries as a single JSON array in one code block. The resident
+pastes your whole reply into the "Paste the AI's answer here" box on the calendar page
+and it merges automatically, marked projected until a human checks the links.
+
 ## What is most worth adding
 
 The curated file leans national and research-heavy. It is thinnest, and therefore most
