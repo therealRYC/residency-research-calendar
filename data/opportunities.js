@@ -1439,7 +1439,7 @@ window.RRC_DATA = {
       "org": "NIH",
       "org_full": "National Institutes of Health",
       "category": "funding",
-      "url": "https://www.lrp.nih.gov/apply",
+      "url": "https://grants.nih.gov/funding/funding-categories/lrp",
       "verified_on": "2026-08-18",
       "subspecialties": [
         "general",
@@ -1467,18 +1467,27 @@ window.RRC_DATA = {
         "trauma"
       ],
       "pgy": [],
-      "eligibility": "Requires a qualifying research commitment of at least 20 hours per week over two years and educational debt above a threshold relative to income. Residents in a research track are frequently eligible. Not tied to holding an NIH grant.",
+      "eligibility": "An MD or DO, US citizen or permanent resident, employed by a domestic nonprofit or government institution, with qualified educational debt of at least 20 percent of your institutional base salary, doing qualifying research an average of 20 hours a week (260 hours per 13-week quarter). No PGY floor. Two things quietly disqualify residents: research salary or funding from a for-profit entity, and federal employment above 20 hours a week, which can include a heavy VA appointment.",
       "cost_band": "n/a",
-      "notes": "Repays up to $50,000 per year of qualifying educational debt. For most residents this is the single highest-dollar application on this calendar, and the application is far shorter than a grant. Talk to your research mentor and your GME office early because the institutional pieces take time.",
+      "notes": "Repays one quarter of your total eligible debt per year up to $50,000, so you need about $200,000 in debt to reach the maximum. NIH also pays the IRS 39 percent of the repayment, making the real ceiling closer to $69,500 a year. NIH restructured the extramural programs in 2026 into three: L30 clinical research, L40 pediatric, L70 FOCUS. L32, L50 and L60 are gone. Most psychiatry residents doing patient-oriented work belong in L30. Your reference letters AND your institutional business official's certification are due on the same day as the application, and that certification must promise you paid protected research time for two years, so start the institutional conversation in September.",
       "events": [
         {
           "type": "window",
           "label": "FY2027 application window",
           "start": "2026-09-01",
           "end": "2026-11-19",
+          "time": "23:59 EST",
           "confidence": "confirmed",
           "recurs": "annual",
-          "note": "The FY2026 cycle was extended to Dec 4, 2025 because of the government shutdown, so do not assume a late extension will happen again."
+          "note": "Reference letters and the institutional certification are due on this same date, not later. The FY2026 cycle was extended by two weeks, but NIH gave no reason and you should not count on a repeat."
+        },
+        {
+          "type": "deadline",
+          "label": "Award start date",
+          "date": "2027-07-01",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "You are committing to protected research time starting almost a year after you apply."
         }
       ]
     },
@@ -1507,17 +1516,20 @@ window.RRC_DATA = {
         "mood-anxiety",
         "suicide"
       ],
-      "pgy": [],
-      "eligibility": "Doctoral degree holders in research training or a faculty position. Residents apply with a mentor. Formerly the NARSAD Young Investigator Award.",
+      "pgy": [
+        4
+      ],
+      "eligibility": "Requires a doctoral degree AND, for an MD, a MINIMUM OF PGY-IV TRAINING, plus employment in a research training or faculty research position. BBRF states it is intended for advanced post-doctoral fellows, instructors, and assistant professors, and its FAQ says first-year post-docs are ineligible. A PGY-1, PGY-2, or PGY-3 cannot receive this. An on-site mentor is mandatory. Anyone who has been PI on an R01 or VA Merit is out.",
       "cost_band": "n/a",
-      "notes": "Up to $70,000 over two years. Widely used as pilot funding that later supports a K application, so the timing matters as much as the money.",
+      "notes": "Up to $35,000 a year for one or two years, so $70,000 is a ceiling and a one-year $35,000 award is a normal outcome. No institutional overhead is paid. The research must bear on serious psychiatric disorders such as schizophrenia, bipolar, mood and anxiety disorders, or early onset brain and behavior disorders, so health-services or forensic work outside those categories is out of scope. Money does not arrive until mid-January of the following year, roughly ten months after you apply.",
       "events": [
         {
           "type": "deadline",
-          "label": "Application deadline",
-          "date": "2027-03-05",
-          "confidence": "confirmed",
-          "recurs": "annual"
+          "label": "Application deadline (early March, exact day unpublished)",
+          "date": "2027-03-03",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "BBRF has not opened a 2027 cycle. The 2026 deadline was Wed March 4 and 2025 was Wed March 12, both Wednesdays, and the window opens only about a month before. An earlier version of this entry showed March 5, 2027 as confirmed, which matched no published date."
         }
       ]
     },
@@ -1548,37 +1560,41 @@ window.RRC_DATA = {
         "psychopharmacology"
       ],
       "pgy": [],
-      "eligibility": "For the transition to independent research after residency or fellowship. K08 is laboratory or translational, K23 is patient-oriented. No PGY floor, but a competitive application needs pilot data and a mentorship team, so the preparation starts years before the submission date.",
+      "eligibility": "No PGY floor, but the binding rule makes this a post-residency award in practice: at the time of award you must hold a full-time academic appointment and commit at least 75 percent of full-time professional effort (nine person-months) to career development. That is incompatible with ACGME clinical duties, so a resident plans a K, they do not submit one. Clinical doctoral degree required, plus citizenship or permanent residence. Prior R01 or major K holders are ineligible.",
       "cost_band": "n/a",
-      "notes": "Listed here for the lead time, not because a resident submits one next month. A competitive K needs pilot data, a mentorship team, and usually a full year of preparation. If you are a PGY-3 planning a research career, the October or February date after your graduation is the realistic first target, and the work starts now.",
+      "notes": "Listed for lead time. NIMH funds K08 and K23 at up to $100,000 salary plus $50,000 research costs a year, typically four years. A mentor is mandatory and must be named before submission. NIH eliminated the dedicated AIDS due dates in 2026, so HIV-related applications now use the standard dates. All applications are due 5:00 pm local time at your institution, and a date falling on a weekend or federal holiday shifts to the next business day.",
       "events": [
         {
           "type": "deadline",
           "label": "New application due date",
-          "date": "2026-10-12",
+          "date": "2026-10-13",
+          "time": "17:00 local",
           "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Standard new-application dates are Feb 12, Jun 12, and Oct 12 each year."
-        },
-        {
-          "type": "deadline",
-          "label": "New application due date",
-          "date": "2027-02-12",
-          "confidence": "confirmed"
-        },
-        {
-          "type": "deadline",
-          "label": "New application due date",
-          "date": "2027-06-12",
-          "confidence": "confirmed"
+          "note": "The standard date is Oct 12, but that is Columbus Day in 2026 so it shifts to the next business day."
         },
         {
           "type": "deadline",
           "label": "Resubmission and revision due date",
           "date": "2026-11-12",
+          "time": "17:00 local",
           "confidence": "confirmed",
-          "recurs": "annual",
-          "note": "Standard resubmission dates are Mar 12, Jul 12, and Nov 12 each year."
+          "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "New application due date",
+          "date": "2027-02-12",
+          "time": "17:00 local",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "New application due date",
+          "date": "2027-06-14",
+          "time": "17:00 local",
+          "confidence": "projected",
+          "note": "Standard date is June 12, a Saturday in 2027, so it shifts to Monday. Also note the current parent K08 and K23 announcements expire in May 2027, so a June 2027 date depends on NIH reissuing them."
         }
       ]
     },
@@ -2804,56 +2820,91 @@ window.RRC_DATA = {
         "child",
         "addiction",
         "consult-liaison",
-        "forensic",
-        "geriatric"
+        "forensic"
       ],
       "research_areas": [],
       "pgy": [],
-      "eligibility": "Residents applying to subspecialty fellowship. Which match you are in depends on the subspecialty, and this trips people up: addiction psychiatry sits in the Medicine and Pediatric Specialties Match, not the Psychiatry Fellowship Match.",
+      "eligibility": "Which match you are in depends on the subspecialty. Child and adolescent, consultation-liaison, and forensic are in NRMP matches; ADDICTION PSYCHIATRY IS IN THE MEDICINE AND PEDIATRIC SPECIALTIES MATCH, not the Psychiatry Fellowship Match. Geriatric psychiatry is in neither ERAS nor an NRMP match. Child fellowship can begin in the PGY-4 year, so CAP applicants apply during PGY-3, a year earlier than everyone else.",
       "cost_band": "n/a",
-      "notes": "Applications open July 1 and are released to programs July 15, which means letters of recommendation and a personal statement need to exist in June. For a PGY-2 applying to child psychiatry, that is the practical start of the season.",
+      "notes": "The ERAS season opens in early June and tokens go out the next day, so letters and a personal statement must exist in May. Nothing is auto-released: programs may begin reviewing in mid-July, but only what you have already submitted. If you are applying this cycle the live deadlines are the NRMP rank order list dates, not ERAS ones.",
       "events": [
         {
           "type": "deadline",
-          "label": "ERAS fellowship applications open to applicants",
-          "date": "2027-07-01",
+          "label": "ERAS season begins, tokens distributed",
+          "date": "2027-06-04",
+          "time": "09:00 ET",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "July 1, 2026 confirmed for the 2027-2028 cycle. Addiction psychiatry opened July 2, 2026."
+          "note": "June 4 2026 confirmed for the season now running. Without a token you cannot open MyERAS."
         },
         {
           "type": "deadline",
-          "label": "Applications released to programs",
-          "date": "2027-07-15",
+          "label": "Applicants may begin submitting to programs",
+          "date": "2027-07-01",
+          "time": "09:00 ET",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "July 15, 2026 confirmed for the 2027-2028 cycle."
+          "note": "July 1 2026 confirmed for the current season."
+        },
+        {
+          "type": "deadline",
+          "label": "Programs may begin reviewing applications",
+          "date": "2027-07-15",
+          "time": "09:00 ET",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "July 15 2026 confirmed for the current season."
         }
       ]
     },
     {
       "id": "forensic-match-day",
-      "name": "Forensic Psychiatry Fellowship Match Day",
+      "name": "Forensic Psychiatry Fellowship Match",
       "org": "NRMP",
       "org_full": "National Resident Matching Program",
       "category": "milestone",
-      "url": "https://www.nrmp.org/fellowship-applicants/participating-fellowships/psychiatry-fellowship-match/",
+      "url": "https://www.nrmp.org/fellowship/forensic-psychiatry/",
       "verified_on": "2026-08-18",
       "subspecialties": [
         "forensic"
       ],
       "research_areas": [],
-      "pgy": [],
-      "eligibility": "Residents applying to forensic psychiatry fellowship.",
+      "pgy": [
+        3,
+        4
+      ],
+      "eligibility": "NRMP requires that you have completed a psychiatry residency, so the operative year is PGY-4 applying for a fellowship starting after graduation. Forensic programs have voluntarily adopted the All In policy, meaning participating programs must place every position in the match, so there is no legitimate route around it.",
       "cost_band": "n/a",
-      "notes": "Forensic runs on its own calendar and matches earlier than several other psychiatry subspecialties.",
+      "notes": "Forensic matches six weeks before addiction and eleven weeks before the main psychiatry match. The date that ends your ability to act is the rank order list certification in early October, not Match Day.",
       "events": [
+        {
+          "type": "deadline",
+          "label": "Match opens, registration",
+          "date": "2026-08-05",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Ranking opens",
+          "date": "2026-09-02",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Rank order list certification deadline",
+          "date": "2026-10-07",
+          "time": "21:00 ET",
+          "confidence": "confirmed",
+          "note": "This is the real deadline. Miss it and you are out of the match."
+        },
         {
           "type": "deadline",
           "label": "Match Day",
           "date": "2026-10-21",
-          "confidence": "confirmed",
-          "recurs": "annual"
+          "time": "12:00 ET",
+          "confidence": "confirmed"
         }
       ]
     },
@@ -2867,22 +2918,96 @@ window.RRC_DATA = {
       "verified_on": "2026-08-18",
       "subspecialties": [
         "child",
-        "consult-liaison",
-        "geriatric"
+        "consult-liaison"
       ],
       "research_areas": [],
-      "pgy": [],
-      "eligibility": "Covers child and adolescent, consultation-liaison, and geriatric psychiatry. Addiction psychiatry is in a different match.",
+      "pgy": [
+        3,
+        4
+      ],
+      "eligibility": "Covers exactly two subspecialties: child and adolescent psychiatry, and consultation-liaison psychiatry. Child fellowship can begin in the PGY-4 year, so CAP applicants apply during PGY-3. C-L requires a completed psychiatry residency, so those applicants are PGY-4. Geriatric psychiatry is NOT in this match and is not in ERAS either. Addiction psychiatry is in the Medicine and Pediatric Specialties Match.",
       "cost_band": "n/a",
-      "notes": "Check the NRMP fellowship calendar for the exact registration, rank order list, and match dates in your cycle. They shift year to year.",
+      "notes": "The CAP-applies-a-year-early asymmetry is the thing residents most often get wrong. Dates below are for July 2027 appointments and NRMP shifts them every year, so re-check rather than assuming they recur.",
       "events": [
         {
           "type": "deadline",
-          "label": "Rank order list and Match Day (check NRMP calendar)",
+          "label": "Match opens, registration",
+          "date": "2026-10-14",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Ranking opens",
+          "date": "2026-11-04",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Rank order list certification deadline",
+          "date": "2026-12-16",
+          "time": "21:00 ET",
+          "confidence": "confirmed",
+          "note": "An earlier version of this entry guessed Nov 18, which is a real NRMP date but belongs to the Medicine and Pediatric Specialties Match. Certifying on the wrong date would have put you out of this one."
+        },
+        {
+          "type": "deadline",
+          "label": "Match Day",
+          "date": "2027-01-06",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "mps-addiction-match",
+      "name": "Medicine and Pediatric Specialties Match (addiction psychiatry)",
+      "org": "NRMP",
+      "org_full": "National Resident Matching Program",
+      "category": "milestone",
+      "url": "https://www.nrmp.org/fellowship/medicine-and-pediatric-specialties-match/",
+      "submit_url": "",
+      "verified_on": "2026-08-18",
+      "subspecialties": [
+        "addiction"
+      ],
+      "research_areas": [],
+      "pgy": [
+        3,
+        4
+      ],
+      "cost_band": "n/a",
+      "eligibility": "Requires satisfactory completion of a general psychiatry residency, so the operative year is PGY-4.",
+      "notes": "Addiction psychiatry does not run in the Psychiatry Fellowship Match, which catches people out every year. It has its own calendar, and it matches five weeks before the psychiatry match.",
+      "events": [
+        {
+          "type": "deadline",
+          "label": "Match opens, registration",
+          "date": "2026-08-26",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Ranking opens",
+          "date": "2026-09-30",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Rank order list certification deadline",
           "date": "2026-11-18",
-          "confidence": "unconfirmed",
-          "recurs": "annual",
-          "note": "Not verified. NRMP publishes exact dates on its fellowship match calendars page."
+          "time": "21:00 ET",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Match Day",
+          "date": "2026-12-02",
+          "time": "12:00 ET",
+          "confidence": "confirmed"
         }
       ]
     }
