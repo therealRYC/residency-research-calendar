@@ -14,7 +14,7 @@
 
 window.RRC_DATA = {
   "meta": {
-    "version": "1.5.0",
+    "version": "2.0.0",
     "last_updated": "2026-08-19",
     "maintainer": "Robert Chen, UW Psychiatry Research Chief",
     "contribute_url": "https://github.com/therealRYC/residency-research-calendar/issues/new",
@@ -144,8 +144,8 @@ window.RRC_DATA = {
       "research_areas": [],
       "pgy": [],
       "cost_band": "n/a",
-      "eligibility": "Active APA Resident-Fellow Member or Medical Student Member. You must REGISTER AND PAY for the Annual Meeting before you can apply; APA refunds the fee 30 to 60 days after you submit your session report cards. The free registration is a refund, not a waiver, so you need the money up front.",
-      "notes": "Funding goes to the FIRST 100 resident or medical student members to apply, first come first served, and APAF may close it early. The posted deadline is a ceiling, not the operative date: apply the day it opens.",
+      "eligibility": "Active APA Resident-Fellow Member or Medical Student Member. You must REGISTER AND PAY for the Annual Meeting before you can apply; APA refunds the fee within 30 days of your submitting session report cards. The free registration is a refund, not a waiver, so you need the money up front.",
+      "notes": "Funding goes to the FIRST 100 applicants, first come first served, and APAF may close it early, so the posted deadline is a ceiling rather than a plan. The award is worth over $1,000: complimentary registration PLUS up to three nights of lodging in the APA room block. You may hold only ONE APA travel benefit, so this and the Ambassadors Program are mutually exclusive; pick one.",
       "events": [
         {
           "type": "deadline",
@@ -173,7 +173,7 @@ window.RRC_DATA = {
       "pgy": [],
       "cost_band": "n/a",
       "eligibility": "APA Resident-Fellow Members and medical students. First 500 to apply AND complete the program requirements.",
-      "notes": "Free in-person or virtual registration for the Annual Meeting plus up to three nights of lodging, well over $1,000. It is NOT a form-only award: you must actually deliver a presentation about the APA Foundation and submit documentation by the deadline with no extensions, including a verification form signed by you AND your program or training director, plus at least two photographs. First 500 only, and it may close early, so apply well before December.",
+      "notes": "Free in-person or virtual registration for the Annual Meeting plus up to three nights of lodging, well over $1,000. It is NOT a form-only award: you must actually deliver a presentation about the APA Foundation and submit documentation by the deadline with no extensions, including a verification form signed by you AND your program or training director, plus at least two photographs. First 500 only, and it may close early, so apply well before December. You may hold only ONE APA travel benefit, so this and the APA Scholars Program are mutually exclusive. It is also a TWO-STEP application: an interest form and APAF vetting come before the main submission.",
       "events": [
         {
           "type": "window",
@@ -269,7 +269,7 @@ window.RRC_DATA = {
           "time": "23:59 ET",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "Confirmed prior closes: Feb 15 2022, Feb 15 2023, Feb 15 2024, Feb 13 2025, Feb 12 2026. The 2027 call had not opened as of 2026-08-18. Covers posters, symposia, workshops, clinical case conferences, institutes, and more."
+          "note": "Reported prior closes (unverified; the submission portal serves the current cycle at every archive URL, so older dates could not be re-read): Feb 15 2022, Feb 15 2023, Feb 15 2024, Feb 13 2025, Feb 12 2026. The 2027 call had not opened as of 2026-08-18. Covers posters, symposia, workshops, clinical case conferences, institutes, and more."
         },
         {
           "type": "deadline",
@@ -580,7 +580,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "Open to all. The Rappeport Fellowship is the main resident pathway and is listed separately.",
       "cost_band": "$$",
-      "notes": "Abstracts close about eight months before the meeting, in early March, which is the easiest AAPL date to miss. The Forensic Psychiatry Review Course runs in the three days immediately before the meeting at the same hotel, so one trip covers both. AAPL's own pages disagree on some dates; the annual meeting page is the reliable one.",
+      "notes": "Abstracts close about eight months before the meeting, in early March, which is the easiest AAPL date to miss. The Forensic Psychiatry Review Course runs in the three days immediately before the meeting at the same hotel, so one trip covers both. AAPL's own pages disagree on some dates; the annual meeting page is the reliable one. Disclosure trap, and it is a hard reject rather than a warning: EVERY author and co-author must file a financial disclosure for each presentation. The abstract deadline is also, silently, the Young Investigator Award deadline, since that award has no separate application.",
       "events": [
         {
           "type": "meeting",
@@ -833,7 +833,7 @@ window.RRC_DATA = {
           "time": "23:59 ET",
           "confidence": "projected",
           "recurs": "annual",
-          "note": "Confirmed anchors are Feb 13 2024 and Feb 27 2025 only. The Feb 19 2026 date appears on no istss.org page, live or archived, so this sits at the earlier anchor."
+          "note": "Original published closes were Feb 13 in both 2024 and 2025; the Feb 27 2025 date sometimes cited is an EXTENSION, not the real close. This sits at the original. All presenters, chairs and discussants must also attach CVs to the submission."
         },
         {
           "type": "deadline",
@@ -874,8 +874,8 @@ window.RRC_DATA = {
           "type": "window",
           "label": "First submission window (all types)",
           "start": "2026-09-04",
-          "end": "2026-10-09",
-          "confidence": "unconfirmed",
+          "end": "2026-10-16",
+          "confidence": "confirmed",
           "recurs": "annual",
           "note": "Deliberate safety floor, not a projection. The stored Oct 24 was an EXTENSION date ASAM itself labels as extended. Original published closes were Oct 11 2024 and Oct 17 2025, and there is no fixed rule. Never plan on an extension."
         },
@@ -967,6 +967,15 @@ window.RRC_DATA = {
           "confidence": "confirmed",
           "recurs": "annual",
           "note": "Applies only if your abstract was accepted. Six months after the abstract deadline and easy to forget."
+        },
+        {
+          "type": "deadline",
+          "label": "All presentation slides due to AADPRT",
+          "date": "2027-02-05",
+          "time": "17:00 ET",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Accreditation requirement, about three weeks before the meeting."
         }
       ]
     },
@@ -1341,7 +1350,7 @@ window.RRC_DATA = {
         "global-mh"
       ],
       "pgy": [],
-      "eligibility": "No membership requirement to submit an abstract. The Early Career Award explicitly names 'a resident or fellow in specialty (residency) training' as eligible, at any PGY year, provided you are under 40 by April 2027 and within five years of completing your terminal degree or specialist training. SIRS honours the STUDENT registration rate for anyone in medical residency, with a supervisor letter, which roughly halves the cost. Note the two awards use DIFFERENT tests: the Early Career Award requires under 40 AND within five years, while the Poster Award on the same submission uses OR. So a resident over 40 who is within five years of their MD still qualifies for the Poster Award.",
+      "eligibility": "No membership requirement to submit an abstract. The Early Career Award explicitly names 'a resident or fellow in specialty (residency) training' as eligible, at any PGY year, provided you are under 40 by April 2027 and within five years of completing your terminal degree or specialist training. SIRS honours the STUDENT registration rate for anyone in medical residency, with a supervisor letter, which roughly halves the cost. Note the two awards use DIFFERENT tests: the Early Career Award requires under 40 AND within five years, while the Poster Award on the same submission uses OR. So a resident over 40 who is within five years of their MD still qualifies for the Poster Award. Previous Early Career Award recipients may not apply again.",
       "cost_band": "$$$$",
       "notes": "Six separate deadlines. The Early Career Award and Poster Award applications live INSIDE the poster/oral submission, so one submission covers all three. Note that the society's own abstract-submissions page still shows 2023 Toronto dates and should be ignored; the conference portal is the live source. The Early Career Award is not a form you can finish alone: it needs a one-page supporting letter from your supervisor, training director or department chair confirming your career stage, plus a CV and a personal statement. Ask for that letter in October.",
       "events": [
@@ -1664,17 +1673,16 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "An MD or DO, US citizen or permanent resident, employed by a domestic nonprofit or government institution, with qualified educational debt of at least 20 percent of your institutional base salary, doing qualifying research an average of 20 hours a week (260 hours per 13-week quarter). No PGY floor. Two things quietly disqualify residents: research salary or funding from a for-profit entity, and federal employment above 20 hours a week, which can include a heavy VA appointment.",
       "cost_band": "n/a",
-      "notes": "Repays one quarter of your total eligible debt per year up to $50,000, so you need about $200,000 in debt to reach the maximum. NIH also pays the IRS 39 percent of the repayment, making the real ceiling closer to $69,500 a year. NIH restructured the extramural programs in 2026 into three: L30 clinical research, L40 pediatric, L70 FOCUS. L32, L50 and L60 are gone. Most psychiatry residents doing patient-oriented work belong in L30. Your reference letters AND your institutional business official's certification are due on the same day as the application, and that certification must promise you paid protected research time for two years, so start the institutional conversation in September. LETTERS ARE THE USUAL KILLER: you need a MINIMUM of three and a maximum of five referees, and if you apply as a mentored research scientist one must be your mentor. All of them, plus the institutional certification, are due on the application date itself. Fewer than three received and the application is administratively dead. Ask in September.",
+      "notes": "Repays one quarter of your total eligible debt per year up to $50,000, so you need about $200,000 in debt to reach the maximum. NIH also pays the IRS 39 percent of the repayment, making the real ceiling closer to $69,500 a year. NIH restructured the extramural programs in 2026 into three: L30 clinical research, L40 pediatric, L70 FOCUS. L32, L50 and L60 are gone. Most psychiatry residents doing patient-oriented work belong in L30. Your reference letters AND your institutional business official's certification are due on the same day as the application, and that certification must promise you paid protected research time for two years, so start the institutional conversation in September. LETTERS ARE THE USUAL KILLER: you need a MINIMUM of three and a maximum of five referees, and if you apply as a mentored research scientist one must be your mentor. All of them, plus the institutional certification, are due on the application date itself. Fewer than three received and the application is administratively dead. Ask in September. NEW FOR THIS CYCLE AND NOT A FORM YOU CONTROL: the NIH Biographical Sketch Common Form is now mandatory, is built in SciENcv, and requires an ORCID iD. You must upload your MENTOR'S biosketch in that format too, so your mentor needs a SciENcv account and an ORCID before you can finish your application.",
       "events": [
         {
           "type": "window",
           "label": "FY2027 application window",
           "start": "2026-09-01",
           "end": "2026-11-19",
-          "time": "23:59 EST",
           "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Reference letters and the institutional certification are due on this same date, not later. The FY2026 cycle was extended by two weeks, but NIH gave no reason and you should not count on a repeat."
+          "note": "Reference letters and the institutional certification are due on this same date, not later. The FY2026 cycle was extended by two weeks, but NIH gave no reason and you should not count on a repeat. NIH publishes no closing time of day; do not assume midnight."
         },
         {
           "type": "deadline",
@@ -1715,7 +1723,7 @@ window.RRC_DATA = {
         4,
         5
       ],
-      "eligibility": "Requires a doctoral degree AND, for an MD, a MINIMUM OF PGY-IV TRAINING, plus employment in a research training or faculty research position. BBRF states it is intended for advanced post-doctoral fellows, instructors, and assistant professors, and its FAQ says first-year post-docs are ineligible. A PGY-1, PGY-2, or PGY-3 cannot receive this. An on-site mentor is mandatory. Anyone who has been PI on an R01 or VA Merit is out.",
+      "eligibility": "Requires a doctoral degree AND, for an MD, a MINIMUM OF PGY-IV TRAINING, plus employment in a research training or faculty research position. BBRF states it is intended for advanced post-doctoral fellows, instructors, and assistant professors, and its FAQ says first-year post-docs are ineligible. A PGY-1, PGY-2, or PGY-3 cannot receive this. An on-site mentor is mandatory. Anyone who has been PI on an R01 or VA Merit is out. You may make at most THREE applications for an initial Young Investigator grant, and associate professors are excluded, not only R01 principal investigators.",
       "cost_band": "n/a",
       "notes": "Up to $35,000 a year for one or two years, so $70,000 is a ceiling and a one-year $35,000 award is a normal outcome. No institutional overhead is paid. The research must bear on serious psychiatric disorders such as schizophrenia, bipolar, mood and anxiety disorders, or early onset brain and behavior disorders, so health-services or forensic work outside those categories is out of scope. Money does not arrive until mid-January of the following year, roughly ten months after you apply. The application also needs an Institutional Assurance Letter signed by your Grants and Contracts or Sponsored Research office, a three-page face sheet declaring Scientific Council conflicts, and a five-page mentor CV. That institutional signature is a multi-week external dependency, not a form you fill in.",
       "events": [
@@ -1791,6 +1799,14 @@ window.RRC_DATA = {
           "time": "17:00 local",
           "confidence": "projected",
           "note": "Standard date is June 12, a Saturday in 2027, so it shifts to Monday. Also note the current parent K08 and K23 announcements expire in May 2027, so a June 2027 date depends on NIH reissuing them."
+        },
+        {
+          "type": "deadline",
+          "label": "Resubmission and revision due date",
+          "date": "2027-03-12",
+          "time": "17:00 local",
+          "confidence": "confirmed",
+          "recurs": "annual"
         }
       ]
     },
@@ -2035,7 +2051,7 @@ window.RRC_DATA = {
       ],
       "eligibility": "Child and adolescent psychiatry fellows in their first OR second year, triple boarders at PGY4 or PGY5, and post-pediatric-portal residents at PGY4 and above. AACAP membership required or pending.",
       "cost_band": "n/a",
-      "notes": "Stipend up to $1,200 after the meeting. The trap is the required Letter of Shared Funding: your institution must commit at least $300 and an authorised signer has to sign it, which is not something you arrange in the last week. You must also attend Tuesday through Friday and serve as a meeting monitor. Cannot be held alongside the Systems of Care Fellowship.",
+      "notes": "Stipend up to $1,200 after the meeting. The trap is the required Letter of Shared Funding: your institution must commit at least $300 and an authorised signer has to sign it, which is not something you arrange in the last week. You must also attend Tuesday through Friday and serve as a meeting monitor. Cannot be held alongside the Systems of Care Fellowship. There are TWO prerequisites other people control, not one: the Letter of Shared Funding from your institution, AND your program director's good-standing form plus letter of support.",
       "events": [
         {
           "type": "deadline",
@@ -2212,7 +2228,7 @@ window.RRC_DATA = {
         5
       ],
       "cost_band": "n/a",
-      "notes": "$100,000 plus up to $3,500, for a year on Capitol Hill. A serious career pivot, not a side project.",
+      "notes": "$100,000 plus up to $3,500, for a year on Capitol Hill. A serious career pivot, not a side project. One document is written by someone else: a trainee applicant needs a letter of recommendation from their department chair or training director. Ask in September.",
       "events": [
         {
           "type": "deadline",
@@ -2497,7 +2513,7 @@ window.RRC_DATA = {
         "mood-anxiety"
       ],
       "pgy": [],
-      "eligibility": "Predoctoral scholars only: students CURRENTLY ENROLLED in an academic program (MD, MD/PhD, PhD, PsyD, PharmD, MA, MS), at any year of it. A resident is not currently enrolled in a degree program, so RESIDENTS SHOULD APPLY TO THE EARLY CAREER INVESTIGATOR TRACK INSTEAD. Past SOBP travel fellowship recipients may not reapply. Up to 16 selected. Geography: SOBP's two official pages disagree, one limiting to US/Canada/Mexico plus five IBRO regions and the other saying anywhere in the world. Email sobp@sobp.org rather than ruling yourself out. One exception: an MD-PhD who wins this in graduate school may still apply later for the Early Career Investigator award.",
+      "eligibility": "Predoctoral scholars only: students CURRENTLY ENROLLED in an academic program (MD, MD/PhD, PhD, PsyD, PharmD, MA, MS), at any year of it. A resident is not currently enrolled in a degree program, so RESIDENTS SHOULD APPLY TO THE EARLY CAREER INVESTIGATOR TRACK INSTEAD. Past SOBP travel fellowship recipients may not reapply. Up to 16 selected. Geography: SOBP's two official pages disagree, one limiting to US/Canada/Mexico plus five IBRO regions and the other saying anywhere in the world. Email sobp@sobp.org rather than ruling yourself out.",
       "cost_band": "n/a",
       "notes": "Listed here so residents do not waste time on it, and because medical students you mentor are eligible. $2,000 plus waived registration for the award year and the two following meetings, and the $40 abstract fee and member-sponsor requirement are waived. Two of the four required documents are written by other people: a faculty letter of support and a SEPARATE letter confirming good academic standing, usually from a registrar or dean's office, which can take weeks.",
       "events": [
@@ -2532,7 +2548,7 @@ window.RRC_DATA = {
         "mood-anxiety"
       ],
       "pgy": [],
-      "eligibility": "Within ten years of completing a terminal research degree OR of completing medical residency, at the time of application. Academic rank no higher than Assistant Professor, and no established independent R-type funding. SOBP never names residents explicitly: a current resident completed the MD within ten years so the first clause plausibly covers them, but confirm with sobp@sobp.org before investing in the packet. Separate North America and International tracks. No SOBP membership required. Two exceptions worth knowing: an MD-PhD who won a travel fellowship in graduate school may still apply for this one, and the ten-year limit is WAIVABLE if your path to research was prolonged, on a written request submitted with the application.",
+      "eligibility": "Within ten years of completing a terminal research degree OR of completing medical residency, at the time of application. Academic rank no higher than Assistant Professor, and no established independent R-type funding. SOBP never names residents explicitly: a current resident completed the MD within ten years so the first clause plausibly covers them, but confirm with sobp@sobp.org before investing in the packet. Separate North America and International tracks. No SOBP membership required. The ten-year limit is WAIVABLE if your path to research was prolonged, on a written request submitted with the application.",
       "cost_band": "n/a",
       "notes": "Application closes in EARLY OCTOBER, seven months before the meeting. This is the earliest AWARD deadline in SOBP's cycle (the symposium chain closes earlier) and the one most likely to be missed. Unlike ACNP, the letter of support may come from your department chair, program chair, or faculty mentor and need not be from a society member, which is a much lower bar for an unconnected resident. $2,000 plus waived registration for three years. Up to 34 North American awards.",
       "events": [
@@ -2753,10 +2769,10 @@ window.RRC_DATA = {
         {
           "type": "deadline",
           "label": "Round 1, tied to the autumn poster deadline",
-          "date": "2026-10-09",
-          "confidence": "unconfirmed",
+          "date": "2026-10-16",
+          "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Safety floor. The stored Oct 24 was an extension date."
+          "note": "Original published close for this cycle, read off ASAM's conference site."
         },
         {
           "type": "deadline",
@@ -2793,7 +2809,7 @@ window.RRC_DATA = {
         2,
         3
       ],
-      "eligibility": "Medical students and residents in PGY 1 through 3 who are considering a geriatric psychiatry fellowship. Note the explicit PGY-3 ceiling.",
+      "eligibility": "Medical students and residents in PGY 1 through 3 who are considering a geriatric psychiatry fellowship. Note the explicit PGY-3 ceiling. You may complete the Scholars Program only once during residency, though someone who did it as a medical student may apply again as a resident.",
       "cost_band": "n/a",
       "notes": "Covers your meeting registration, $300 toward travel, and two nights at the meeting hotel, plus a paired mentor and a route into AAGP committees. Open right now.",
       "events": [
@@ -3179,9 +3195,7 @@ window.RRC_DATA = {
       "verified_on": "2026-08-18",
       "subspecialties": [
         "addiction",
-        "general",
-        "consult-liaison",
-        "geriatric"
+        "general"
       ],
       "research_areas": [],
       "pgy": [
@@ -3190,7 +3204,7 @@ window.RRC_DATA = {
       ],
       "cost_band": "n/a",
       "eligibility": "Requires a completed general psychiatry residency for most tracks, so PGY-4 is the operative year. FOUR fellowships in this match are open to psychiatry residents, not just one: Addiction Psychiatry, Addiction Medicine, Sleep Medicine, and Hospice and Palliative Medicine. Hospice and Palliative is unusual in requiring only three clinical years rather than a completed residency.",
-      "notes": "Addiction psychiatry does not run in the Psychiatry Fellowship Match, which catches people out every year. It has its own calendar, and it matches five weeks before the psychiatry match. REGISTERING FOR THE MATCH IS NOT APPLYING. Every date in this entry is an NRMP administrative step. You apply to programs separately and earlier, through ERAS, and you cannot rank a program that never received your application. Registration is also not complete until the fee is actually paid: an unpaid fee withdraws you from the match no matter how good your rank list is. Most residents know only about addiction psychiatry here. Sleep medicine, hospice and palliative medicine, and addiction medicine all run in this same match on these same dates, and all four are genuinely open to psychiatry. If you are weighing any of them, this is one calendar, not four. NRMP's participation agreement allows you to register in only ONE match at a time, so if you are weighing subspecialties that sit in different matches, that is a real either/or decision and not something you can hedge. THE FIRST DATE HERE IS NOT THE FIRST DATE THAT BINDS YOU. All four of these fellowships sit in the ERAS JULY cycle, so tokens go out in early June and you submit to programs from July, roughly two months before this match even opens.",
+      "notes": "Addiction psychiatry does not run in the Psychiatry Fellowship Match, which catches people out every year. It has its own calendar, and it matches five weeks before the psychiatry match. REGISTERING FOR THE MATCH IS NOT APPLYING. Every date in this entry is an NRMP administrative step. You apply to programs separately and earlier, through ERAS, and you cannot rank a program that never received your application. Registration is also not complete until the fee is actually paid: an unpaid fee withdraws you from the match no matter how good your rank list is. Most residents know only about addiction psychiatry here. Sleep medicine, hospice and palliative medicine, and addiction medicine all run in this same match on these same dates, and all four are genuinely open to psychiatry. If you are weighing any of them, this is one calendar, not four. NRMP's participation agreement allows you to register in only ONE match at a time, so if you are weighing subspecialties that sit in different matches, that is a real either/or decision and not something you can hedge. THE FIRST DATE HERE IS NOT THE FIRST DATE THAT BINDS YOU. All four of these fellowships sit in the ERAS JULY cycle, so tokens go out in early June and you submit to programs from July, roughly two months before this match even opens. Correction worth stating plainly: addiction PSYCHIATRY is the only psychiatry subspecialty in this match. Consultation-liaison sits in the Psychiatry Fellowship Match with a December rank deadline, so do not use this entry's calendar for it.",
       "events": [
         {
           "type": "deadline",
@@ -3316,7 +3330,7 @@ window.RRC_DATA = {
         3
       ],
       "cost_band": "n/a",
-      "notes": "Spend your PGY-4 year doing research inside the NIMH intramural program. The year is ACGME-accredited and you formally TRANSFER to the NIMH residency program to finish residency there. Understand the real shape before applying: residents generally roll straight into the allied NIMH clinical fellowship, so this is in practice a one-plus-two, three-year commitment rather than a single year away. December 1 is a PRIORITY date with rolling review afterwards, so earlier is genuinely better.",
+      "notes": "Spend your PGY-4 year doing research inside the NIMH intramural program. The year is ACGME-accredited and you formally TRANSFER to the NIMH residency program to finish residency there. Understand the real shape before applying: residents generally roll straight into the allied NIMH clinical fellowship, so this is in practice a one-plus-two, three-year commitment rather than a single year away. December 1 is a PRIORITY date with rolling review afterwards, so earlier is genuinely better. December 1 is a priority date with rolling review afterwards, and NIMH says late applications may be accepted until January 15 subject to availability. A missed December 1 is not necessarily fatal.",
       "events": [
         {
           "type": "deadline",
@@ -3367,7 +3381,7 @@ window.RRC_DATA = {
       "org_full": "Group for the Advancement of Psychiatry",
       "category": "fellowship",
       "url": "https://www.ourgap.org/gap-fellowship",
-      "eligibility": "PGY-2 or PGY-3 residents, PGY-4 residents entering a fellowship, or first-year fellows in a two-year fellowship, at any accredited US or Canadian program."
+      "eligibility": "NOMINATION ONLY, and the binding step is your program's internal selection months before the October deadline. Any accredited US or Canadian program may nominate ONE second- or third-year resident. PGY-2 or PGY-3, PGY-4s entering a fellowship, or first-year fellows in a two-year fellowship, with at least two years of training remaining."
     },
     {
       "submit_url": "",
@@ -3422,7 +3436,7 @@ window.RRC_DATA = {
         5
       ],
       "cost_band": "n/a",
-      "notes": "Two-year fellowship placing you on AACAP Council, JAACAP, or the Program Committee. Up to $2,000.",
+      "notes": "Two-year fellowship placing you on AACAP Council, JAACAP, or the Program Committee. Up to $2,000. Letters are NOT uploaded by you: at least two letters of recommendation or support are required, one from your program director, and the writers submit them directly.",
       "events": [
         {
           "type": "deadline",
@@ -3489,7 +3503,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "Rare among honorific awards in accepting self-nomination, which removes the usual barrier for a resident with no senior sponsor.",
+      "notes": "Rare among honorific awards in accepting self-nomination, which removes the usual barrier for a resident with no senior sponsor. NOT a standalone application: the packet requires a PDF of your CV and a supporting statement, so self-nomination removes the nominator problem but not the paperwork.",
       "events": [
         {
           "type": "deadline",
@@ -3905,6 +3919,14 @@ window.RRC_DATA = {
           "date": "2026-11-01",
           "confidence": "confirmed",
           "recurs": "annual"
+        },
+        {
+          "type": "deadline",
+          "label": "Registration OPENS for the two non-competitive tracks (first-come to a 35-per-track cap, so this date binds, not the November close)",
+          "date": "2027-06-15",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "The posted November close may never be reached because the cap fills first."
         }
       ],
       "id": "aclp-research-colloquium",
@@ -3928,7 +3950,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "Explicitly aimed at people who do NOT already have NIH funding, which is exactly the resident this calendar is for. Pairs you with a mentor.",
+      "notes": "Explicitly aimed at people who do NOT already have NIH funding, which is exactly the resident this calendar is for. Pairs you with a mentor. If it does reopen, the binding prerequisite is not yours: YOUR MENTOR writes the letter of support.",
       "events": [
         {
           "type": "deadline",
@@ -4028,8 +4050,9 @@ window.RRC_DATA = {
           "type": "deadline",
           "label": "Nomination deadline",
           "date": "2026-09-04",
-          "confidence": "confirmed",
-          "recurs": "annual"
+          "confidence": "unconfirmed",
+          "recurs": "annual",
+          "note": "AAGP does not publish this date on any public page; it comes from the conference portal. Treat as a planning signal and confirm with AAGP."
         }
       ],
       "id": "aagp-mit-educator-award",
@@ -4101,7 +4124,7 @@ window.RRC_DATA = {
       "org_full": "Academy of Consultation-Liaison Psychiatry",
       "category": "award",
       "url": "https://clpsychiatry.org/about-aclp/awards/",
-      "eligibility": "ACLP members. Self-nomination is allowed. Note the award recognises an educational innovation rather than a career, so the thing being judged is the program or tool you built, not your seniority."
+      "eligibility": "ACLP does NOT publish a membership requirement for this award. The stated criteria describe the PROGRAM being submitted, not the applicant's seniority, so a resident who built the innovation can submit it. Self-nomination is allowed."
     },
     {
       "submit_url": "",
@@ -4205,7 +4228,7 @@ window.RRC_DATA = {
       "org_full": "American Society of Addiction Medicine",
       "category": "award",
       "url": "https://www.asam.org/membership/asam-award-programs/asam-abstract-submission-awards",
-      "eligibility": "Read the categories carefully, because two of them look open and are not. Associated Professionals EXPLICITLY EXCLUDES MD and DO holders. Young Investigator is defined by years since degree and does not appear on the conference's own operative award list at all. The categories a resident can genuinely tick are the Resident award, Representation in Research, and Underserved Population."
+      "eligibility": "Read the categories carefully. Associated Professionals EXPLICITLY EXCLUDES MD and DO holders. Young Investigator does not appear on the conference's operative award list at all and may be retired. Representation in Research IS on the operative form and IS open to residents, alongside the Resident award and Underserved Population."
     },
     {
       "submit_url": "",
@@ -4219,7 +4242,7 @@ window.RRC_DATA = {
       ],
       "pgy": [],
       "cost_band": "n/a",
-      "notes": "Recognition and certification rather than money, but it is a low-barrier CV line for anyone already an AAAP member.",
+      "notes": "NOT the low-barrier CV line an earlier version of this entry claimed. Three gates: a $25 processing fee paid IN ADVANCE before you submit anything, a minimum number of documented activities, and a committee declaration step after the window closes. AAAP has never published an exact closing date, saying only 'mid January to the end of March', so the date here is a floor.",
       "events": [
         {
           "type": "deadline",

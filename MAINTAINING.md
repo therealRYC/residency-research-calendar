@@ -245,6 +245,45 @@ rendering an empty timeline.
 their next cycle. Its step zero exists because this calendar once carried an award that
 did not exist.
 
+## What five rounds of independent verification actually taught
+
+This calendar was verified by five sequential passes, each one auditing every entry with a
+different partition and cross-checking every finding with a second independent agent.
+Roughly 240 agents and 34 million tokens. Some of what came out is about psychiatry
+deadlines; the more useful part is about how this kind of data goes wrong.
+
+**Transcription was the weakest step, every single time.** Entries added by hand from a
+previous round's findings needed correction in the next round without exception. Round 3
+corrected all 21 entries added after round 2. Round 4 corrected all 9 added after round 3.
+The original research was more reliable than the person copying it into the file. If you
+add entries from someone else's report, treat them as the least trustworthy rows in the
+file until an independent pass has seen them.
+
+**A careful wrong answer beats an obvious one for survival time.** Round 2 reasoned that a
+CPDD date was an extension carried forward from an older cycle, and moved five dates five
+weeks earlier. The reasoning was sound and the conclusion was wrong; round 4 read the real
+dates off CPDD's portal on the day the cycle opened. Only a differently-partitioned pass
+caught it. This is the entire argument for doing more than two rounds.
+
+**Cross-checkers refuted 297 proposed changes across five rounds.** Without that second
+independent agent, a large share would have entered the file as confident-looking
+corrections. Never apply a single agent's findings directly.
+
+**The failure mode that actually costs people opportunities is not a wrong date.** It is a
+prerequisite somebody else controls, absent from the entry: reference letters the referee
+must upload, an institutional signature, dues that lapse before the deadline, a
+nomination-only route, a first-come cap that makes the posted date irrelevant. Whole
+categories of these were missing until round 2 went looking for them specifically.
+
+**Societies publish a date and then extend it.** The extension is what survives on the page
+afterwards, so naive verification records the extension and a resident who plans to it
+misses the original. Always hunt the first published close, usually in an archive capture
+from before the extension.
+
+**Society marketing pages go stale by one to four years while the conference portal stays
+current.** This single pattern explains more errors than any other. Check both, and prefer
+the portal for dates.
+
 ## What to check before you trust your own edit
 
 Failure modes this project has actually produced, in rough order of how much damage they

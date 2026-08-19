@@ -34,10 +34,10 @@ internet connection required after the download.
 | | |
 |---|---|
 | **95** opportunities | across **26** organizations |
-| **214** dated deadlines | conferences, abstracts, travel awards, funding, fellowships, match dates |
-| **130** confirmed | read off the official page and dated |
-| **77** projected | the society repeats annually and we projected from a verified prior cycle |
-| **7** unconfirmed | the programme is real, the date is not established |
+| **217** dated deadlines | conferences, abstracts, travel awards, funding, fellowships, match dates |
+| **133** confirmed | read off the official page and dated |
+| **78** projected | the society repeats annually and we projected from a verified prior cycle |
+| **6** unconfirmed | the programme is real, the date is not established |
 
 Covers general adult, child and adolescent, addiction, consultation-liaison, forensic,
 geriatric, emergency, neuropsychiatry, community and public psychiatry, plus the
@@ -192,10 +192,16 @@ If you want to make the change yourself, or you want to point an AI at it,
 
 ## Honest limits
 
-This was built by one psychiatry resident and verified by repeated independent
-re-checking against official pages, but it is not perfect and has already contained
-real errors, including one award that turned out not to exist at all. Those are
-documented in the commit history rather than hidden.
+This was built by one psychiatry resident and then verified by five independent
+re-checking passes against official pages, each one cross-checked by a second reviewer.
+It has still contained real errors, including one award that turned out not to exist at
+all, dates that were an organization's extension rather than its real deadline, and
+eligibility rules narrow enough to hide an award from the people it was meant for. Those
+are documented in the commit history rather than hidden.
+
+The remaining uncertainty is mostly one thing: **many organizations have not yet published
+their next cycle.** No amount of checking fixes that, so those entries say so and link you
+to the page to watch.
 
 It leans toward national psychiatry societies and research meetings. It is thin on
 regional meetings, state association deadlines, and institutional programmes, which are
