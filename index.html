@@ -888,7 +888,7 @@ function openDrawer(id, model) {
   }
 
   html += '<dl class="kv"><dt>Who can apply</dt><dd>' + esc(o.eligibility || "Not stated.") + "</dd></dl>";
-  if (o.notes) html += '<dl class="kv"><dt>Worth knowing</dt><dd>' + esc(o.notes) + "</dd></dl>";
+  if (o.notes) html += '<dl class="kv"><dt>Worth knowing <span style="text-transform:none;font-weight:400;color:var(--text-mute)">(a human\'s read, not something the society published)</span></dt><dd>' + esc(o.notes) + "</dd></dl>";
   html += '<dl class="kv"><dt>Rough cost to attend</dt><dd>' + esc(o.cost_band || "n/a") +
     (legend ? " &mdash; " + esc(legend) : "") + '<br><span style="color:var(--text-mute);font-size:12px">' +
     esc(DATA.meta.cost_disclaimer || "") + "</span></dd></dl>";
