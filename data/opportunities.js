@@ -1125,27 +1125,51 @@ window.RRC_DATA = {
         "digital-health"
       ],
       "pgy": [],
-      "eligibility": "Open submission. The New Investigator Award program is a dedicated early career pathway and is listed separately.",
+      "eligibility": "No published career-stage bar on submission. ASCP membership dues are WAIVED for residents and fellows, and the trainee registration rate needs a letter from your training director confirming a training program with a specified end date.",
       "cost_band": "$$",
-      "notes": "Tightly focused on clinical trials and drug development. If your project is a trial, a pharmacoepidemiology analysis, or a treatment algorithm, this is a better fit than a general meeting.",
+      "notes": "Five separate submission deadlines, not one. Panels and workshops close in mid-November, more than two months before posters. Trainee registration was $135 in the last published table, which is the cheapest national meeting on this calendar, and membership is free for residents.",
       "events": [
-        {
-          "type": "window",
-          "label": "Abstract submissions open",
-          "start": "2026-09-01",
-          "end": "2027-01-15",
-          "confidence": "projected",
-          "recurs": "annual",
-          "note": "ASCP confirms submissions open September 2026. The closing date was not posted as of 2026-08-18."
-        },
         {
           "type": "meeting",
           "label": "ASCP 2027, Chicago IL",
-          "start": "2027-05-25",
-          "end": "2027-05-28",
+          "start": "2027-06-01",
+          "end": "2027-06-04",
           "confidence": "confirmed",
           "recurs": "annual",
-          "note": "Chicago Marriott Downtown Magnificent Mile."
+          "note": "June 1-4 per ASCP's New Investigator page. An earlier version of this entry said May 25-28 and named the Chicago Marriott as the venue; ASCP names that hotel only for the New Investigator workshop, not the meeting."
+        },
+        {
+          "type": "meeting",
+          "label": "ASCP 2028, Scottsdale AZ",
+          "start": "2028-05-30",
+          "end": "2028-06-02",
+          "confidence": "confirmed",
+          "note": "Fairmont Scottsdale Princess."
+        },
+        {
+          "type": "window",
+          "label": "Panel and workshop proposals",
+          "start": "2026-09-01",
+          "end": "2026-11-17",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        },
+        {
+          "type": "window",
+          "label": "Posters and individual research reports",
+          "start": "2026-09-01",
+          "end": "2027-01-27",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        },
+        {
+          "type": "window",
+          "label": "Late-breaking posters",
+          "start": "2027-02-24",
+          "end": "2027-03-12",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Runs only if ASCP opens it."
         }
       ]
     },
@@ -1201,7 +1225,7 @@ window.RRC_DATA = {
       "org": "ISPG",
       "org_full": "International Society of Psychiatric Genetics",
       "category": "conference",
-      "url": "https://ispg.net/abstract-submissions/",
+      "url": "https://ispg.net/wcpg-2026/",
       "verified_on": "2026-08-18",
       "subspecialties": [
         "general",
@@ -1218,7 +1242,7 @@ window.RRC_DATA = {
       "pgy": [],
       "eligibility": "Open submission. The Early Career Investigator Program explicitly includes medical students and anyone within five years of a doctoral degree, so most residents qualify.",
       "cost_band": "$$$$",
-      "notes": "Symposium deadlines fall roughly two months before the oral and poster deadline, so if you want to organize a session you have to move much earlier.",
+      "notes": "Symposium deadlines fall about two months before the oral and poster deadline, so organising a session means moving much earlier. WCPG 2027 has not been announced at all, so the projected dates below have no host city or schedule behind them.",
       "events": [
         {
           "type": "deadline",
@@ -1242,7 +1266,23 @@ window.RRC_DATA = {
           "start": "2026-09-29",
           "end": "2026-10-03",
           "confidence": "confirmed",
-          "note": "Scottish Event Campus."
+          "note": "City and dates confirmed. ISPG has not published a venue name anywhere we could verify."
+        },
+        {
+          "type": "deadline",
+          "label": "Symposia participant deadline",
+          "date": "2027-03-26",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "March 26 in the 2026 cycle. Separate from the chair deadline a week earlier."
+        },
+        {
+          "type": "deadline",
+          "label": "Theodore Reich Early Career Award nominations",
+          "date": "2027-05-31",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "May 31 in the 2026 cycle."
         }
       ]
     },
@@ -1344,9 +1384,9 @@ window.RRC_DATA = {
         "psychopharmacology"
       ],
       "pgy": [],
-      "eligibility": "Open submission but abstracts require an SfN member sponsor. Plan the membership step before the deadline.",
+      "eligibility": "You must BE an SfN member to submit: there is no route where a member sponsors a non-member's abstract. Joining requires an existing member to sponsor your application, and if you know nobody, a committee review takes up to 30 days. Budget about six weeks before the deadline. One scientific abstract per member. All presenters must register.",
       "cost_band": "$$$",
-      "notes": "Enormous and basic-science weighted. Most useful for residents in a bench or imaging lab. The late-breaking window in September is the practical route if summer data came in late.",
+      "notes": "Realistic first-time cost before travel is about $1,110: $245 regular membership (a resident fits none of the discounted categories), a $175 abstract fee, and $690 advance registration. The Trainee Professional Development Award is SfN's main travel award but its eligible categories are students and postdocs, and a medical resident is not listed, so check with SfN before planning around it.",
       "events": [
         {
           "type": "window",
@@ -1354,16 +1394,18 @@ window.RRC_DATA = {
           "start": "2026-09-08",
           "end": "2026-09-15",
           "confidence": "confirmed",
-          "recurs": "annual"
+          "recurs": "annual",
+          "time": "17:00 EDT",
+          "note": "Capped at 2,500 late-breaking abstracts and the site closes early once the cap is hit. Also note this September window belongs to a November meeting; for the October 2027 meeting expect a summer window instead."
         },
         {
           "type": "window",
           "label": "Regular call for abstracts",
           "start": "2027-05-27",
           "end": "2027-06-10",
-          "confidence": "projected",
+          "confidence": "unconfirmed",
           "recurs": "annual",
-          "note": "May 27 to June 10 with an extension to June 11 was the confirmed 2026 window."
+          "note": "Do NOT plan against this. May 27 to June 10 was the window for a NOVEMBER 2026 meeting. Neuroscience 2027 is in October, and the last October meeting opened abstracts on April 23 and closed May 9, about five weeks earlier. SfN has not posted 2027 dates."
         },
         {
           "type": "meeting",
@@ -1379,6 +1421,15 @@ window.RRC_DATA = {
           "start": "2027-10-23",
           "end": "2027-10-27",
           "confidence": "confirmed"
+        },
+        {
+          "type": "deadline",
+          "label": "Session and symposium proposal deadline",
+          "date": "2027-01-26",
+          "time": "17:00 EST",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "The only route to organise a session, and it lands roughly ten months before the meeting."
         }
       ]
     },
@@ -2371,9 +2422,9 @@ window.RRC_DATA = {
         "mood-anxiety"
       ],
       "pgy": [],
-      "eligibility": "Undergraduate, graduate, or medical students, postdocs, or anyone less than five years past a doctoral degree in a field relevant to psychiatric genetics. Not eligible if you received a funded travel award at any of the last four congresses.",
+      "eligibility": "An early career investigator is an undergraduate, graduate or medical student, a post-doctoral researcher, or anyone less than five years out of a DOCTORAL PROGRAM. For a physician the clock runs from the MD, not from PGY-1, so gap years count against you and a PGY-5 or fellow may already be outside it. ISPG's pages disagree on prior awardees: the ECIP page bars anyone funded in the last four congresses, while the congress page states a lifetime bar. Email info@ispg.net if you have won before.",
       "cost_band": "n/a",
-      "notes": "Travel stipend plus an assigned senior mentor for the congress. The application must be submitted together with a scientific abstract, so both pieces are due at once.",
+      "notes": "Travel stipend (amount not published, awarded on merit AND need) plus an assigned senior mentor. The application needs a CV and a letter of recommendation on top of the abstract, and both are due together, so this needs more lead time than a bare abstract.",
       "events": [
         {
           "type": "deadline",
@@ -2404,26 +2455,58 @@ window.RRC_DATA = {
         "digital-health"
       ],
       "pgy": [],
-      "eligibility": "Emerging researchers, competitively selected. Awardees get a structured program at the annual meeting.",
+      "eligibility": "Designed for people new to the field who have not yet been PI on an R01. Psychiatric residents and fellows are explicitly named, at any PGY year. Any established investigator may nominate someone.",
       "cost_band": "n/a",
-      "notes": "Distinct from the general ASCP award nominations, which run November 1 to January 27.",
+      "notes": "Six-component program: a full-day closed workshop with NIMH, NIDA, NIAAA and FDA experts the day before the meeting, an assigned mentor, a presentation slot, and round tables. Travel and lodging stipend, amount not published. Abstracts not selected for the award are still considered for general poster sessions without resubmitting, so there is no downside to applying.",
       "events": [
         {
           "type": "window",
           "label": "New Investigator Award submissions",
           "start": "2026-09-01",
-          "end": "2027-01-15",
-          "confidence": "projected",
+          "end": "2027-01-27",
+          "confidence": "confirmed",
           "recurs": "annual",
-          "note": "ASCP confirms submissions open September 2026. Closing date not posted as of 2026-08-18."
+          "note": "The award page's own footer still shows a stale Jan 28, 2026 date; the meeting hub table is the reliable source."
         },
         {
           "type": "window",
-          "label": "ASCP award nominations (all awards)",
+          "label": "ASCP award nominations (four awards, including Nina Schooler)",
           "start": "2026-11-01",
           "end": "2027-01-27",
           "confidence": "confirmed",
           "recurs": "annual"
+        }
+      ]
+    },
+    {
+      "id": "ascp-schooler-award",
+      "name": "ASCP Nina Schooler Early Career Research Award",
+      "org": "ASCP",
+      "org_full": "American Society of Clinical Psychopharmacology",
+      "category": "funding",
+      "url": "https://ascpp.org/nina-schooler-award/",
+      "submit_url": "",
+      "verified_on": "2026-08-18",
+      "subspecialties": [
+        "general"
+      ],
+      "research_areas": [
+        "psychopharmacology",
+        "clinical-trials"
+      ],
+      "pgy": [],
+      "cost_band": "n/a",
+      "eligibility": "Psychiatry residents and fellows are named explicitly, as are doctoral-level psychologists and pharmacists in training. ASCP membership is required, and membership is FREE for residents and trainees. No prior research experience is required.",
+      "notes": "$7,500, one award a year. The 'no prior research experience required' line is unusual and makes this one of the few funded awards a resident can win on a good idea rather than a track record. Needs a CV, a one-page mentor letter, and a proposal under 1,000 words. The project must start within six months and finish within eighteen, and you present it at the following year's meeting.",
+      "events": [
+        {
+          "type": "window",
+          "label": "Application window",
+          "start": "2026-11-01",
+          "end": "2027-01-27",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Per the ASCP meeting hub. The award's own page says only 'opens Fall 2026, deadline to be announced'."
         }
       ]
     },
