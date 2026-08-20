@@ -240,8 +240,9 @@ certainly fail contrast, which is why the urgency pill uses `--signal-soft` inst
 
 The page is static, so any of these work:
 
-- **GitHub Pages**: push the repo, enable Pages on the default branch, done. Then replace
-  the placeholder line under "Start here" in `README.md` with the live link.
+- **GitHub Pages**: already enabled on `main` at the repository root, serving
+  https://therealryc.github.io/residency-research-calendar/ . A push to `main` redeploys
+  it automatically, usually within a minute.
 - **Open the file directly**: works offline with no server, because the data loads through
   a `<script>` tag rather than `fetch()`.
 - **Any web host**: upload `index.html` and the `data/` folder together.

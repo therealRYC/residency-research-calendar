@@ -11,9 +11,9 @@ Free. No account. Nothing you type ever leaves your computer.
 
 ## Start here
 
-**Option 1: use it online.**
-<!-- MAINTAINER: replace this line with the live link once GitHub Pages is enabled -->
-*(A hosted link will go here. Until then, use option 2. It takes about a minute.)*
+**Option 1: use it online.** → **https://therealryc.github.io/residency-research-calendar/**
+
+Nothing to install. Your answers save in your own browser.
 
 **Option 2: download it and open it.** It works completely offline.
 
