@@ -202,12 +202,18 @@ numbers live from the data file, but the README does not.
 All colors are custom properties in one clearly marked block at the top of `index.html`.
 Replace them and the whole page follows. Nothing else in the file encodes a color.
 
-The palette is deliberately two layers, because one alone did not work. The **UW brand**
-purples and golds carry the institutional identity, but a page built from purple and gold
-only reads cold and flat. The **Lavender & Rose** system underneath it supplies the
-neutrals (slate indigo text, soft lavender surfaces) and, critically, a warm accent
-(dusky rose) that the UW palette has no equivalent for. Projected dates, hover states and
-secondary emphasis all use that rose, which is what keeps the page from being two-tone.
+The palette is **Lavender & Rose**, from `~/.claude/DESIGN.md`: a cool lavender and slate
+foundation that dominates every screen, warm dusky rose as the accent, and bright tints
+only in small areas. It is light-theme only, pinned in all three viewer states, because a
+page with no explicit background borrows the host's dark ground and turns unreadable.
+
+Two rules from that system are load-bearing and easy to break by accident. **Signal Coral
+`#EC4E24` is for rare maximum emphasis only** and must never sit behind small text, where
+it measures about 2:1; it appears here as the today line and as the left border of a
+deadline inside two weeks, and the urgency pill uses Coral Blush `#F9D6D1` instead, which
+carries Slate Indigo at 5.6:1. And **violet gradients and dark backgrounds are explicitly
+blacklisted**, which an earlier version of this page violated with a purple gradient
+masthead.
 
 Typography is Sk-Modernist, embedded as base64 so the page keeps its face offline and
 under a content-security policy that blocks font CDNs. It is free for personal and
@@ -219,17 +225,16 @@ falls back to system sans automatically.
 --brand-primary: #4b2e83;  /* primary marks and links     */
 --brand-gold:    #b7a57a;  /* bars and borders            */
 --brand-gold-lt: #e8e3d3;  /* tinted fills                */
---brand-gold-dk: #85754d;  /* secondary text on white     */
---brand-signal:  #ffc700;  /* urgency fill only           */
+--brand-gold-dk: #816661;  /* Deep Taupe, small text on white, 5.2:1 */
+--brand-signal:  #EC4E24;  /* Signal Coral, borders and marks only    */
+--signal-soft:   #F9D6D1;  /* Coral Blush, the safe urgency fill      */
+--accent:        #A57873;  /* Dusky Rose                              */
 ```
 
-Shipped values are the [University of Washington brand
-palette](https://www.washington.edu/brand/brand-elements/colors/), following UW's own
-accessibility guidance: white on Spirit Purple is a compliant pair, Spirit Gold never
-appears as text on white, and accent hues stay under 15% of the design. If you swap in
-your own palette, check that `--brand-gold-dk` still reaches 4.5:1 against white,
-because it is used for small text.
-
+If you swap in your own palette, two checks matter. `--brand-gold-dk` must reach 4.5:1
+against white, because small text uses it. And whatever you choose for `--brand-signal`
+must stay a border and marker colour: put it behind small text and you will almost
+certainly fail contrast, which is why the urgency pill uses `--signal-soft` instead.
 
 ## Publishing
 

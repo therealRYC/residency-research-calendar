@@ -34,43 +34,43 @@
    REBRANDING: change only the block below. Nothing else in this file encodes
    a color.
 
-   Two systems, deliberately layered:
-     UW brand      https://www.washington.edu/brand/brand-elements/colors/
-                   Husky Purple and the golds carry the institutional identity.
-     Lavender & Rose (~/.claude/DESIGN.md)
-                   Slate indigo text on a soft lavender ground, with dusky rose
-                   as the warm accent. This is what stops a purple-and-gold page
-                   reading cold and flat.
+   Palette is Lavender & Rose, per ~/.claude/DESIGN.md: a cool lavender/slate
+   foundation that dominates, warm dusky rose as the accent, and bright tints
+   only in small areas. Light theme only, in all three viewer states.
 
-   UW accessibility guidance is followed: white on Spirit Purple is a compliant
-   pair, Spirit Gold never sits on white (it appears only as a fill behind dark
-   purple text), and accent hues stay well under 15% of the design.
+   Contrast checked: Deep Taupe on white is 5.2:1, Slate Indigo on Coral Blush
+   is 5.6:1. Signal Coral is a border and marker colour only, never a fill
+   behind small text, where it measures about 2:1.
    ========================================================================== */
 :root {
-  /* --- UW brand: identity --- */
-  --brand-dark:    #32006e;   /* Husky Purple   */
-  --brand-primary: #4b2e83;   /* Spirit Purple  */
-  --brand-gold:    #b7a57a;   /* Husky Gold     */
-  --brand-gold-lt: #e8e3d3;   /* Husky Gold web */
-  --brand-gold-dk: #85754d;   /* Heritage Gold, AA on white */
-  --brand-signal:  #ffc700;   /* Spirit Gold, urgency fill only, never text on white */
+  /* foundation, cool, should dominate */
+  --brand-dark:    #505368;   /* Slate Indigo, text and headings */
+  --brand-primary: #626680;   /* Slate Purple, primary brand     */
+  --text:          #505368;
+  --text-mute:     #6F738F;   /* Lavender, secondary             */
+  --line:          #cfd0da;   /* Lavender Grey, lightened        */
+  --line-soft:     #e6e6ee;
+  --bg-page:       #ffffff;
+  --bg-card:       #f4f4f7;
+  --bg-sunk:       #ebebf1;
 
-  /* --- Lavender & Rose: the ground everything sits on --- */
-  --text:       #505368;      /* Slate Indigo   */
-  --text-mute:  #6F738F;      /* Lavender       */
-  --line:       #dcdae4;      /* Lavender Grey, lightened for hairlines */
-  --line-soft:  #ebe9f0;
-  --bg-page:    #ffffff;
-  --bg-card:    #f4f4f7;      /* soft lavender card */
-  --bg-sunk:    #eceaf2;
-  --accent:     #A57873;      /* Dusky Rose, the warm accent */
-  --accent-soft:#D1BBB9;      /* Pale Blush */
-  --mint:       #89EFC8;      /* confirmed / good, used sparingly */
+  /* warm accent */
+  --accent:        #A57873;   /* Dusky Rose      */
+  --accent-soft:   #D1BBB9;   /* Pale Blush      */
+  --brand-gold:    #B5918D;   /* Muted Mauve, bars and borders   */
+  --brand-gold-lt: #ece2e0;   /* blush tint for fills            */
+  --brand-gold-dk: #816661;   /* Deep Taupe, AA on white         */
+
+  /* signal, used very sparingly */
+  --brand-signal:  #EC4E24;   /* Signal Coral, borders and marks */
+  --signal-soft:   #F9D6D1;   /* Coral Blush, safe fill          */
+  --mint:          #89EFC8;
+  --periwinkle:    #9BB3DF;
 
   --radius: 12px;
   --radius-sm: 8px;
-  --shadow: 0 1px 2px rgba(80,83,104,.06), 0 4px 14px rgba(80,83,104,.06);
-  --shadow-lift: 0 2px 6px rgba(80,83,104,.10), 0 12px 28px rgba(80,83,104,.10);
+  --shadow: 0 1px 2px rgba(80,83,104,.06), 0 4px 14px rgba(80,83,104,.07);
+  --shadow-lift: 0 2px 6px rgba(80,83,104,.10), 0 12px 28px rgba(80,83,104,.11);
 
   --sans: 'Sk-Modernist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -84,13 +84,13 @@
    values are repainted rather than merely left undefined. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-page: #ffffff; --bg-card: #f4f4f7; --bg-sunk: #eceaf2;
-    --text: #505368; --text-mute: #6F738F; --line: #dcdae4; --line-soft: #ebe9f0;
+    --bg-page: #ffffff; --bg-card: #f4f4f7; --bg-sunk: #ebebf1;
+    --text: #505368; --text-mute: #6F738F; --line: #cfd0da; --line-soft: #e6e6ee;
   }
 }
 :root[data-theme="dark"] {
-  --bg-page: #ffffff; --bg-card: #f4f4f7; --bg-sunk: #eceaf2;
-  --text: #505368; --text-mute: #6F738F; --line: #dcdae4; --line-soft: #ebe9f0;
+  --bg-page: #ffffff; --bg-card: #f4f4f7; --bg-sunk: #ebebf1;
+  --text: #505368; --text-mute: #6F738F; --line: #cfd0da; --line-soft: #e6e6ee;
 }
 
 
@@ -108,30 +108,29 @@ body {
 h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .4em; font-weight: 700; letter-spacing: -.015em; }
 a { color: var(--brand-primary); }
 button { font: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--brand-signal); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
 /* ---------- header ---------- */
 .masthead {
-  background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-primary) 100%);
-  color: #fff; padding: 30px 0 26px;
-  border-bottom: 3px solid var(--brand-gold);
+  background: var(--bg-page); color: var(--text); padding: 34px 0 24px;
+  border-bottom: 1px solid var(--line-soft);
 }
-.masthead h1 { font-size: 30px; margin: 0; letter-spacing: -.025em; }
-.masthead .tag { color: var(--brand-gold-lt); font-size: 14.5px; margin-top: 6px; max-width: 62ch; }
+.masthead h1 { font-size: 31px; margin: 0; letter-spacing: -.028em; color: var(--brand-dark); }
+.masthead .tag { color: var(--text-mute); font-size: 15px; margin-top: 7px; max-width: 62ch; }
 .masthead .byline {
-  margin-top: 14px; font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase;
-  color: var(--brand-gold-lt); font-weight: 700;
-  padding-top: 12px; border-top: 1px solid rgba(232,227,211,.28); display: inline-block;
+  margin-top: 15px; font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--brand-gold-dk); font-weight: 700;
+  padding-top: 13px; border-top: 2px solid var(--accent-soft); display: inline-block;
 }
 .masthead-row { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: flex-end; justify-content: space-between; }
 .masthead-row > div:first-child { flex: 1 1 480px; min-width: 0; }
 .who {
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28);
-  border-radius: var(--radius); padding: 7px 12px; font-size: 13px; color: #fff;
+  background: var(--bg-card); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 15px; font-size: 13px; color: var(--text-mute);
 }
-.who strong { color: var(--brand-signal); }
+.who strong { color: var(--accent); }
 
 /* ---------- generic controls ---------- */
 .btn {
@@ -144,8 +143,8 @@ button { font: inherit; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--brand-primary); border-color: var(--line); }
 .btn.ghost:hover { background: var(--bg-card); color: var(--brand-dark); border-color: var(--accent); }
 .btn.small { padding: 5px 10px; font-size: 13px; }
-.btn.onDark { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); color: #fff; }
-.btn.onDark:hover { background: #fff; color: var(--brand-dark); }
+.btn.onDark { background: var(--bg-page); border-color: var(--line); color: var(--brand-primary); }
+.btn.onDark:hover { background: var(--bg-card); border-color: var(--accent); color: var(--accent); }
 
 /* ---------- controls bar ---------- */
 .controls { background: var(--bg-card); border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -158,16 +157,18 @@ button { font: inherit; cursor: pointer; }
 }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
+.chip[aria-pressed="true"]:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
 .spacer { flex: 1 1 auto; }
 
 /* Editing a profile with no visible confirmation is the single most frustrating
    thing this page did. This banner persists until dismissed and states what
    actually changed, rather than a toast that vanishes off the bottom of a very
    long page. */
+.saved[hidden] { display: none; }
 .saved {
   display: flex; align-items: flex-start; gap: 14px; margin: 22px 0 0;
   padding: 15px 18px; border-radius: var(--radius);
-  background: linear-gradient(180deg, #fbf7f6 0%, var(--bg-card) 100%);
+  background: #fbf6f5;
   border: 1px solid var(--accent-soft); border-left: 5px solid var(--accent);
   box-shadow: var(--shadow);
   animation: savedIn .32s cubic-bezier(.2,.8,.3,1);
@@ -203,7 +204,7 @@ footer .sig { color: var(--brand-dark); font-size: 14px; margin-bottom: 6px; }
 .uitem.soon { border-left-color: var(--brand-signal); border-left-width: 5px; }
 .uitem.passed { opacity: .5; }
 .countdown { font-weight: 700; font-size: 13px; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
-.uitem.soon .countdown { background: var(--brand-signal); color: var(--brand-dark); border-radius: 5px; padding: 2px 7px; text-align: center; }
+.uitem.soon .countdown { background: var(--signal-soft); color: var(--brand-dark); border-radius: 999px; padding: 4px 10px; text-align: center; }
 .uitem .what { font-size: 14px; }
 .uitem .what b { font-weight: 700; }
 .uitem .what span { color: var(--text-mute); }
@@ -261,12 +262,12 @@ footer .sig { color: var(--brand-dark); font-size: 14px; margin-bottom: 6px; }
 .row.done .lbl .nm { text-decoration: line-through; color: var(--text-mute); }
 .row.done .lane { opacity: .35; }
 
-.lane { position: relative; height: 46px; flex: 1 1 auto; }
+.lane { position: relative; flex: 1 1 auto; }
 .lane .gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-soft); }
 .lane .gridline.jan { width: 2px; background: var(--brand-gold-dk); opacity: .5; }
 
 .bar {
-  position: absolute; top: 13px; height: 20px; border-radius: 4px; padding: 0;
+  position: absolute; height: 18px; border-radius: 4px; padding: 0;
   border: 1px solid transparent; min-width: 6px;
 }
 .bar.meeting { background: var(--brand-primary); border-color: var(--brand-dark); }
@@ -274,22 +275,25 @@ footer .sig { color: var(--brand-dark); font-size: 14px; margin-bottom: 6px; }
 .bar.projected.window  { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, var(--accent-soft) 4px 8px); border-color: var(--accent); }
 .bar.projected.meeting { background: repeating-linear-gradient(135deg, var(--brand-primary) 0 4px, #8d7ab5 4px 8px); }
 .bar.unconfirmed { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
-.bar:hover { filter: brightness(1.12); box-shadow: 0 0 0 2px var(--brand-signal); }
+.bar:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px var(--accent); }
 
-.pin { position: absolute; top: 12px; width: 0; height: 0; padding: 0; border: 0; background: none; }
+.pin {
+  position: absolute; width: 18px; height: 18px; margin-left: -9px;
+  padding: 0; border: 0; background: none; display: grid; place-items: center;
+}
 .pin i {
-  display: block; width: 13px; height: 13px; margin-left: -6px; margin-top: 4px;
-  background: var(--brand-dark); transform: rotate(45deg); border-radius: 2px;
+  display: block; width: 13px; height: 13px;
+  background: var(--brand-primary); transform: rotate(45deg); border-radius: 3px;
 }
 .pin.projected i { background: var(--accent); }
 .pin.unconfirmed i { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
 .pin.soon i { background: var(--brand-signal); box-shadow: 0 0 0 2px var(--brand-dark); }
-.pin:hover i { box-shadow: 0 0 0 3px var(--brand-signal); }
+.pin:hover i { box-shadow: 0 0 0 3px var(--accent); }
 
 .todayline { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--brand-signal); z-index: 3; pointer-events: none; }
 .todayflag {
   position: absolute; top: 0; transform: translateX(-50%); z-index: 7;
-  background: var(--brand-signal); color: var(--brand-dark);
+  background: var(--signal-soft); color: var(--brand-dark);
   font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 0 0 4px 4px;
 }
 
@@ -328,10 +332,10 @@ footer .sig { color: var(--brand-dark); font-size: 14px; margin-bottom: 6px; }
 .evt .nt { font-size: 13px; color: var(--text-mute); margin-top: 3px; }
 
 .badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: 1px; }
-.badge.confirmed  { background: var(--brand-gold-lt); color: var(--brand-dark); border: 1px solid #d9d2bd; }
+.badge.confirmed  { background: #e6f7ee; color: #2f6b52; border: 1px solid #bfe6d2; }
 .badge.projected  { background: #f7f1f0; color: #7d5a55; border: 1px solid var(--accent-soft); }
 .badge.unconfirmed{ background: var(--bg-page); color: var(--text-mute); border: 1px dashed var(--text-mute); }
-.badge.urgent     { background: var(--brand-signal); color: var(--brand-dark); }
+.badge.urgent     { background: var(--signal-soft); color: var(--brand-dark); }
 
 /* ---------- wizard ---------- */
 .scrim { position: fixed; inset: 0; background: rgba(36,26,51,.55); z-index: 80; display: none; }
@@ -917,7 +921,7 @@ function renderUrgent(model) {
   }
   const cap = urgentExpanded ? items.length : 6;
   let html = items.slice(0, cap).map(it => {
-    const soon = it.ev._days <= 21;
+    const soon = it.ev._days <= 14;
     const label = it.ev.generated ? it.ev.label + " (projected)" : it.ev.label;
     return '<button class="uitem' + (soon ? " soon" : "") + '" data-id="' + esc(it.r.opp.id) + '">' +
       '<span class="countdown">' + (it.ev._days === 0 ? "today" : it.ev._days + " days") + "</span>" +
@@ -976,26 +980,52 @@ function renderGantt(model) {
     const done = doneIds.has(r.opp.id);
     let lane = gridlines;
     const laneEvents = hidePassed ? r.events.filter(ev => ev._days === null || ev._days >= 0) : r.events;
-    laneEvents.forEach((ev, idx) => {
+
+    /* Two events on the same dates used to render on top of each other, which left
+       the one underneath unclickable. Measure each event, then greedily pack them
+       into stacked tracks so nothing overlaps and every bar stays hittable. */
+    const BAR_H = 18, GAP_V = 5, PAD = 8, MIN_H = 46, XGAP = 4;
+    const geo = laneEvents.map(ev => {
       const conf = ev.confidence || "confirmed";
-      const title = r.opp.org + ": " + ev.label + " (" + fmtDate(ev._d) + (conf !== "confirmed" ? ", " + conf : "") + ")";
       if (ev.type === "window" || ev.type === "meeting") {
-        const s = parseDate(ev.start) || ev._d;
-        const e = parseDate(ev.end) || ev._d;
-        const x1 = Math.max(0, xFor(s, hz, mw));
-        const x2 = Math.max(x1 + 6, xFor(e, hz, mw));
+        const sd = parseDate(ev.start) || ev._d, ed = parseDate(ev.end) || ev._d;
+        const x1 = Math.max(0, xFor(sd, hz, mw));
+        const x2 = Math.max(x1 + 6, xFor(ed, hz, mw));
+        return { ev: ev, conf: conf, kind: "bar", x1: x1, x2: x2 };
+      }
+      const cx = xFor(ev._d, hz, mw);
+      return { ev: ev, conf: conf, kind: "pin", x1: cx - 8, x2: cx + 8, cx: cx };
+    }).sort((a, b) => a.x1 - b.x1);
+
+    const trackEnd = [];
+    geo.forEach(g => {
+      let t = 0;
+      while (t < trackEnd.length && trackEnd[t] > g.x1 - XGAP) t++;
+      if (t === trackEnd.length) trackEnd.push(-1e9);
+      trackEnd[t] = g.x2;
+      g.track = t;
+    });
+    const nTrack = Math.max(1, trackEnd.length);
+    const laneH = Math.max(MIN_H, PAD * 2 + nTrack * BAR_H + (nTrack - 1) * GAP_V);
+    const topOf = t => nTrack === 1 ? Math.round((laneH - BAR_H) / 2) : PAD + t * (BAR_H + GAP_V);
+
+    geo.forEach((g, idx) => {
+      const ev = g.ev, conf = g.conf, top = topOf(g.track);
+      const title = r.opp.org + ": " + ev.label + " (" + fmtDate(ev._d) + (conf !== "confirmed" ? ", " + conf : "") + ")";
+      if (g.kind === "bar") {
         lane += '<button class="bar ' + ev.type + " " + conf + '" data-ev="' + idx + '" title="' + esc(title) +
-          '" style="left:' + x1 + "px;width:" + (x2 - x1) + 'px" aria-label="' + esc(title) + '"></button>';
+          '" style="left:' + g.x1 + "px;width:" + (g.x2 - g.x1) + "px;top:" + top + 'px" aria-label="' + esc(title) + '"></button>';
       } else {
         const soon = ev._days !== null && ev._days >= 0 && ev._days <= 21;
         lane += '<button class="pin ' + conf + (soon ? " soon" : "") + '" data-ev="' + idx + '" title="' + esc(title) +
-          '" style="left:' + xFor(ev._d, hz, mw) + 'px" aria-label="' + esc(title) + '"><i></i></button>';
+          '" style="left:' + g.cx + "px;top:" + top + 'px" aria-label="' + esc(title) + '"><i></i></button>';
       }
     });
+
     body += '<div class="row' + (done ? " done" : "") + '" data-id="' + esc(r.opp.id) + '">' +
       '<button class="lbl" title="' + esc(r.opp.name) + '"><span class="org">' + esc(r.opp.org) + (r.eligible ? "" : " &middot; not eligible") +
       '</span><span class="nm">' + esc(displayName(r.opp)) + "</span></button>" +
-      '<div class="lane" style="width:' + total + 'px">' + lane + "</div></div>";
+      '<div class="lane" style="width:' + total + "px;height:" + laneH + 'px">' + lane + "</div></div>";
   });
 
   if (!rows.length) {
