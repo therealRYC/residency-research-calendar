@@ -82,7 +82,23 @@ Every date carries one of three labels, shown everywhere it appears:
 **Check the link before you plan around anything that is not confirmed.** Every single
 entry links to the page that governs it. That link is the point.
 
-Two deliberate choices you should know about:
+### Reading the timeline
+
+It encodes three separate things at once, and the legend above it is grouped the same way:
+
+| Channel | How it is drawn |
+|---|---|
+| **What the mark is** | A solid slate bar is a meeting. A mauve bar is a submission window. A diamond is a single deadline. |
+| **How sure the date is** | Solid means confirmed. Hatched means projected. A dotted outline means unconfirmed. |
+| **Urgency** | A coral ring around any mark means it is due within 14 days. |
+
+Urgency is a ring rather than a fill on purpose, so a date can be both urgent and
+unconfirmed and still show you both facts instead of one hiding the other.
+
+When two things fall on nearly the same date, they stack into separate rows rather than
+sitting on top of each other, so every mark stays clickable.
+
+Two more deliberate choices you should know about:
 
 - **A projected meeting never carries a location.** Societies change host city every
   year, so a projected bar tells you the likely month and nothing else.
