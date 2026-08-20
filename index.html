@@ -215,10 +215,21 @@ footer .sig { color: var(--brand-dark); font-size: 14px; margin-bottom: 6px; }
 /* ---------- timeline ---------- */
 .tl-section { padding: 22px 0 40px; }
 .tl-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
-.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-mute); align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 12px; color: var(--text-mute); align-items: flex-start; }
+.lg-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.lg-h {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700;
+  color: var(--brand-dark); margin-right: 2px;
+}
+.legend .dia {
+  display: inline-block; width: 10px; height: 10px; transform: rotate(45deg);
+  border-radius: 2px; background: var(--brand-primary); margin-right: 9px; vertical-align: -1px;
+}
+.legend .dia.soon { box-shadow: 0 0 0 2.5px var(--brand-signal); }
 .legend i { display: inline-block; width: 22px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
 .sw-meeting { background: var(--brand-primary); }
 .sw-window  { background: var(--brand-gold); }
+.sw-solid   { background: #A6A8BA; }
 .sw-proj    { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, var(--accent-soft) 4px 8px); }
 .sw-unconf  { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
 
@@ -275,6 +286,7 @@ footer .sig { color: var(--brand-dark); font-size: 14px; margin-bottom: 6px; }
 .bar.projected.window  { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, var(--accent-soft) 4px 8px); border-color: var(--accent); }
 .bar.projected.meeting { background: repeating-linear-gradient(135deg, var(--brand-primary) 0 4px, #8d7ab5 4px 8px); }
 .bar.unconfirmed { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
+.bar.soon { box-shadow: 0 0 0 2.5px var(--brand-signal); }
 .bar:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px var(--accent); }
 
 .pin {
@@ -287,7 +299,7 @@ footer .sig { color: var(--brand-dark); font-size: 14px; margin-bottom: 6px; }
 }
 .pin.projected i { background: var(--accent); }
 .pin.unconfirmed i { background: var(--bg-page); border: 1px dashed var(--brand-gold-dk); }
-.pin.soon i { background: var(--brand-signal); box-shadow: 0 0 0 2px var(--brand-dark); }
+.pin.soon i { box-shadow: 0 0 0 2.5px var(--brand-signal); }
 .pin:hover i { box-shadow: 0 0 0 3px var(--accent); }
 
 .todayline { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--brand-signal); z-index: 3; pointer-events: none; }
@@ -479,11 +491,22 @@ footer a { color: var(--brand-primary); }
     <div class="tl-head">
       <h2 style="font-size:17px;margin:0" id="tlTitle">Your timeline</h2>
       <div class="legend">
-        <span><i class="sw-meeting"></i>Meeting</span>
-        <span><i class="sw-window"></i>Submission window</span>
-        <span><i class="sw-proj"></i>Projected date</span>
-        <span><i class="sw-unconf"></i>Unconfirmed</span>
-        <span>&#9670; single deadline</span>
+        <div class="lg-grp">
+          <span class="lg-h">What it is</span>
+          <span><i class="sw-meeting"></i>Meeting</span>
+          <span><i class="sw-window"></i>Submission window</span>
+          <span><i class="dia"></i>Single deadline</span>
+        </div>
+        <div class="lg-grp">
+          <span class="lg-h">How sure the date is</span>
+          <span><i class="sw-solid"></i>Confirmed</span>
+          <span><i class="sw-proj"></i>Projected, not announced</span>
+          <span><i class="sw-unconf"></i>Unconfirmed</span>
+        </div>
+        <div class="lg-grp">
+          <span class="lg-h">Urgency</span>
+          <span><i class="dia soon"></i>Due within 14 days</span>
+        </div>
       </div>
     </div>
     <div id="ganttWrap" class="tl-scroll"><div class="tl-grid" id="gantt"></div></div>
@@ -1012,12 +1035,12 @@ function renderGantt(model) {
     geo.forEach((g, idx) => {
       const ev = g.ev, conf = g.conf, top = topOf(g.track);
       const title = r.opp.org + ": " + ev.label + " (" + fmtDate(ev._d) + (conf !== "confirmed" ? ", " + conf : "") + ")";
+      const urgent = ev._days !== null && ev._days >= 0 && ev._days <= 14;
       if (g.kind === "bar") {
-        lane += '<button class="bar ' + ev.type + " " + conf + '" data-ev="' + idx + '" title="' + esc(title) +
+        lane += '<button class="bar ' + ev.type + " " + conf + (urgent ? " soon" : "") + '" data-ev="' + idx + '" title="' + esc(title) +
           '" style="left:' + g.x1 + "px;width:" + (g.x2 - g.x1) + "px;top:" + top + 'px" aria-label="' + esc(title) + '"></button>';
       } else {
-        const soon = ev._days !== null && ev._days >= 0 && ev._days <= 21;
-        lane += '<button class="pin ' + conf + (soon ? " soon" : "") + '" data-ev="' + idx + '" title="' + esc(title) +
+        lane += '<button class="pin ' + conf + (urgent ? " soon" : "") + '" data-ev="' + idx + '" title="' + esc(title) +
           '" style="left:' + g.cx + "px;top:" + top + 'px" aria-label="' + esc(title) + '"><i></i></button>';
       }
     });
