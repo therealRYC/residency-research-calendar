@@ -14,8 +14,8 @@
 
 window.RRC_DATA = {
   "meta": {
-    "version": "2.0.0",
-    "last_updated": "2026-08-19",
+    "version": "2.1.0",
+    "last_updated": "2026-08-20",
     "maintainer": "Robert Chen, UW Psychiatry Research Chief",
     "contribute_url": "https://github.com/therealRYC/residency-research-calendar/issues/new",
     "confidence_legend": {
@@ -4303,6 +4303,85 @@ window.RRC_DATA = {
       "category": "award",
       "url": "https://istss.org/awards/professional-awards/",
       "eligibility": "Vary by award. The Sarah Haley Memorial Award is for clinical excellence and does not require a research record, which makes it one of the few trauma awards reachable by a clinically-focused resident."
+    },
+    {
+      "id": "wcbr-winter-brain",
+      "name": "Winter Conference on Brain Research (Winter Brain)",
+      "org": "WCBR",
+      "org_full": "Winter Conference on Brain Research",
+      "category": "conference",
+      "url": "https://winterbrain.org/conference-hub/",
+      "submit_url": "https://winterbrain.org/travel-fellowships/fellowships/",
+      "verified_on": "2026-08-20",
+      "subspecialties": [
+        "general",
+        "neuropsychiatry",
+        "addiction"
+      ],
+      "research_areas": [
+        "basic-neuro",
+        "neuroimaging",
+        "psychopharmacology",
+        "genetics",
+        "substance-use",
+        "clinical-trials"
+      ],
+      "pgy": [],
+      "eligibility": "Open submission. The travel fellowships are the resident-relevant part and the wording is unusually generous: Panel Travel Fellows must be 'within 10 years since receipt of Ph.D., M.D., or equivalent advanced degree', and Poster Travel Fellows within 5 years, or in a program leading to such a degree. A psychiatry resident holds the MD, so most residents qualify for both. Extensions are considered for special circumstances. You cannot win the same fellowship twice, and there is a lifetime cap of two free registrations across all WCBR awards.",
+      "cost_band": "$$$",
+      "notes": "A small, famously informal neuroscience meeting held at a ski resort, with sessions morning and evening and the afternoons free. The format means far more contact with senior investigators than a large meeting gives you. TWO TRAPS IN THE CALENDAR. First, the travel fellowship closes on the SAME DAY as panel proposals, a month before posters, so if you want the larger Panel fellowship you must already be listed as a speaker on someone's accepted panel by mid-September. Start asking a mentor to include you in the summer. Second, the Poster fellowship pays $625 and the Panel one $1,250, both plus free registration, so the choice is worth real money. Student presenter registration was $385.",
+      "events": [
+        {
+          "type": "meeting",
+          "label": "Winter Brain 2027, Breckenridge CO",
+          "start": "2027-01-30",
+          "end": "2027-02-04",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Beaver Run Resort. Opening reception Saturday, closing banquet Thursday."
+        },
+        {
+          "type": "deadline",
+          "label": "Panel, short course and perspectives proposals",
+          "date": "2026-09-15",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Same day as the travel fellowship deadline, which is why panel membership has to be arranged well before this."
+        },
+        {
+          "type": "deadline",
+          "label": "Travel fellowship applications (Panel and Poster tracks)",
+          "date": "2026-09-15",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "Free registration plus $1,250 (Panel) or $625 (Poster) toward travel, contingent on attending the whole meeting."
+        },
+        {
+          "type": "deadline",
+          "label": "Poster submissions",
+          "date": "2026-10-13",
+          "confidence": "confirmed",
+          "recurs": "annual",
+          "note": "A month AFTER the travel fellowship deadline, so a poster alone cannot rescue a missed fellowship application."
+        },
+        {
+          "type": "window",
+          "label": "Early bird registration",
+          "start": "2026-08-12",
+          "end": "2026-12-16",
+          "confidence": "confirmed",
+          "recurs": "annual"
+        },
+        {
+          "type": "window",
+          "label": "Pioneer Award nominations",
+          "start": "2027-05-28",
+          "end": "2027-07-08",
+          "confidence": "projected",
+          "recurs": "annual",
+          "note": "Senior award, listed for completeness rather than as a resident target."
+        }
+      ]
     }
   ]
 };

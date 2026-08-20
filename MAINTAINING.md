@@ -297,6 +297,14 @@ afterwards, so naive verification records the extension and a resident who plans
 misses the original. Always hunt the first published close, usually in an archive capture
 from before the extension.
 
+**Five rounds of re-checking could not find an organization that was never in the file.**
+Every round audited the entries that existed and asked each organization what else it ran.
+None of that can surface a whole society nobody had listed. The Winter Conference on Brain
+Research was missed by all five rounds and found by a human asking "where is Winter Brain?".
+If you run another verification pass, give at least one agent a blank sheet and the
+question "what meetings and awards do psychiatry residents attend that are absent here?"
+rather than only auditing what is already present.
+
 **Society marketing pages go stale by one to four years while the conference portal stays
 current.** This single pattern explains more errors than any other. Check both, and prefer
 the portal for dates.

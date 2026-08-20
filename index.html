@@ -1387,14 +1387,18 @@ function coerceOpportunity(o, idx) {
 function ingestAiAnswer(raw) {
   const parsed = extractJson(raw);
   if (!parsed) return { ok: false, msg: "Could not find any JSON in that. Paste the whole reply including the code block." };
-  if (!Array.isArray(parsed) && parsed.profile) {
-    profile = parsed.profile;
-    writeStore(STORE.profile, profile);
+  if (!Array.isArray(parsed) && (parsed.profile || Array.isArray(parsed.imported))) {
+    if (parsed.profile) { profile = parsed.profile; writeStore(STORE.profile, profile); }
     if (Array.isArray(parsed.custom) && parsed.custom.length) {
       customItems = customItems.concat(parsed.custom);
       writeStore(STORE.custom, customItems);
     }
-    if (profile.cats && profile.cats.length) activeCats = new Set(profile.cats.concat(["custom"]));
+    if (Array.isArray(parsed.imported) && parsed.imported.length) {
+      const have = importedOpps.map(o => o.id);
+      importedOpps = importedOpps.concat(parsed.imported.filter(o => o && o.id && have.indexOf(o.id) === -1));
+      writeStore(STORE.imported, importedOpps);
+    }
+    if (profile && profile.cats && profile.cats.length) activeCats = new Set(profile.cats.concat(["custom"]));
     return { ok: true, msg: "Profile loaded" };
   }
   const list = Array.isArray(parsed) ? parsed
@@ -1810,9 +1814,12 @@ function init() {
   $$("#icsPanel input, #icsPanel select").forEach(el => el.addEventListener("change", updateIcsCount));
   $("#btnIcsGo").addEventListener("click", () => downloadIcs(window.__model || buildModel()));
   $("#btnExport").addEventListener("click", () => {
-    saveFile(JSON.stringify({ profile: profile, custom: customItems, done: Array.from(doneIds), exported: iso(today()) }, null, 2),
-      "my-research-calendar-profile.json", "application/json");
-    toast("Profile downloaded");
+    saveFile(JSON.stringify({
+      profile: profile, custom: customItems, imported: importedOpps,
+      done: Array.from(doneIds), exported: iso(today())
+    }, null, 2), "my-research-calendar-profile.json", "application/json");
+    toast("Profile downloaded, including " + importedOpps.length + " AI-added " +
+          (importedOpps.length === 1 ? "entry" : "entries"));
   });
   $("#btnImport").addEventListener("click", () => $("#fileImport").click());
   $("#fileImport").addEventListener("change", e => {
@@ -1825,6 +1832,7 @@ function init() {
         if (o.profile) { profile = o.profile; writeStore(STORE.profile, profile); }
         if (Array.isArray(o.custom)) { customItems = o.custom; writeStore(STORE.custom, customItems); }
         if (Array.isArray(o.done)) { doneIds = new Set(o.done); writeStore(STORE.done, o.done); }
+        if (Array.isArray(o.imported)) { importedOpps = o.imported; writeStore(STORE.imported, importedOpps); }
         if (profile && profile.cats && profile.cats.length) activeCats = new Set(profile.cats.concat(["custom"]));
         renderChips(); renderAll();
         toast("Profile loaded");

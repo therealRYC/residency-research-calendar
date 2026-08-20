@@ -33,10 +33,10 @@ internet connection required after the download.
 
 | | |
 |---|---|
-| **95** opportunities | across **26** organizations |
-| **217** dated deadlines | conferences, abstracts, travel awards, funding, fellowships, match dates |
-| **133** confirmed | read off the official page and dated |
-| **78** projected | the society repeats annually and we projected from a verified prior cycle |
+| **96** opportunities | across **27** organizations |
+| **223** dated deadlines | conferences, abstracts, travel awards, funding, fellowships, match dates |
+| **138** confirmed | read off the official page and dated |
+| **79** projected | the society repeats annually and we projected from a verified prior cycle |
 | **6** unconfirmed | the programme is real, the date is not established |
 
 Covers general adult, child and adolescent, addiction, consultation-liaison, forensic,
@@ -125,6 +125,19 @@ Two more deliberate choices you should know about:
 ---
 
 ## Questions you will probably have
+
+**If I paste in AI results, are they saved permanently?**
+They are saved, but only in **your browser**, not in the project files. Three consequences
+worth knowing:
+
+- They survive closing the tab and reopening the page on that machine.
+- They are included when you **Export my profile**, so they travel with you to another
+  computer.
+- They are **not** written into `data/opportunities.js`, so nobody else ever sees them and
+  clearing your browser data deletes them.
+
+If you find something genuinely missing that other residents should get, open an issue
+with the link. That is how it reaches the shared file.
 
 **Is my information private?**
 Yes, in the strongest sense: there is no server to send it to. Your profile lives in your
