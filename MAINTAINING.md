@@ -199,8 +199,20 @@ numbers live from the data file, but the README does not.
 
 ## Rebranding for another program
 
-All colors are five custom properties at the top of `index.html`, in a clearly marked
-block. Replace them and the whole page follows. Nothing else in the file encodes a color.
+All colors are custom properties in one clearly marked block at the top of `index.html`.
+Replace them and the whole page follows. Nothing else in the file encodes a color.
+
+The palette is deliberately two layers, because one alone did not work. The **UW brand**
+purples and golds carry the institutional identity, but a page built from purple and gold
+only reads cold and flat. The **Lavender & Rose** system underneath it supplies the
+neutrals (slate indigo text, soft lavender surfaces) and, critically, a warm accent
+(dusky rose) that the UW palette has no equivalent for. Projected dates, hover states and
+secondary emphasis all use that rose, which is what keeps the page from being two-tone.
+
+Typography is Sk-Modernist, embedded as base64 so the page keeps its face offline and
+under a content-security policy that blocks font CDNs. It is free for personal and
+commercial use. If you rebrand, you can drop the two `@font-face` blocks and the stack
+falls back to system sans automatically.
 
 ```css
 --brand-dark:    #32006e;  /* header and deepest surfaces */

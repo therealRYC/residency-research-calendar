@@ -158,8 +158,12 @@ Yes, completely, once downloaded. The only things needing internet are the outbo
 and the AI prompt.
 
 **Can my program use this with our own branding?**
-Yes. All colors are six variables in one marked block at the top of `index.html`. See
+Yes. All colors sit in one marked block at the top of `index.html`. See
 [MAINTAINING.md](MAINTAINING.md).
+
+**Who made this?**
+Robert Chen, PGY-4 and residency research chief at University of Washington Psychiatry.
+Built for residents anywhere, not just UW.
 
 ---
 
