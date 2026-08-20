@@ -167,6 +167,28 @@ the one case where touching `index.html` is correct, and it is a two-line change
 7. Validate the file (below).
 8. If anything could not be verified, say so in `note`. Do not quietly omit it.
 
+### Who can change this, and what stops a bad change
+
+Only the repository owner has push access. Anyone else can fork and open a pull request,
+which changes nothing until it is merged. There is no branch protection on `main`, so the
+owner can push directly, and a push to `main` redeploys the live site within about a
+minute.
+
+That is the actual risk: not a stranger, but a well-meaning direct push that breaks the
+data for everyone reading it. A GitHub Action therefore runs on every push and every pull
+request and fails the build on invalid JSON, duplicate ids, non-http links, impossible
+dates, backwards windows, and any subspecialty or research area the wizard cannot match.
+It warns on a projected meeting that appears to assert a host city.
+
+Run it yourself before pushing:
+
+```bash
+python3 .github/workflows/validate_data.py
+```
+
+A red check does not stop the deploy on its own. If you want it to, turn on branch
+protection for `main` with "Require status checks to pass".
+
 ### Validating your edit
 
 ```bash

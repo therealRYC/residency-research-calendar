@@ -1,0 +1,27 @@
+name: Validate calendar data
+
+# Pushing to main redeploys the live site within about a minute, so this runs on
+# every push and every pull request. A malformed data file would leave residents
+# looking at "the data file did not load" with no warning to anyone.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Data file is valid strict JSON and every entry is usable
+        run: python3 .github/workflows/validate_data.py
+
+      - name: index.html can still find its data
+        run: |
+          grep -q 'src="data/opportunities.js"' index.html \
+            || { echo "::error::index.html no longer loads data/opportunities.js"; exit 1; }
+          test -f data/opportunities.js \
+            || { echo "::error::data/opportunities.js is missing"; exit 1; }
+          echo "OK: the page and its data are wired together"
